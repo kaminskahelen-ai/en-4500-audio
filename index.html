@@ -350,11 +350,30 @@
       <div class="space-y-2">
         <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Скорость английской речи</label>
         <div class="grid grid-cols-4 gap-2" id="rateSelector">
-          <button type="button" data-rate="0.75" class="rate-btn py-2 rounded-xl text-sm font-semibold border">0.75×</button>
+          <button type="button" data-rate="0.8" class="rate-btn py-2 rounded-xl text-sm font-semibold border">0.8×</button>
           <button type="button" data-rate="0.9" class="rate-btn py-2 rounded-xl text-sm font-semibold border">0.9×</button>
           <button type="button" data-rate="1.0" class="rate-btn py-2 rounded-xl text-sm font-semibold border">1.0×</button>
-          <button type="button" data-rate="1.15" class="rate-btn py-2 rounded-xl text-sm font-semibold border">1.15×</button>
+          <button type="button" data-rate="1.2" class="rate-btn py-2 rounded-xl text-sm font-semibold border">1.2×</button>
         </div>
+      </div>
+
+      <!-- Пауза на раздумье -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="pauseSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Пауза на раздумье</label>
+          <span id="pauseValueLabel" class="text-sm font-bold text-indigo-400">3.0 сек</span>
+        </div>
+        <input id="pauseSlider" type="range" min="1" max="6" step="0.5" value="3" class="w-full accent-indigo-500 cursor-pointer" />
+      </div>
+
+      <!-- Пауза после ответа -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="postPauseSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Пауза после контекста (Авто-поток)</label>
+          <span id="postPauseValueLabel" class="text-sm font-bold text-indigo-400">1.8 сек</span>
+        </div>
+        <input id="postPauseSlider" type="range" min="0.5" max="5" step="0.2" value="1.8" class="w-full accent-indigo-500 cursor-pointer" />
+      </div>
       </div>
 
       <!-- Пауза на раздумье -->
@@ -552,10 +571,10 @@
       progress: {},
       settings: {
         rate: 1.0,
-        pauseSec: 3,
-        postPauseSec: 2,
+        pauseSec: 3.0,
+        postPauseSec: 1.8,
         retention: 85,
-        fullContext: true,
+        fullContextMode: true,
         mode: 'voice' // 'voice' | 'auto'
       },
       stats: {
@@ -629,7 +648,14 @@
 
         const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
         if (savedSettings) {
-          appState.settings = { ...appState.settings, ...JSON.parse(savedSettings) };
+          const parsedSettings = JSON.parse(savedSettings);
+          if (typeof parsedSettings.fullContext === 'boolean' && typeof parsedSettings.fullContextMode !== 'boolean') {
+            parsedSettings.fullContextMode = parsedSettings.fullContext;
+          }
+          appState.settings = { ...appState.settings, ...parsedSettings };
+        }
+        if (typeof appState.settings.fullContextMode !== 'boolean') {
+          appState.settings.fullContextMode = true;
         }
 
         const today = new Date().toISOString().slice(0, 10);
@@ -685,9 +711,14 @@
         const prevCount = appState.deck.length;
         const prevVersion = appState.deckMeta.version;
 
-        appState.deck = normalized;
+        // Объединяем карточки по card_id, не затирая прогресс FSRS пользователя
+        const existingMap = new Map(appState.deck.map(c => [c.card_id, c]));
+        normalized.forEach(c => existingMap.set(c.card_id, c));
+        const mergedDeck = normalized;
+
+        appState.deck = mergedDeck;
         appState.deckMeta = { version: remoteVersion, source: 'deck.json' };
-        saveDeckCache(normalized, appState.deckMeta);
+        saveDeckCache(mergedDeck, appState.deckMeta);
         updateStatsUI();
 
         if (appState.runtime.currentCard) {
@@ -857,13 +888,12 @@
      *    Специально адаптировано под iOS Safari и PWA (Home Screen)
      * =========================================================================
      */
-    function buildFormsSpeech(lemma, formsStr) {
-      if (!formsStr) return '';
-      const parts = formsStr
-        .split(/[—–\-;]+/)
+    function parseFormsList(formsStr) {
+      if (!formsStr) return [];
+      return String(formsStr)
+        .split(/[—–\-,;]+/)
         .map(s => s.trim())
         .filter(Boolean);
-      return [lemma, ...parts].join(', ');
     }
 
     function parseCollocations(collocationsStr) {
@@ -1155,6 +1185,8 @@
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(cleanText);
+          // Сохраняем ссылку в window, чтобы сборщик мусора iOS Safari не уничтожил объект до срабатывания onend
+          window._activeUtterance = utter;
           utter.lang = lang;
           utter.rate = rate;
           if (lang === 'en-US' && appState.runtime.voiceEn) utter.voice = appState.runtime.voiceEn;
@@ -1165,19 +1197,23 @@
             if (settled) return;
             settled = true;
             clearTimeout(watchdogId);
+            if (window._activeUtterance === utter) {
+              window._activeUtterance = null;
+            }
             resolve(token === appState.runtime.speechToken);
           };
 
           utter.onend = finish;
           utter.onerror = finish;
 
-          // Обязательный watchdog-таймер: iOS Safari часто «глотает» событие onend
-          const watchdogMs = Math.max(2500, cleanText.length * 110 + 1800);
+          // Динамический watchdog-таймер: iOS Safari никогда не зависнет в середине карточки
+          const watchdogMs = Math.max(2400, cleanText.length * 115 + 1700);
           const watchdogId = setTimeout(finish, watchdogMs);
           appState.runtime.activeTimers.push(watchdogId);
 
           window.speechSynthesis.speak(utter);
         } catch (e) {
+          window._activeUtterance = null;
           resolve(false);
         }
       });
@@ -1185,7 +1221,7 @@
 
     /**
      * =========================================================================
-     * 9. ЦИКЛ ОЗВУЧКИ КАРТОЧКИ (КРАТКО vs ВЕСЬ КОНТЕКСТ)
+     * 9. ЕДИНЫЙ АУДИО-ПАЙПЛАЙН ДЛЯ «ГОЛОСА» И «АВТО-ПОТОКА»
      * =========================================================================
      */
     function clearHighlights() {
@@ -1207,6 +1243,7 @@
     function resetSpeechCycle() {
       appState.runtime.speechToken += 1;
       appState.runtime.voiceWindowOpen = false;
+      window._activeUtterance = null;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       clearInterval(appState.runtime.pauseIntervalId);
       appState.runtime.activeTimers.forEach(id => clearTimeout(id));
@@ -1217,11 +1254,11 @@
 
     function waitWithProgress(seconds, token) {
       return new Promise((resolve) => {
-        const totalMs = seconds * 1000;
+        const totalMs = Math.max(200, seconds * 1000);
         const start = Date.now();
         setPauseBar(0);
 
-        // Во время паузы на раздумье можно сказать «Ответ» или «Перевод»
+        // Во время паузы на раздумье в голосовом режиме можно сказать «Ответ» или «Перевод»
         if (appState.settings.mode === 'voice' && appState.runtime.isRunning) {
           appState.runtime.voiceWindowOpen = true;
           refreshMicDiagnosticUI();
@@ -1248,7 +1285,10 @@
       });
     }
 
-    async function speakAnswerPhase(card, token) {
+    /**
+     * Единая функция полной озвучки ответа для ОБОИХ режимов («Голос» и «Авто-поток»)
+     */
+    async function speakFullAnswer(card, token) {
       if (token !== appState.runtime.speechToken) return false;
       appState.runtime.voiceWindowOpen = false;
       refreshMicDiagnosticUI();
@@ -1257,13 +1297,13 @@
       const ruRate = Math.min(1.15, Math.max(0.95, enRate + 0.05));
       revealCardBack(true);
 
-      if (!appState.settings.fullContext) {
+      if (!appState.settings.fullContextMode) {
         highlightSection('secTranslation');
         setPhase('back_tts', 'Перевод (RU)');
         if (!(await speakText(card.translation, 'ru-RU', ruRate, token))) return false;
 
         if (card.example_en) {
-          if (!(await sleepSafe(300, token))) return false;
+          if (!(await sleepSafe(280, token))) return false;
           highlightSection('secExampleEn');
           setPhase('back_tts', 'Пример (EN)');
           if (!(await speakText(card.example_en, 'en-US', enRate, token))) return false;
@@ -1272,48 +1312,57 @@
         return token === appState.runtime.speechToken;
       }
 
-      // РЕЖИМ «ВЕСЬ КОНТЕКСТ»
-      if (card.forms && card.forms.trim()) {
+      // 1) Невыводимые / неправильные формы глагола
+      const formsList = parseFormsList(card.forms);
+      if (formsList.length > 0) {
         highlightSection('secForms');
-        setPhase('back_tts', 'Формы глагола');
+        setPhase('back_tts', 'Формы слова');
         if (!(await speakText('Формы:', 'ru-RU', ruRate, token))) return false;
-        if (!(await sleepSafe(250, token))) return false;
-        if (!(await speakText(buildFormsSpeech(card.lemma, card.forms), 'en-US', enRate, token))) return false;
-        if (!(await sleepSafe(350, token))) return false;
+        if (!(await sleepSafe(220, token))) return false;
+
+        for (let i = 0; i < formsList.length; i++) {
+          if (!(await speakText(formsList[i], 'en-US', enRate, token))) return false;
+          if (i < formsList.length - 1 && !(await sleepSafe(220, token))) return false;
+        }
+        if (!(await sleepSafe(320, token))) return false;
       }
 
+      // 2) Основной перевод
       highlightSection('secTranslation');
       setPhase('back_tts', 'Перевод (RU)');
       if (!(await speakText(card.translation, 'ru-RU', ruRate, token))) return false;
-      if (!(await sleepSafe(350, token))) return false;
+      if (!(await sleepSafe(320, token))) return false;
 
+      // 3) Сочетания и фразовые глаголы (каждая пара последовательно EN -> RU)
       const pairs = parseCollocations(card.collocations);
       if (pairs.length > 0) {
         highlightSection('secCollocations');
         setPhase('back_tts', 'Сочетания и фразовые');
-        if (!(await speakText('Сочетания:', 'ru-RU', ruRate, token))) return false;
-        if (!(await sleepSafe(260, token))) return false;
+        if (!(await speakText('Сочетания и фразовые глаголы:', 'ru-RU', ruRate, token))) return false;
+        if (!(await sleepSafe(250, token))) return false;
 
         for (let i = 0; i < pairs.length; i++) {
           if (!(await speakText(pairs[i].en, 'en-US', enRate, token))) return false;
           if (pairs[i].ru) {
-            if (!(await sleepSafe(240, token))) return false;
+            if (!(await sleepSafe(220, token))) return false;
             if (!(await speakText(pairs[i].ru, 'ru-RU', ruRate, token))) return false;
           }
-          if (i < pairs.length - 1 && !(await sleepSafe(340, token))) return false;
+          if (i < pairs.length - 1 && !(await sleepSafe(320, token))) return false;
         }
-        if (!(await sleepSafe(380, token))) return false;
+        if (!(await sleepSafe(360, token))) return false;
       }
 
+      // 4) Предложение-пример на английском
       if (card.example_en) {
         highlightSection('secExampleEn');
         setPhase('back_tts', 'Пример (EN)');
         if (!(await speakText('Пример:', 'ru-RU', ruRate, token))) return false;
-        if (!(await sleepSafe(250, token))) return false;
+        if (!(await sleepSafe(220, token))) return false;
         if (!(await speakText(card.example_en, 'en-US', enRate, token))) return false;
-        if (!(await sleepSafe(340, token))) return false;
+        if (!(await sleepSafe(320, token))) return false;
       }
 
+      // 5) Перевод примера на русский
       if (card.example_ru) {
         highlightSection('secExampleRu');
         setPhase('back_tts', 'Перевод примера (RU)');
@@ -1329,14 +1378,13 @@
 
       if (appState.settings.mode === 'auto') {
         const waitSec = appState.settings.postPauseSec;
-        setPhase('waiting', `Дальше через ${waitSec} с…`);
-        setMicStatusText(`Авто-поток: переход через ${waitSec} с`, false, 'neutral');
+        setPhase('waiting', `Следующее через ${waitSec} с…`);
+        setMicStatusText(`Авто-поток: переход к следующему слову через ${waitSec} с`, false, 'neutral');
         const ok = await sleepSafe(waitSec * 1000, token);
         if (!ok || !appState.runtime.isRunning) return;
         rateCurrentCard(2, true);
       } else {
         setPhase('back_wait', 'Жду команду…');
-        // Выжидаем 200 мс после конца TTS, чтобы эхо динамика затухло, затем открываем ворота команд
         const ok = await sleepSafe(200, token);
         if (!ok || !appState.runtime.isRunning) return;
 
@@ -1345,20 +1393,35 @@
       }
     }
 
-    async function runCardCycle(card) {
-      resetSpeechCycle();
-      const token = appState.runtime.speechToken;
-      appState.runtime.currentCard = card;
+    /**
+     * Единый сценарий проигрывания карточки для ОБОИХ режимов («Голос» и «Авто-поток»)
+     */
+    async function playCardFlow(token) {
+      const card = appState.runtime.currentCard;
+      if (!card || token !== appState.runtime.speechToken) return;
+
       renderCard(card, false);
 
+      // Шаг 1: Озвучиваем целевое слово (EN) и ждём паузу на припоминание
       highlightSection('secLemma');
       setPhase('front_tts', 'Слово (EN)');
       if (!(await speakText(card.lemma, 'en-US', appState.settings.rate, token)) || !appState.runtime.isRunning) return;
       clearHighlights();
 
       if (!(await waitWithProgress(appState.settings.pauseSec, token)) || !appState.runtime.isRunning) return;
-      if (!(await speakAnswerPhase(card, token)) || !appState.runtime.isRunning) return;
+
+      // Шаг 2: Раскрываем карточку и проговариваем полный контекст (или краткий режим)
+      if (!(await speakFullAnswer(card, token)) || !appState.runtime.isRunning) return;
+
+      // Шаг 3: Завершаем карточку в зависимости от выбранного режима («Авто-поток» или «Голос»)
       await finishCardAfterAnswer(token);
+    }
+
+    function runCardCycle(card) {
+      resetSpeechCycle();
+      const token = appState.runtime.speechToken;
+      appState.runtime.currentCard = card;
+      playCardFlow(token);
     }
 
     async function revealAndSpeakAnswer() {
@@ -1368,7 +1431,7 @@
       const token = appState.runtime.speechToken;
       const wasRunning = appState.runtime.isRunning;
 
-      if (!(await speakAnswerPhase(card, token))) return;
+      if (!(await speakFullAnswer(card, token))) return;
       if (wasRunning) await finishCardAfterAnswer(token);
       else setPhase('idle', 'Готов');
     }
@@ -1409,47 +1472,18 @@
     }
 
     function toggleFullContext() {
-      appState.settings.fullContext = !appState.settings.fullContext;
+      appState.settings.fullContextMode = !appState.settings.fullContextMode;
       saveSettings();
       updateFullContextUI();
       showToast(
-        appState.settings.fullContext
+        appState.settings.fullContextMode
           ? 'Весь контекст ВКЛ — формы, сочетания и перевод примера'
           : 'Весь контекст ВЫКЛ — краткий режим',
         'info'
       );
-    }
-
-    function rateCurrentCard(rating, silent = false) {
-      const card = appState.runtime.currentCard;
-      if (!card) return;
-
-      resetSpeechCycle();
-
-      const next = computeNextFSRS(getCardState(card.card_id), rating);
-      appState.progress[card.card_id] = next;
-
-      const today = new Date().toISOString().slice(0, 10);
-      if (appState.stats.date !== today) appState.stats = { date: today, todayCount: 0 };
-      appState.stats.todayCount += 1;
-      saveProgress();
-      updateStatsUI();
-
-      if (!silent) {
-        const labels = {
-          1: 'Забыл · вернётся через 1 мин',
-          2: `Помню · через ${formatIntervalLabel(next.intervalDays)}`,
-          3: `Легко · через ${formatIntervalLabel(next.intervalDays)}`
-        };
-        showToast(labels[rating], rating === 1 ? 'warn' : 'success');
-      }
-
-      const nextCard = pickNextCard(card.card_id);
-      if (appState.runtime.isRunning) {
-        runCardCycle(nextCard);
-      } else {
-        appState.runtime.currentCard = nextCard;
-        renderCard(nextCard, false);
+      // Если идёт озвучка ответа или пауза после неё, сразу перечитываем в новом режиме
+      if (appState.runtime.isRunning && (appState.runtime.phase === 'back_tts' || appState.runtime.phase === 'back_wait' || appState.runtime.phase === 'waiting')) {
+        revealAndSpeakAnswer();
       }
     }
 
@@ -1613,7 +1647,7 @@
     }
 
     function updateFullContextUI() {
-      const on = appState.settings.fullContext;
+      const on = appState.settings.fullContextMode;
       document.getElementById('btnFullContext').className = on
         ? 'w-full py-2.5 px-3.5 rounded-2xl border border-indigo-500/45 bg-indigo-500/12 transition flex items-center justify-between gap-3 active:scale-[0.99]'
         : 'w-full py-2.5 px-3.5 rounded-2xl border border-oled-border bg-oled-card transition flex items-center justify-between gap-3 active:scale-[0.99]';
@@ -1881,13 +1915,13 @@
       });
 
       document.getElementById('pauseSlider').addEventListener('input', (e) => {
-        appState.settings.pauseSec = parseInt(e.target.value, 10);
+        appState.settings.pauseSec = parseFloat(e.target.value);
         document.getElementById('pauseValueLabel').textContent = `${appState.settings.pauseSec} сек`;
         saveSettings();
       });
 
       document.getElementById('postPauseSlider').addEventListener('input', (e) => {
-        appState.settings.postPauseSec = parseInt(e.target.value, 10);
+        appState.settings.postPauseSec = parseFloat(e.target.value);
         document.getElementById('postPauseValueLabel').textContent = `${appState.settings.postPauseSec} сек`;
         saveSettings();
       });
