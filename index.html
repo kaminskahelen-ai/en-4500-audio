@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>English 4500 · Hands-Free v4.3</title>
+  <title>English 4500 · Hands-Free v4.4</title>
 
   <!-- Настройки PWA и полноэкранного режима для iPhone (iOS Home Screen) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -980,7 +980,7 @@
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
       <div class="lock-logo">EN</div>
-      <div class="lock-title">English 4500 <span class="ver-badge">v4.3</span></div>
+      <div class="lock-title">English 4500 <span class="ver-badge">v4.4</span></div>
       <div class="lock-sub">Аудио-тренажёр Hands-Free · введите пароль</div>
       <input id="lockInput" class="lock-input" type="password" placeholder="Пароль" autocomplete="current-password" />
       <div id="lockError" class="lock-error"></div>
@@ -997,7 +997,7 @@
         <div class="brand-info">
           <div class="brand-title-row">
             <span class="brand-name">English 4500</span>
-            <span id="appVersionBadge" class="ver-badge">v4.3</span>
+            <span id="appVersionBadge" class="ver-badge">v4.4</span>
           </div>
           <div id="deckSubtitle" class="brand-sub">Демо v1 · 30 слов</div>
         </div>
@@ -1160,7 +1160,7 @@
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">Настройки · v4.3</div>
+        <div class="modal-title">Настройки · v4.4</div>
         <button id="btnCloseSettings" type="button" class="close-btn">✕</button>
       </div>
 
@@ -1169,7 +1169,7 @@
           <div class="btn-force-title">Принудительно обновить программу</div>
           <div class="btn-force-sub">Очистит кэш · Прогресс и пароль сохранятся</div>
         </div>
-        <span class="ver-badge">v4.3</span>
+        <span class="ver-badge">v4.4</span>
       </button>
 
       <!-- ИЗОЛИРОВАННЫЙ ТЕСТ МИКРОФОНА -->
@@ -1199,17 +1199,6 @@
         <input id="slPauseAuto" type="range" min="0.8" max="4.0" step="0.2" value="1.8" />
       </div>
 
-      <!-- ЭКСПЕРИМЕНТАЛЬНЫЙ ТУМБЛЕР -->
-      <div class="setting-group">
-        <button id="btnToggleKeepMic" type="button" class="toggle-btn">
-          <div>
-            <div style="font-size:12.5px;font-weight:700;">Не отключать микрофон во время речи</div>
-            <div id="lblKeepMicDesc" class="toggle-sub">ВЫКЛ (рекомендуется для iOS Safari — строгая очередь)</div>
-          </div>
-          <span id="pillKeepMic" class="pill-state">ВЫКЛ</span>
-        </button>
-      </div>
-
       <!-- ЭКСПОРТ / ИМПОРТ ПРОГРЕССА -->
       <div class="setting-group">
         <div class="setting-row">
@@ -1226,7 +1215,7 @@
       <!-- ДИАГНОСТИЧЕСКИЙ ЛОГ -->
       <div class="setting-group">
         <div class="setting-row">
-          <span>Диагностический лог (30 событий)</span>
+          <span>Диагностический лог (120 событий)</span>
           <div style="display:flex;gap:6px;">
             <button id="btnCopyLog" type="button" class="btn-sec" style="padding:4px 8px;font-size:11px;">Скопировать лог</button>
             <button id="btnClearLog" type="button" class="btn-sec" style="padding:4px 8px;font-size:11px;">Очистить</button>
@@ -1241,7 +1230,7 @@
     (function () {
       'use strict';
 
-      const APP_VERSION = '4.3';
+      const APP_VERSION = '4.4';
       const ACCESS_PASSWORD = 'english2026';
 
       const LS = {
@@ -1295,8 +1284,7 @@
         fullContext: true,
         speechRate: 0.95,
         pauseThink: 2.5,
-        pauseAuto: 1.8,
-        keepMicDuringTTS: false  // СТРОГО FALSE ПО УМОЛЧАНИЮ ДЛЯ iOS SAFARI
+        pauseAuto: 1.8
       };
 
       let currentCard = null;
@@ -1308,14 +1296,27 @@
       // СОСТОЯНИЕ МИКРОФОНА И ТЕСТА
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
       let activeRec = null;
-      let micRestartTimer = null;
-      let lastCommandAt = 0;
+      let activeFinish = null;      // завершает ожидание текущей сессии микрофона
+
+      // Настройки надёжности голоса (мс)
+      const LISTEN_MAX_MS = 15000;  // микрофон молчит дольше — считаем, что он «оглох»
+      const CMD_GRACE_MS = 3000;    // команда узнана: ждём, пока iOS сам закроет сессию
+      const MIC_COOLDOWN_MS = 90000;// отдых микрофона после двух неудач подряд
+      const SNOOZE_MS = 600000;     // карточка без оценки вернётся через 10 минут
+      const TTS_START_MS = 3000;    // диктор не начал говорить — пробуем ещё раз
+
+      let micCooldownUntil = 0;
+      let micDenied = false;
+      let ttsDropStreak = 0;
+      let wakeLock = null;
+      let resumeOnShow = false;
+      const snoozed = {};           // id карточки -> до какого времени не показывать
 
       let testRec = null;
       let testTimer = null;
       let testHeardAny = false;
 
-      // ДИАГНОСТИЧЕСКИЙ ЛОГ (ПОСЛЕДНИЕ 30 СОБЫТИЙ)
+      // ДИАГНОСТИЧЕСКИЙ ЛОГ (ПОСЛЕДНИЕ 120 СОБЫТИЙ)
       const diagLog = [];
       function logEvent(msg) {
         const d = new Date();
@@ -1323,7 +1324,7 @@
                    String(d.getMinutes()).padStart(2, '0') + ':' +
                    String(d.getSeconds()).padStart(2, '0');
         diagLog.push('[' + ts + '] ' + msg);
-        if (diagLog.length > 30) diagLog.shift();
+        if (diagLog.length > 120) diagLog.shift();
         const box = byId('logBox');
         if (box) {
           box.textContent = diagLog.join('\n');
@@ -1469,6 +1470,7 @@
         for (let i = 0; i < deck.length; i++) {
           const c = deck[i];
           const st = progressMap[c.id];
+          if (snoozed[c.id] > now) continue;
           if (!st || st.state === 'new') {
             newCards.push(c);
           } else if (st.due <= now) {
@@ -1483,8 +1485,9 @@
         let bestDue = Infinity;
         for (let i = 0; i < deck.length; i++) {
           const st = getCardState(deck[i].id);
-          if (st.due < bestDue) {
-            bestDue = st.due;
+          const readyAt = Math.max(st.due || 0, snoozed[deck[i].id] || 0);
+          if (readyAt < bestDue) {
+            bestDue = readyAt;
             best = deck[i];
           }
         }
@@ -1630,24 +1633,23 @@
         byId('lblPauseAuto').textContent = settings.pauseAuto.toFixed(1) + ' сек';
         byId('slPauseAuto').value = settings.pauseAuto;
 
-        byId('pillKeepMic').textContent = settings.keepMicDuringTTS ? 'ВКЛ' : 'ВЫКЛ';
-        byId('lblKeepMicDesc').textContent = settings.keepMicDuringTTS
-          ? 'ВКЛ (экспериментально — может конфликтовать с iOS)'
-          : 'ВЫКЛ (рекомендуется для iOS Safari — строгая очередь)';
       }
 
       // ============================================================
       // СТРОГО ПОСЛЕДОВАТЕЛЬНЫЙ МИКРОФОН ДЛЯ iOS SAFARI (continuous = false)
       // ============================================================
+      // Обрывает сессию. На iOS 27 после обрыва следующие сессии могут «оглохнуть»
+      // (WebKit bug 321436), поэтому в обычном ходе тренировки это НЕ вызывается:
+      // только по касанию кнопки, при уходе с экрана и если микрофон завис.
       function stopMicHard() {
-        clearTimeout(micRestartTimer);
-        micRestartTimer = null;
-        if (activeRec) {
-          const old = activeRec;
-          activeRec = null;
-          try { old.onstart = null; old.onaudiostart = null; old.onspeechstart = null; old.onresult = null; old.onnomatch = null; old.onerror = null; old.onend = null; } catch (e) {}
-          try { old.abort(); } catch (e) {}
-        }
+        if (!activeRec) return;
+        const old = activeRec;
+        const fin = activeFinish;
+        activeRec = null;
+        activeFinish = null;
+        if (fin) fin('cancelled');
+        try { old.abort(); } catch (e) {}
+        logEvent('Mic: сессия оборвана');
       }
 
       function normalizeRu(str) {
@@ -1678,16 +1680,17 @@
           return false;
         };
 
-        // 1. again (Забыл) — строго перед good!
-        if (hasSub(['не помню', 'не знаю', 'забыл', 'забыла', 'снова', 'один', 'again', 'forgot']) || hasToken(['1'])) {
+        // Числа — только отдельным словом, иначе «смотри» превращается в «три»
+        // 1. again (Забыл) — строго перед easy и good!
+        if (hasSub(['не помню', 'непомню', 'не знаю', 'незнаю', 'не легко', 'нелегко', 'забыл', 'снова', 'again', 'forgot']) || hasToken(['1', 'один'])) {
           return 'again';
         }
         // 2. easy (Легко)
-        if (hasSub(['легк', 'лехк', 'лигк', 'лего', 'лихо', 'изи', 'дальше', 'следующ', 'три', 'easy', 'next']) || hasToken(['3'])) {
+        if (hasSub(['легк', 'лехк', 'лигк', 'лего', 'лихо', 'изи', 'дальше', 'следующ', 'easy', 'next']) || hasToken(['3', 'три'])) {
           return 'easy';
         }
         // 3. good (Помню)
-        if (hasSub(['помню', 'вспомнил', 'знаю', 'хорошо', 'норм', 'два', 'good']) || hasToken(['да', 'ок', '2'])) {
+        if (hasSub(['помню', 'вспомнил', 'знаю', 'хорошо', 'норм', 'good']) || hasToken(['да', 'ок', '2', 'два'])) {
           return 'good';
         }
         // 4. repeat (Повтор)
@@ -1702,124 +1705,248 @@
         return null;
       }
 
-      function handleVoiceCommand(cmd, rawText) {
-        const now = Date.now();
-        if (now - lastCommandAt < 850) return;
-        lastCommandAt = now;
+      const CMD_LABELS = {
+        again: 'Забыл', good: 'Помню', easy: 'Легко',
+        repeat: 'Повтор', pause: 'Пауза', resume: 'Старт'
+      };
 
-        const labels = {
-          again: 'Забыл',
-          good: 'Помню',
-          easy: 'Легко',
-          repeat: 'Повтор',
-          pause: 'Пауза'
-        };
+      function matchResumeCommand(transcript) {
+        const clean = normalizeRu(transcript);
+        return /старт|продолж|дальше|поехали|start|continue/.test(clean) ? 'resume' : null;
+      }
 
-        logEvent('CMD MATCH: ' + cmd + ' («' + rawText + '»)');
-        stopMicHard();
-        setMicUI('heard-ok', '✓ Команда: «' + (labels[cmd] || cmd) + '»');
+      // ОДНА сессия микрофона. Возвращает { reason, cmd, raw }, где reason:
+      // cmd | heard (речь без команды) | silent | deaf (завис) | denied | unsupported | failed | cancelled
+      function listenOnce(matcher, hint) {
+        return new Promise(function (resolve) {
+          if (!SpeechRec) {
+            logEvent('Mic: SpeechRecognition API not supported');
+            resolve({ reason: 'unsupported' });
+            return;
+          }
+          stopMicHard();
 
-        if (cmd === 'again' || cmd === 'good' || cmd === 'easy') {
-          setTimeout(function () { rateAndAdvance(cmd); }, 180);
-        } else if (cmd === 'repeat') {
-          setTimeout(repeatCurrentCard, 180);
-        } else if (cmd === 'pause') {
-          stopTraining();
+          let done = false, cmd = null, raw = '', heard = false, errCode = '';
+          let idleTimer = null, graceTimer = null;
+          let rec = null;
+
+          const finish = function (reason) {
+            if (done) return;
+            done = true;
+            clearTimeout(idleTimer);
+            clearTimeout(graceTimer);
+            if (rec) {
+              rec.onstart = rec.onaudiostart = rec.onspeechstart = rec.onresult = null;
+              rec.onnomatch = rec.onerror = rec.onend = null;
+            }
+            if (activeRec === rec) { activeRec = null; activeFinish = null; }
+            resolve({ reason: reason, cmd: cmd, raw: raw });
+          };
+
+          const cutAndFinish = function (reason) {
+            const r = rec;
+            finish(reason);
+            try { r.abort(); } catch (e) {}
+          };
+
+          const armIdle = function (ms) {
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(function () {
+              logEvent('Mic: нет ответа от iOS ' + Math.round(ms / 1000) + ' с');
+              cutAndFinish(cmd ? 'cmd' : (heard ? 'heard' : 'deaf'));
+            }, ms);
+          };
+
+          try {
+            rec = new SpeechRec();
+            rec.continuous = false; // КРИТИЧНО ДЛЯ iOS SAFARI
+            rec.interimResults = true;
+            rec.maxAlternatives = 5;
+            rec.lang = 'ru-RU';
+            activeRec = rec;
+            activeFinish = finish;
+
+            rec.onstart = function () {
+              logEvent('Mic: onstart');
+              setMicUI('listening', hint);
+            };
+            rec.onaudiostart = function () { logEvent('Mic: onaudiostart'); };
+            rec.onspeechstart = function () {
+              logEvent('Mic: onspeechstart');
+              armIdle(LISTEN_MAX_MS);
+            };
+            rec.onnomatch = function () { logEvent('Mic: onnomatch'); };
+
+            rec.onresult = function (ev) {
+              let best = '';
+              let found = null;
+              for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                const res = ev.results[i];
+                if (res[0] && res[0].transcript) {
+                  best = res[0].transcript.trim();
+                  logEvent('Mic: onresult [' + (res.isFinal ? 'final' : 'interim') + ']: «' + best + '»');
+                }
+                for (let a = 0; a < res.length && !found; a++) {
+                  found = matcher((res[a] && res[a].transcript) || '');
+                }
+              }
+              if (!best) return;
+              heard = true;
+              armIdle(LISTEN_MAX_MS);
+              if (found) {
+                // Последний вариант важнее: «помню» может уточниться до «не помню»
+                cmd = found;
+                raw = best;
+                setMicUI('heard-ok', '✓ Команда: «' + CMD_LABELS[cmd] + '»');
+                if (!graceTimer) {
+                  graceTimer = setTimeout(function () {
+                    logEvent('Mic: iOS не закрыл сессию сам, закрываю');
+                    cutAndFinish('cmd');
+                  }, CMD_GRACE_MS);
+                }
+              } else if (!cmd) {
+                setMicUI('listening', '🎤 Слышу: «' + best + '»');
+              }
+            };
+
+            rec.onerror = function (ev) {
+              errCode = (ev && ev.error) ? ev.error : 'unknown';
+              logEvent('Mic: onerror: ' + errCode);
+              // onend после ошибки приходит не всегда — не ждём его вечно
+              armIdle(1500);
+            };
+
+            rec.onend = function () {
+              logEvent('Mic: onend');
+              if (cmd) finish('cmd');
+              else if (errCode === 'not-allowed' || errCode === 'service-not-allowed') finish('denied');
+              else finish(heard ? 'heard' : 'silent');
+            };
+
+            armIdle(LISTEN_MAX_MS);
+            logEvent('Mic: start()');
+            rec.start();
+          } catch (e) {
+            logEvent('Mic: start() exc: ' + (e.message || e));
+            finish('failed');
+          }
+        });
+      }
+
+      function micIsResting() {
+        return micDenied || Date.now() < micCooldownUntil;
+      }
+
+      // Следующая карточка БЕЗ оценки: прогресс не портится, слово вернётся позже
+      function advanceWithoutRating(card, token) {
+        snoozed[card.id] = Date.now() + SNOOZE_MS;
+        logEvent('Без оценки: #' + card.id + ' отложена на 10 мин');
+        currentCard = pickNextCard();
+        playCardFlow(token);
+      }
+
+      async function awaitVoiceCommand(card, token) {
+        let misses = 0;
+        while (token === flowToken && isRunning) {
+          phase = 'waiting_command';
+          setStatus('listening', 'Жду команду');
+          setMicUI('listening', '🎤 Включаю микрофон…');
+          if (!(await waitSafe(400, token))) return;
+
+          const r = await listenOnce(matchVoiceCommand, '🎤 Слушаю: Забыл / Помню / Легко');
+          if (token !== flowToken || !isRunning) return;
+
+          if (r.reason === 'cmd') {
+            logEvent('CMD MATCH: ' + r.cmd + ' («' + r.raw + '»)');
+            setMicUI('heard-ok', '✓ Команда: «' + CMD_LABELS[r.cmd] + '»');
+            if (r.cmd === 'repeat') repeatCurrentCard();
+            else if (r.cmd === 'pause') voicePause(token);
+            else rateAndAdvance(r.cmd);
+            return;
+          }
+
+          logEvent('Mic: без команды (' + r.reason + ')');
+          phase = 'speaking';
+
+          if (r.reason === 'denied' || r.reason === 'unsupported') {
+            micDenied = true;
+            showToast('Микрофон недоступен. Проверьте разрешение для микрофона и распознавания речи.', 'warn');
+            if (!(await speakOnce('Микрофон недоступен. Продолжаю без него.', 'ru-RU', 1, token))) return;
+            advanceWithoutRating(card, token);
+            return;
+          }
+
+          misses++;
+          if (misses >= 2) {
+            micCooldownUntil = Date.now() + MIC_COOLDOWN_MS;
+            if (!(await speakOnce('Не слышу вас. Полторы минуты продолжаю сама.', 'ru-RU', 1, token))) return;
+            advanceWithoutRating(card, token);
+            return;
+          }
+          // Короткая фраза обязательна: речь диктора перед стартом «оживляет» микрофон iOS.
+          // В ней не должно быть слов-команд, иначе программа услышит саму себя.
+          setMicUI('speaking', 'Не расслышала, переспрашиваю…');
+          if (!(await speakOnce('Не расслышала. Жду ответ.', 'ru-RU', 1, token))) return;
         }
       }
 
-      function spawnFreshMic(token) {
-        if (!SpeechRec) {
-          logEvent('Mic: SpeechRecognition API not supported');
-          setMicUI('', 'Микрофон не поддерживается браузером');
+      // Пауза голосом: снять её тоже можно голосом («старт», «продолжай», «дальше»)
+      async function voicePause(token) {
+        phase = 'speaking';
+        setStatus('paused', 'Пауза');
+        for (let i = 0; i < 5; i++) {
+          setMicUI('speaking', 'Пауза');
+          if (!(await speakOnce(i === 0 ? 'Пауза. Жду команду.' : 'Жду.', 'ru-RU', 1, token))) return;
+          if (!(await waitSafe(400, token))) return;
+          const r = await listenOnce(matchResumeCommand, '⏸ Пауза. Скажите «Старт»');
+          if (token !== flowToken || !isRunning) return;
+          if (r.reason === 'cmd') {
+            logEvent('CMD MATCH: resume («' + r.raw + '»)');
+            repeatCurrentCard();
+            return;
+          }
+          phase = 'speaking';
+        }
+        if (!(await speakOnce('Останавливаюсь.', 'ru-RU', 1, token))) return;
+        stopTraining();
+      }
+
+      // ============================================================
+      // ЭКРАН НЕ ГАСНЕТ ВО ВРЕМЯ ТРЕНИРОВКИ (иначе iOS останавливает и речь, и микрофон)
+      // ============================================================
+      async function keepScreenOn() {
+        if (!navigator.wakeLock) {
+          logEvent('Экран: Wake Lock не поддерживается');
           return;
         }
-        if (token !== flowToken || !isRunning || phase !== 'waiting_command' || settings.mode !== 'voice') {
-          return;
-        }
-
-        stopMicHard();
-
+        if (wakeLock) return;
         try {
-          const rec = new SpeechRec();
-          rec.continuous = false; // КРИТИЧНО ДЛЯ iOS SAFARI
-          rec.interimResults = true;
-          rec.maxAlternatives = 5;
-          rec.lang = 'ru-RU';
-          activeRec = rec;
-
-          rec.onstart = function () {
-            if (activeRec !== rec) return;
-            logEvent('Mic: onstart');
-            setMicUI('listening', '🎤 Слушаю: Забыл / Помню / Легко');
-          };
-
-          rec.onaudiostart = function () {
-            if (activeRec !== rec) return;
-            logEvent('Mic: onaudiostart');
-          };
-
-          rec.onspeechstart = function () {
-            if (activeRec !== rec) return;
-            logEvent('Mic: onspeechstart');
-          };
-
-          rec.onresult = function (ev) {
-            if (activeRec !== rec || token !== flowToken || phase !== 'waiting_command') return;
-
-            let bestText = '';
-            for (let i = ev.resultIndex; i < ev.results.length; i++) {
-              const res = ev.results[i];
-              const tag = res.isFinal ? 'final' : 'interim';
-              if (res[0] && res[0].transcript) {
-                bestText = res[0].transcript.trim();
-                logEvent('Mic: onresult [' + tag + ']: «' + bestText + '»');
-              }
-              for (let a = 0; a < res.length; a++) {
-                const alt = (res[a] && res[a].transcript) ? res[a].transcript : '';
-                const cmd = matchVoiceCommand(alt);
-                if (cmd) {
-                  handleVoiceCommand(cmd, alt.trim());
-                  return;
-                }
-              }
-            }
-
-            if (bestText) {
-              setMicUI('listening', '🎤 Слышу: «' + bestText + '»');
-            }
-          };
-
-          rec.onnomatch = function () {
-            if (activeRec !== rec) return;
-            logEvent('Mic: onnomatch');
-          };
-
-          rec.onerror = function (ev) {
-            if (activeRec !== rec) return;
-            const code = (ev && ev.error) ? ev.error : 'unknown';
-            logEvent('Mic: onerror: ' + code);
-            if (code === 'not-allowed' || code === 'service-not-allowed') {
-              setMicUI('', '⚠️ Доступ к микрофону запрещён (проверьте Safari)');
-            }
-          };
-
-          rec.onend = function () {
-            if (activeRec !== rec) return;
-            activeRec = null;
-            logEvent('Mic: onend');
-            if (token === flowToken && isRunning && phase === 'waiting_command' && settings.mode === 'voice') {
-              micRestartTimer = setTimeout(function () {
-                spawnFreshMic(token);
-              }, 250);
-            }
-          };
-
-          logEvent('Mic: start()');
-          rec.start();
+          const lock = await navigator.wakeLock.request('screen');
+          if (!isRunning || wakeLock) { lock.release(); return; }
+          wakeLock = lock;
+          lock.addEventListener('release', function () { if (wakeLock === lock) wakeLock = null; });
+          logEvent('Экран: не гаснет');
         } catch (e) {
-          logEvent('Mic: start() exc: ' + (e.message || e));
-          activeRec = null;
+          logEvent('Экран: Wake Lock отказ: ' + (e.message || e));
+        }
+      }
+
+      function letScreenSleep() {
+        const l = wakeLock;
+        wakeLock = null;
+        if (l) { try { l.release(); } catch (e) {} }
+      }
+
+      function onVisibilityChange() {
+        if (document.hidden) {
+          if (!isRunning) return;
+          logEvent('Экран погас или приложение свёрнуто');
+          stopTraining();
+          resumeOnShow = true;
+        } else if (resumeOnShow) {
+          resumeOnShow = false;
+          logEvent('Снова на экране: продолжаю');
+          startTraining();
         }
       }
 
@@ -1862,7 +1989,7 @@
         }
 
         testHeardAny = false;
-        setTestUI('🎤 Слушаю (7 сек)... скажите «Легко»', '');
+        setTestUI('🎤 Слушаю... скажите «Легко»', '');
 
         try {
           const rec = new SpeechRec();
@@ -1916,10 +2043,13 @@
           rec.start();
 
           testTimer = setTimeout(function () {
-            if (testRec) {
-              try { testRec.stop(); } catch (e) {}
+            if (testRec !== rec) return;
+            logEvent('Mic[TEST]: нет ответа 15 с');
+            stopIsolatedMicTest();
+            if (!testHeardAny) {
+              setTestUI('⚠️ Микрофон включился, но звук не дошёл. Закройте приложение полностью (смахните вверх) и откройте снова', 'warn');
             }
-          }, 7000);
+          }, LISTEN_MAX_MS);
         } catch (e) {
           logEvent('Mic[TEST]: start() exc: ' + (e.message || e));
           setTestUI('⚠️ Не удалось запустить микрофон: ' + (e.message || e), 'warn');
@@ -1948,71 +2078,89 @@
         });
       }
 
-      async function speakOnce(text, lang, rate, token) {
-        if (!text || token !== flowToken || !isRunning) return false;
-        if (!window.speechSynthesis) return true;
-
-        if (!settings.keepMicDuringTTS) {
-          stopMicHard();
-        }
-
-        if (cancelTTSIfNeeded()) {
-          if (!(await waitSafe(70, token))) return false;
-        }
-
+      // Одна попытка: 'ok' | 'dropped' (iOS проглотил фразу) | 'stale'
+      function speakAttempt(text, lang, rate, token) {
         return new Promise(function (resolve) {
-          if (token !== flowToken || !isRunning) {
-            resolve(false);
-            return;
-          }
-
           let done = false;
-          const finish = function (ok) {
+          let startTimer = null, endTimer = null;
+
+          const finish = function (res) {
             if (done) return;
             done = true;
-            clearTimeout(watchdog);
+            clearTimeout(startTimer);
+            clearTimeout(endTimer);
             window._activeUtterance = null;
-            resolve(ok && token === flowToken && isRunning);
+            resolve(token === flowToken && isRunning ? res : 'stale');
           };
 
-          const utt = new SpeechSynthesisUtterance(String(text));
+          const utt = new SpeechSynthesisUtterance(text);
           utt.lang = lang;
           utt.rate = rate;
           window._activeUtterance = utt; // Защита от GC на iOS Safari
 
+          utt.onstart = function () { clearTimeout(startTimer); };
           utt.onend = function () {
             logEvent('TTS end (' + lang + ')');
-            finish(true);
+            finish('ok');
           };
-
           utt.onerror = function (e) {
             const code = (e && e.error) ? e.error : 'unknown';
             logEvent('TTS err (' + lang + '): ' + code);
-            finish(true);
+            finish(code === 'not-allowed' ? 'dropped' : 'ok');
           };
 
-          const timeoutMs = Math.max(3500, String(text).length * 135 + 2200);
-          const watchdog = setTimeout(function () {
-            logEvent('TTS watchdog (' + lang + ')');
-            finish(true);
-          }, timeoutMs);
+          startTimer = setTimeout(function () {
+            if (window.speechSynthesis.speaking && !window.speechSynthesis.pending) return;
+            logEvent('TTS: фраза не зазвучала (' + lang + ')');
+            finish('dropped');
+          }, TTS_START_MS);
 
-          logEvent('TTS speak (' + lang + '): ' + String(text).slice(0, 28));
+          endTimer = setTimeout(function () {
+            logEvent('TTS watchdog (' + lang + ')');
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            finish('ok');
+          }, Math.max(4500, text.length * 150 / rate + 3000));
+
+          logEvent('TTS speak (' + lang + '): ' + text.slice(0, 28));
           try {
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
             window.speechSynthesis.speak(utt);
           } catch (e) {
             logEvent('TTS exc: ' + (e.message || e));
-            finish(true);
+            finish('dropped');
           }
         });
+      }
+
+      async function speakOnce(text, lang, rate, token) {
+        if (!text || token !== flowToken || !isRunning) return false;
+        if (!window.speechSynthesis) return true;
+
+        for (let attempt = 0; attempt < 2; attempt++) {
+          // Зависшая фраза держит всю очередь, пока не вызвать cancel()
+          if (cancelTTSIfNeeded()) {
+            if (!(await waitSafe(120, token))) return false;
+          }
+          const res = await speakAttempt(String(text), lang, rate, token);
+          if (res === 'stale') return false;
+          if (res === 'ok') { ttsDropStreak = 0; return true; }
+        }
+
+        ttsDropStreak++;
+        if (ttsDropStreak >= 2) {
+          // Раньше программа молча «читала» дальше. Теперь честно останавливается.
+          ttsDropStreak = 0;
+          stopTraining();
+          setMicUI('', '⚠️ iPhone отключил диктора. Нажмите «Старт»');
+          return false;
+        }
+        return true;
       }
 
       async function playCardFlow(token) {
         if (!currentCard || token !== flowToken || !isRunning) return;
         const card = currentCard;
         phase = 'speaking';
-
-        if (!settings.keepMicDuringTTS) stopMicHard();
 
         renderCard(card, false);
         setStatus('speaking', 'Озвучка слова');
@@ -2032,8 +2180,6 @@
       async function speakFullAnswer(card, token) {
         if (token !== flowToken || !isRunning) return;
         phase = 'speaking';
-
-        if (!settings.keepMicDuringTTS) stopMicHard();
 
         renderCard(card, true);
         setStatus('speaking', 'Озвучка ответа');
@@ -2104,13 +2250,14 @@
           applyRating(card, 'good');
           currentCard = pickNextCard();
           playCardFlow(token);
+        } else if (micIsResting()) {
+          // Микрофон отдыхает: идём дальше без оценки, руки не нужны
+          setStatus('paused', 'Следующее слово…');
+          setMicUI('', micDenied ? 'Микрофон недоступен, продолжаю без него' : 'Микрофон отдыхает, скоро включу');
+          if (!(await waitSafe(settings.pauseAuto * 1000, token))) return;
+          advanceWithoutRating(card, token);
         } else {
-          // Режим «Голос»: ждём 400 мс после завершения TTS, чтобы iOS AVAudioSession освободил динамик
-          phase = 'waiting_command';
-          setStatus('listening', 'Жду команду');
-          setMicUI('listening', '🎤 Включаю микрофон…');
-          if (!(await waitSafe(400, token))) return;
-          spawnFreshMic(token);
+          awaitVoiceCommand(card, token);
         }
       }
 
@@ -2125,7 +2272,11 @@
 
         isRunning = true;
         phase = 'speaking';
+        micCooldownUntil = 0;
+        micDenied = false;
+        resumeOnShow = false;
         syncModeUI();
+        keepScreenOn();
 
         if (!currentCard) currentCard = pickNextCard();
         logEvent('Start training (' + settings.mode + ')');
@@ -2136,6 +2287,8 @@
         flowToken++;
         isRunning = false;
         phase = 'idle';
+        resumeOnShow = false;
+        letScreenSleep();
         stopMicHard();
         cancelTTSIfNeeded();
         clearHighlights();
@@ -2154,6 +2307,7 @@
         isRunning = true;
         phase = 'speaking';
         syncModeUI();
+        keepScreenOn();
         logEvent('Repeat card #' + currentCard.id);
         playCardFlow(flowToken);
       }
@@ -2391,9 +2545,14 @@
 
         // Клик по статусной плашке микрофона — разбудить микрофон вручную
         onClick('btnMicWake', function () {
-          if (settings.mode === 'voice' && isRunning && phase === 'waiting_command') {
-            logEvent('Mic: manual tap-to-wake');
-            spawnFreshMic(flowToken);
+          if (settings.mode !== 'voice' || !isRunning) return;
+          logEvent('Mic: manual tap-to-wake');
+          micCooldownUntil = 0;
+          micDenied = false;
+          if (phase === 'waiting_command') {
+            flowToken++;
+            stopMicHard();
+            awaitVoiceCommand(currentCard, flowToken);
           }
         });
 
@@ -2445,12 +2604,6 @@
         });
         byId('slPauseAuto').addEventListener('input', function (e) {
           settings.pauseAuto = parseFloat(e.target.value);
-          saveSettings();
-        });
-
-        // Экспериментальный тумблер
-        onClick('btnToggleKeepMic', function () {
-          settings.keepMicDuringTTS = !settings.keepMicDuringTTS;
           saveSettings();
         });
 
@@ -2519,6 +2672,7 @@
       document.addEventListener('DOMContentLoaded', function () {
         generateAppIcons();
         loadSavedState();
+        document.addEventListener('visibilitychange', onVisibilityChange);
         bindAllEvents();
 
         if (lsGet(LS.AUTH, '') !== '1') {
@@ -2530,6 +2684,7 @@
         currentCard = pickNextCard();
         renderCard(currentCard, false);
         logEvent('App v' + APP_VERSION + ' ready');
+        logEvent((navigator.standalone ? 'Ярлык' : 'Браузер') + ' · ' + navigator.userAgent);
         syncWithGitHub(false);
       });
     })();
