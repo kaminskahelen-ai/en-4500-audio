@@ -370,6 +370,15 @@
         <input id="postPauseSlider" type="range" min="1" max="5" step="1" value="2" class="w-full accent-indigo-500 cursor-pointer" />
       </div>
 
+      <!-- Целевая удерживаемость FSRS -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="retentionSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Целевая удерживаемость (FSRS)</label>
+          <span id="retentionValueLabel" class="text-sm font-bold text-emerald-400">85%</span>
+        </div>
+        <input id="retentionSlider" type="range" min="80" max="95" step="1" value="85" class="w-full accent-emerald-500 cursor-pointer" />
+      </div>
+
       <!-- Ручной импорт / экспорт JSON -->
       <div class="pt-3 border-t border-white/10 space-y-2">
         <label class="block w-full py-2.5 px-4 rounded-xl bg-oled-surface hover:bg-white/10 border border-oled-border text-slate-200 text-center text-xs font-semibold cursor-pointer transition">
@@ -542,6 +551,7 @@
         rate: 1.0,
         pauseSec: 3,
         postPauseSec: 2,
+        retention: 85,
         fullContext: true,
         mode: 'auto'
       },
@@ -553,14 +563,18 @@
         isRunning: false,
         currentCard: null,
         phase: 'idle',
-        cycleToken: 0,
+        speechToken: 0,
         activeTimers: [],
         pauseIntervalId: null,
+        watchdogIntervalId: null,
         voiceEn: null,
         voiceRu: null,
         recognition: null,
         recognitionSupported: false,
         isListening: false,
+        shouldListen: false,
+        actionLocked: false,
+        lastCommandFlashUntil: 0,
         wakeLock: null
       }
     };
@@ -771,6 +785,8 @@
     function computeNextFSRS(prev, rating) {
       const now = Date.now();
       let { stability, difficulty, reps, lapses } = prev;
+      const targetRetention = (appState.settings.retention || 85) / 100;
+      const retentionScale = Math.log(targetRetention) / Math.log(0.85);
 
       if (rating === 1) {
         lapses += 1;
@@ -791,7 +807,7 @@
         reps += 1;
       }
 
-      const intervalDays = Math.round(stability);
+      const intervalDays = Math.max(1, Math.round(stability * retentionScale));
       return { stability, difficulty, intervalDays, reps, lapses, due: now + intervalDays * DAY_MS };
     }
 
@@ -853,15 +869,18 @@
 
     function sleepSafe(ms, token) {
       return new Promise((resolve) => {
-        if (token !== appState.runtime.cycleToken) return resolve(false);
-        const id = setTimeout(() => resolve(token === appState.runtime.cycleToken), ms);
+        if (token !== appState.runtime.speechToken) return resolve(false);
+        const id = setTimeout(() => resolve(token === appState.runtime.speechToken), ms);
         appState.runtime.activeTimers.push(id);
       });
     }
 
     function speakText(text, lang, rate, token) {
       return new Promise((resolve) => {
-        if (token !== appState.runtime.cycleToken) return resolve(false);
+        if (token !== appState.runtime.speechToken) return resolve(false);
+        // Строго выключаем микрофон до старта TTS (критично для iOS AVAudioSession)
+        stopMicHard();
+
         const cleanText = String(text || '').trim();
         if (!('speechSynthesis' in window) || !cleanText) {
           return sleepSafe(400, token).then(resolve);
@@ -879,7 +898,8 @@
           const finish = () => {
             if (settled) return;
             settled = true;
-            resolve(token === appState.runtime.cycleToken);
+            if (token !== appState.runtime.speechToken) return resolve(false);
+            resolve(true);
           };
 
           utter.onend = finish;
@@ -893,24 +913,53 @@
         }
       });
     }
-
-    function buildFormsSpeech(lemma, formsStr) {
-      if (!formsStr) return '';
-      const parts = formsStr.split(/[—–\-;]+/).map(s => s.trim()).filter(Boolean);
-      return [lemma, ...parts].join(', ');
+    function normalizeTranscript(raw) {
+      return String(raw || '')
+        .toLowerCase()
+        .replace(/ё/g, 'е')
+        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
-    function parseCollocations(collocationsStr) {
-      if (!collocationsStr) return [];
-      return collocationsStr
-        .split(';')
-        .map(item => item.trim())
-        .filter(Boolean)
-        .map(item => {
-          const parts = item.split(/\s*[—–]\s*|\s+-\s+/);
-          return { en: (parts[0] || '').trim(), ru: (parts[1] || '').trim() };
-        })
-        .filter(pair => pair.en);
+    function matchVoiceCommand(normalizedText) {
+      if (!normalizedText) return null;
+
+      const hasAny = (keywords) => {
+        for (const kw of keywords) {
+          if (kw.length === 1) {
+            if (new RegExp(`(^|\\s)${kw}(\\s|$)`).test(normalizedText)) return true;
+          } else if (normalizedText.includes(kw)) {
+            return true;
+          }
+        }
+        return false;
+      };
+
+      // Сначала проверяем составные / специфичные команды
+      if (hasAny(['весь контекст', 'полный контекст'])) {
+        return { type: 'full_context', label: 'Весь контекст' };
+      }
+      if (hasAny(['не помню', 'не знаю', 'забыл', 'забыла', 'забыли', 'снова', 'повторить', 'ошибка', 'плохо', 'again', 'forgot', 'один', '1'])) {
+        return { type: 'rate', rating: 1, label: 'Забыл' };
+      }
+      if (hasAny(['легко', 'лехко', 'лигко', 'изи', 'просто', 'отлично', 'супер', 'easy', 'три', '3'])) {
+        return { type: 'rate', rating: 3, label: 'Легко' };
+      }
+      if (hasAny(['помню', 'вспомнил', 'вспомнила', 'знаю', 'хорошо', 'нормально', 'окей', 'ок', 'good', 'remember', 'два', '2'])) {
+        return { type: 'rate', rating: 2, label: 'Помню' };
+      }
+      if (hasAny(['повтори', 'еще раз', 'контекст', 'repeat'])) {
+        return { type: 'repeat', label: 'Повтор' };
+      }
+      if (hasAny(['пауза', 'стоп', 'хватит', 'pause', 'stop'])) {
+        return { type: 'pause', label: 'Пауза' };
+      }
+      if (appState.runtime.phase === 'front_wait' && hasAny(['ответ', 'покажи', 'перевод', 'дальше', 'следующее', 'show', 'answer', 'готов', 'готово'])) {
+        return { type: 'reveal', label: 'Ответ' };
+      }
+
+      return null;
     }
 
     function initSpeechRecognition() {
@@ -928,78 +977,147 @@
       const rec = new SR();
       rec.lang = 'ru-RU';
       rec.continuous = false;
-      rec.interimResults = false;
+      rec.interimResults = true;
       rec.maxAlternatives = 3;
 
       rec.onstart = () => {
         appState.runtime.isListening = true;
-        updateVoiceUI('Слушаю: «Забыл», «Помню», «Легко», «Повтори», «Пауза»', true, false);
+        if (Date.now() >= appState.runtime.lastCommandFlashUntil) {
+          updateVoiceUI('🎤 Слушаю: «Забыл / Помню / Легко»…', true, false, 'listening');
+        }
       };
 
       rec.onresult = (event) => {
-        appState.runtime.isListening = false;
-        const transcripts = [];
-        for (let i = 0; i < event.results[0].length; i++) {
-          transcripts.push(event.results[0][i].transcript.toLowerCase().trim());
+        if (!appState.runtime.shouldListen || appState.runtime.actionLocked) return;
+
+        let liveDisplay = '';
+        const candidates = [];
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const res = event.results[i];
+          if (res[0] && res[0].transcript) {
+            liveDisplay = res[0].transcript.trim();
+          }
+          for (let j = 0; j < res.length; j++) {
+            if (res[j] && res[j].transcript) {
+              candidates.push(res[j].transcript);
+            }
+          }
         }
-        handleVoiceCommand(transcripts.join(' '));
+
+        if (liveDisplay && Date.now() >= appState.runtime.lastCommandFlashUntil) {
+          updateVoiceUI(`🎤 Слушаю: «${liveDisplay}»`, true, false, 'listening');
+        }
+
+        for (const raw of candidates) {
+          const norm = normalizeTranscript(raw);
+          const cmd = matchVoiceCommand(norm);
+          if (cmd) {
+            executeRecognizedCommand(cmd);
+            return;
+          }
+        }
       };
 
       rec.onerror = (event) => {
         appState.runtime.isListening = false;
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          updateVoiceUI('Нет доступа к микрофону', false, true);
-        } else if (event.error === 'no-speech') {
-          if (appState.runtime.isRunning && appState.settings.mode === 'voice' && appState.runtime.phase === 'listening') {
-            setTimeout(() => {
-              if (appState.runtime.isRunning && appState.runtime.phase === 'listening') startListening();
-            }, 350);
-          }
-        } else if (event.error !== 'aborted') {
-          updateVoiceUI('Микрофон недоступен', false, true);
+          appState.runtime.shouldListen = false;
+          updateVoiceUI('Нет доступа к микрофону', false, true, 'error');
+        } else if (event.error === 'no-speech' || event.error === 'aborted' || event.error === 'network' || event.error === 'audio-capture') {
+          // Мягкий перезапуск обеспечит onend или watchdog
+        } else {
+          updateVoiceUI('Микрофон недоступен', false, true, 'error');
         }
       };
 
-      rec.onend = () => { appState.runtime.isListening = false; };
+      rec.onend = () => {
+        appState.runtime.isListening = false;
+        if (
+          appState.runtime.shouldListen &&
+          !appState.runtime.actionLocked &&
+          appState.runtime.isRunning &&
+          appState.settings.mode === 'voice'
+        ) {
+          setTimeout(() => {
+            if (
+              appState.runtime.shouldListen &&
+              !appState.runtime.actionLocked &&
+              appState.runtime.isRunning &&
+              appState.settings.mode === 'voice'
+            ) {
+              startMicSafe();
+            }
+          }, 120);
+        }
+      };
+
       appState.runtime.recognition = rec;
     }
 
-    function startListening() {
+    function startMicSafe() {
       if (!appState.runtime.recognitionSupported || !appState.runtime.recognition) {
-        updateVoiceUI('Микрофон не поддерживается браузером', false, true);
+        updateVoiceUI('Микрофон не поддерживается браузером', false, true, 'error');
         return;
       }
-      try { appState.runtime.recognition.start(); } catch (e) {}
+      if (!appState.runtime.shouldListen || appState.runtime.actionLocked) return;
+      if (window.speechSynthesis && window.speechSynthesis.speaking) return;
+      if (appState.runtime.isListening) return;
+
+      try {
+        appState.runtime.recognition.start();
+      } catch (e) {
+        // Игнорируем InvalidStateError, если сессия уже стартует
+      }
     }
 
-    function stopListening() {
-      if (appState.runtime.recognition && appState.runtime.isListening) {
-        try { appState.runtime.recognition.abort(); } catch (e) {}
+    function stopMicHard() {
+      appState.runtime.shouldListen = false;
+      if (appState.runtime.recognition) {
+        try {
+          appState.runtime.recognition.abort();
+        } catch (e) {}
       }
       appState.runtime.isListening = false;
     }
 
-    function handleVoiceCommand(text) {
-      updateVoiceUI(`Распознано: «${text}»`, false, false);
-      if (/весь контекст|полный контекст/.test(text)) {
+    function executeRecognizedCommand(cmd) {
+      if (appState.runtime.actionLocked) return;
+      appState.runtime.actionLocked = true;
+      appState.runtime.lastCommandFlashUntil = Date.now() + 900;
+
+      // Мгновенная визуальная вспышка распознанной команды
+      updateVoiceUI(`✓ Команда: «${cmd.label}»`, false, false, 'confirmed');
+      stopMicHard();
+
+      if (cmd.type === 'full_context') {
         toggleFullContext();
         replayAnswerAudio();
-      } else if (/забыл|не помню|сложно|плохо|снова|один/.test(text)) {
-        rateCurrentCard(1);
-      } else if (/легко|просто|изи|три/.test(text)) {
-        rateCurrentCard(3);
-      } else if (/помню|знаю|да|хорошо|два|дальше|следующ/.test(text)) {
-        rateCurrentCard(2);
-      } else if (/повтор|контекст|ещё раз|еще раз/.test(text)) {
+      } else if (cmd.type === 'rate') {
+        rateCurrentCard(cmd.rating);
+      } else if (cmd.type === 'repeat') {
         replayAnswerAudio();
-      } else if (/пауза|стоп|хватит|останови/.test(text)) {
+      } else if (cmd.type === 'pause') {
         pauseSession();
-      } else {
-        updateVoiceUI(`Не понял «${text}». Скажите: Забыл / Помню / Легко`, false, false);
-        setTimeout(() => {
-          if (appState.runtime.isRunning && appState.runtime.phase === 'listening') startListening();
-        }, 700);
+      } else if (cmd.type === 'reveal') {
+        revealAndSpeakAnswer();
       }
+    }
+
+    function startMicWatchdog() {
+      if (appState.runtime.watchdogIntervalId) return;
+      appState.runtime.watchdogIntervalId = setInterval(() => {
+        if (
+          appState.runtime.isRunning &&
+          appState.settings.mode === 'voice' &&
+          appState.runtime.shouldListen &&
+          !appState.runtime.actionLocked &&
+          !appState.runtime.isListening &&
+          !(window.speechSynthesis && window.speechSynthesis.speaking)
+        ) {
+          startMicSafe();
+        }
+      }, 1500);
     }
 
     /**
@@ -1020,10 +1138,11 @@
       if (el) el.classList.add('speak-active');
     }
 
-    function cancelActiveCycle() {
-      appState.runtime.cycleToken += 1;
+    function stopAllSpeechAndTimers() {
+      appState.runtime.speechToken += 1;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      stopListening();
+      stopMicHard();
+      appState.runtime.actionLocked = false;
       clearInterval(appState.runtime.pauseIntervalId);
       appState.runtime.activeTimers.forEach(id => clearTimeout(id));
       appState.runtime.activeTimers = [];
@@ -1037,50 +1156,64 @@
         const start = Date.now();
         setPauseBar(0);
 
+        // В голосовом режиме разрешаем сказать «Ответ / Перевод» во время ожидания
+        if (appState.settings.mode === 'voice' && appState.runtime.isRunning) {
+          setTimeout(() => {
+            if (token === appState.runtime.speechToken && appState.runtime.phase === 'front_wait') {
+              appState.runtime.shouldListen = true;
+              startMicSafe();
+            }
+          }, 250);
+        }
+
         appState.runtime.pauseIntervalId = setInterval(() => {
-          if (token !== appState.runtime.cycleToken) {
+          if (token !== appState.runtime.speechToken) {
             clearInterval(appState.runtime.pauseIntervalId);
             return;
           }
           const elapsed = Date.now() - start;
           setPauseBar(Math.min(100, (elapsed / totalMs) * 100));
           const left = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
-          setPhase('thinking', `Вспомните… ${left} с`);
+          setPhase('front_wait', `Вспомните… ${left} с`);
         }, 60);
 
         const id = setTimeout(() => {
           clearInterval(appState.runtime.pauseIntervalId);
           setPauseBar(100);
-          resolve(token === appState.runtime.cycleToken);
+          stopMicHard();
+          resolve(token === appState.runtime.speechToken);
         }, totalMs);
         appState.runtime.activeTimers.push(id);
       });
     }
 
     async function speakAnswerPhase(card, token) {
+      if (token !== appState.runtime.speechToken) return false;
+      stopMicHard();
+
       const enRate = appState.settings.rate;
       const ruRate = Math.min(1.15, Math.max(0.95, enRate + 0.05));
       revealCardBack(true);
 
       if (!appState.settings.fullContext) {
         highlightSection('secTranslation');
-        setPhase('speaking', 'Перевод (RU)');
+        setPhase('back_tts', 'Перевод (RU)');
         if (!(await speakText(card.translation, 'ru-RU', ruRate, token))) return false;
 
         if (card.example_en) {
           if (!(await sleepSafe(350, token))) return false;
           highlightSection('secExampleEn');
-          setPhase('speaking', 'Пример (EN)');
+          setPhase('back_tts', 'Пример (EN)');
           if (!(await speakText(card.example_en, 'en-US', enRate, token))) return false;
         }
         clearHighlights();
-        return true;
+        return token === appState.runtime.speechToken;
       }
 
       // РЕЖИМ «ВЕСЬ КОНТЕКСТ»
       if (card.forms && card.forms.trim()) {
         highlightSection('secForms');
-        setPhase('speaking', 'Формы глагола');
+        setPhase('back_tts', 'Формы глагола');
         if (!(await speakText('Формы:', 'ru-RU', ruRate, token))) return false;
         if (!(await sleepSafe(280, token))) return false;
         if (!(await speakText(buildFormsSpeech(card.lemma, card.forms), 'en-US', enRate, token))) return false;
@@ -1088,14 +1221,14 @@
       }
 
       highlightSection('secTranslation');
-      setPhase('speaking', 'Перевод (RU)');
+      setPhase('back_tts', 'Перевод (RU)');
       if (!(await speakText(card.translation, 'ru-RU', ruRate, token))) return false;
       if (!(await sleepSafe(400, token))) return false;
 
       const pairs = parseCollocations(card.collocations);
       if (pairs.length > 0) {
         highlightSection('secCollocations');
-        setPhase('speaking', 'Сочетания и фразовые');
+        setPhase('back_tts', 'Сочетания и фразовые');
         if (!(await speakText('Сочетания:', 'ru-RU', ruRate, token))) return false;
         if (!(await sleepSafe(300, token))) return false;
 
@@ -1112,7 +1245,7 @@
 
       if (card.example_en) {
         highlightSection('secExampleEn');
-        setPhase('speaking', 'Пример (EN)');
+        setPhase('back_tts', 'Пример (EN)');
         if (!(await speakText('Пример:', 'ru-RU', ruRate, token))) return false;
         if (!(await sleepSafe(280, token))) return false;
         if (!(await speakText(card.example_en, 'en-US', enRate, token))) return false;
@@ -1121,39 +1254,50 @@
 
       if (card.example_ru) {
         highlightSection('secExampleRu');
-        setPhase('speaking', 'Перевод примера (RU)');
+        setPhase('back_tts', 'Перевод примера (RU)');
         if (!(await speakText(card.example_ru, 'ru-RU', ruRate, token))) return false;
       }
 
       clearHighlights();
-      return true;
+      return token === appState.runtime.speechToken;
     }
 
     async function finishCardAfterAnswer(token) {
-      if (token !== appState.runtime.cycleToken || !appState.runtime.isRunning) return;
+      if (token !== appState.runtime.speechToken || !appState.runtime.isRunning) return;
 
       if (appState.settings.mode === 'auto') {
         const waitSec = appState.settings.postPauseSec;
         setPhase('waiting', `Дальше через ${waitSec} с…`);
-        updateVoiceUI(`Авто-поток: переход через ${waitSec} с`, false, false);
+        updateVoiceUI(`Авто-поток: переход через ${waitSec} с`, false, false, 'neutral');
         const ok = await sleepSafe(waitSec * 1000, token);
         if (!ok || !appState.runtime.isRunning) return;
         rateCurrentCard(2, true);
       } else {
-        setPhase('listening', 'Жду команду…');
-        if (appState.runtime.recognitionSupported) startListening();
-        else updateVoiceUI('Микрофон недоступен — нажмите кнопку или перейдите в Авто-поток', false, true);
+        setPhase('back_wait', 'Жду команду…');
+        if (appState.runtime.recognitionSupported) {
+          // Ждём 250 мс после окончания TTS перед открытием микрофона (защита AVAudioSession на iOS)
+          const ok = await sleepSafe(250, token);
+          if (!ok || !appState.runtime.isRunning) return;
+          appState.runtime.actionLocked = false;
+          appState.runtime.shouldListen = true;
+          if (Date.now() >= appState.runtime.lastCommandFlashUntil) {
+            updateVoiceUI('🎤 Слушаю: «Забыл / Помню / Легко»…', true, false, 'listening');
+          }
+          startMicSafe();
+        } else {
+          updateVoiceUI('Микрофон недоступен — нажмите кнопку или перейдите в Авто-поток', false, true, 'error');
+        }
       }
     }
 
     async function runCardCycle(card) {
-      cancelActiveCycle();
-      const token = appState.runtime.cycleToken;
+      stopAllSpeechAndTimers();
+      const token = appState.runtime.speechToken;
       appState.runtime.currentCard = card;
       renderCard(card, false);
 
       highlightSection('secLemma');
-      setPhase('speaking', 'Слово (EN)');
+      setPhase('front_tts', 'Слово (EN)');
       if (!(await speakText(card.lemma, 'en-US', appState.settings.rate, token)) || !appState.runtime.isRunning) return;
       clearHighlights();
 
@@ -1162,16 +1306,20 @@
       await finishCardAfterAnswer(token);
     }
 
-    async function replayAnswerAudio() {
+    async function revealAndSpeakAnswer() {
       const card = appState.runtime.currentCard;
       if (!card) return;
-      cancelActiveCycle();
-      const token = appState.runtime.cycleToken;
+      stopAllSpeechAndTimers();
+      const token = appState.runtime.speechToken;
       const wasRunning = appState.runtime.isRunning;
 
       if (!(await speakAnswerPhase(card, token))) return;
       if (wasRunning) await finishCardAfterAnswer(token);
       else setPhase('idle', 'Готов');
+    }
+
+    async function replayAnswerAudio() {
+      await revealAndSpeakAnswer();
     }
 
     function startSession() {
@@ -1183,10 +1331,10 @@
 
     function pauseSession() {
       appState.runtime.isRunning = false;
-      cancelActiveCycle();
+      stopAllSpeechAndTimers();
       releaseWakeLock();
       setPhase('idle', 'Пауза');
-      updateVoiceUI('Сессия на паузе. Нажмите «Старт»', false, false);
+      updateVoiceUI('Сессия на паузе. Нажмите «Старт»', false, false, 'neutral');
       updatePlayPauseButton();
     }
 
@@ -1211,6 +1359,8 @@
       const card = appState.runtime.currentCard;
       if (!card) return;
 
+      stopAllSpeechAndTimers();
+
       const next = computeNextFSRS(getCardState(card.card_id), rating);
       appState.progress[card.card_id] = next;
 
@@ -1233,7 +1383,6 @@
       if (appState.runtime.isRunning) {
         runCardCycle(nextCard);
       } else {
-        cancelActiveCycle();
         appState.runtime.currentCard = nextCard;
         renderCard(nextCard, false);
       }
@@ -1297,12 +1446,12 @@
       dot.className = 'relative w-2 h-2 rounded-full transition-colors';
       ring.classList.add('hidden');
 
-      if (phase === 'speaking') {
+      if (phase === 'front_tts' || phase === 'back_tts') {
         dot.classList.add('bg-indigo-400');
         ring.className = 'absolute inset-0 rounded-full bg-indigo-400 animate-pulse-ring';
-      } else if (phase === 'thinking') {
+      } else if (phase === 'front_wait') {
         dot.classList.add('bg-amber-400');
-      } else if (phase === 'listening') {
+      } else if (phase === 'back_wait') {
         dot.classList.add('bg-emerald-400');
         ring.className = 'absolute inset-0 rounded-full bg-emerald-400 animate-pulse-ring';
       } else {
@@ -1314,11 +1463,26 @@
       document.getElementById('pauseProgressBar').style.width = `${percent}%`;
     }
 
-    function updateVoiceUI(message, isActiveMic, showQuickAutoBtn = false) {
-      document.getElementById('voiceStatusText').textContent = message;
-      document.getElementById('micBadge').className = isActiveMic
+    function updateVoiceUI(message, isActiveMic, showQuickAutoBtn = false, tone = 'neutral') {
+      const bar = document.getElementById('voiceStatusBar');
+      const textEl = document.getElementById('voiceStatusText');
+      const badge = document.getElementById('micBadge');
+
+      textEl.textContent = message;
+      badge.className = isActiveMic
         ? 'w-2 h-2 rounded-full bg-emerald-400 animate-mic-active shrink-0'
-        : 'w-2 h-2 rounded-full bg-slate-600 shrink-0';
+        : tone === 'confirmed'
+          ? 'w-2 h-2 rounded-full bg-emerald-400 shrink-0'
+          : 'w-2 h-2 rounded-full bg-slate-600 shrink-0';
+
+      if (tone === 'confirmed') {
+        bar.className = 'mt-3 pt-2.5 px-2.5 pb-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-between gap-2 text-[11px] text-emerald-200 font-semibold transition-colors';
+      } else if (tone === 'listening') {
+        bar.className = 'mt-3 pt-2.5 px-2.5 pb-1.5 rounded-xl bg-indigo-500/10 border border-indigo-400/25 flex items-center justify-between gap-2 text-[11px] text-indigo-200 transition-colors';
+      } else {
+        bar.className = 'mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between gap-2 text-[11px] text-slate-400 transition-colors';
+      }
+
       document.getElementById('btnQuickAuto').classList.toggle('hidden', !showQuickAutoBtn);
     }
 
@@ -1389,6 +1553,8 @@
       document.getElementById('pauseValueLabel').textContent = `${appState.settings.pauseSec} сек`;
       document.getElementById('postPauseSlider').value = appState.settings.postPauseSec;
       document.getElementById('postPauseValueLabel').textContent = `${appState.settings.postPauseSec} сек`;
+      document.getElementById('retentionSlider').value = appState.settings.retention || 85;
+      document.getElementById('retentionValueLabel').textContent = `${appState.settings.retention || 85}%`;
     }
 
     function showToast(message, type = 'info') {
@@ -1496,7 +1662,10 @@
       document.getElementById('btnFullContext').addEventListener('click', toggleFullContext);
       document.getElementById('btnPlayPause').addEventListener('click', togglePlayPause);
       document.getElementById('btnReplayAnswer').addEventListener('click', replayAnswerAudio);
-      document.getElementById('btnRevealManual').addEventListener('click', () => revealCardBack(true));
+      document.getElementById('btnRevealManual').addEventListener('click', () => {
+        if (appState.runtime.isRunning) revealAndSpeakAnswer();
+        else revealCardBack(true);
+      });
       document.getElementById('btnForgot').addEventListener('click', () => rateCurrentCard(1));
       document.getElementById('btnRemember').addEventListener('click', () => rateCurrentCard(2));
       document.getElementById('btnEasy').addEventListener('click', () => rateCurrentCard(3));
@@ -1551,6 +1720,15 @@
         saveSettings();
       });
 
+      document.getElementById('retentionSlider').addEventListener('input', (e) => {
+        appState.settings.retention = parseInt(e.target.value, 10);
+        document.getElementById('retentionValueLabel').textContent = `${appState.settings.retention}%`;
+        saveSettings();
+        if (appState.runtime.currentCard) {
+          renderCard(appState.runtime.currentCard, !document.getElementById('cardBackArea').classList.contains('opacity-0'));
+        }
+      });
+
       document.getElementById('fileImportJson').addEventListener('change', (e) => {
         handleJsonImport(e.target.files[0]);
         e.target.value = '';
@@ -1592,6 +1770,7 @@
       loadLocalState();
       initVoices();
       initSpeechRecognition();
+      startMicWatchdog();
       bindEvents();
       updateFullContextUI();
       updateModeUI();
