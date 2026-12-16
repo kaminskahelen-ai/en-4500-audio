@@ -1,423 +1,17 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
+<!-- ... existing code ... -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Английский 4500 · Hands-Free v4.0</title>
+  <title>English 4500 · Hands-Free v4.1</title>
 
   <!-- Настройки PWA и полноэкранного режима для iPhone (iOS Home Screen) -->
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="English 4500" />
-  <meta name="theme-color" content="#0b0d12" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
-  <link id="favIcon" rel="icon" type="image/png" href="" />
-
-  <style>
-    /* =========================================================================
-       БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС (0 ВНЕШНИХ ЗАВИСИМОСТЕЙ)
-       ========================================================================= */
+<!-- ... existing code ... -->
     :root {
       --bg: #0b0d12;
-      --card: #141821;
+      --card: #151822;
       --surface: #1b202d;
-      --border: #252c3d;
-      --text: #f3f4f6;
-      --muted: #94a3b8;
-      --subtle: #64748b;
-      --indigo: #6366f1;
-      --indigo-soft: rgba(99, 102, 241, 0.16);
-      --indigo-border: rgba(99, 102, 241, 0.45);
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.16);
-      --emerald-border: rgba(16, 185, 129, 0.45);
-      --rose: #f43f5e;
-      --rose-soft: rgba(244, 63, 94, 0.16);
-      --rose-border: rgba(244, 63, 94, 0.42);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.16);
-      --amber-border: rgba(245, 158, 11, 0.45);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      height: 100%;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overscroll-behavior-y: none;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    button, input {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @keyframes pulseRing {
-      0% { transform: scale(0.9); opacity: 0.75; }
-      70% { transform: scale(1.45); opacity: 0; }
-      100% { transform: scale(1.45); opacity: 0; }
-    }
-
-    @keyframes micPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-      50% { transform: scale(1.12); box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-6px); }
-      40%, 80% { transform: translateX(6px); }
-    }
-
-    .animate-spin { animation: spin 0.9s linear infinite; }
-    .animate-shake { animation: shake 0.35s ease-in-out; }
-
-    /* =========================================================================
-       ЭКРАН ВХОДА ПО ПАРОЛЮ
-       ========================================================================= */
-    .access-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .access-card {
-      width: 100%;
-      max-width: 380px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .access-brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-    }
-
-    .access-logo {
-      width: 60px;
-      height: 60px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(16, 185, 129, 0.18));
-      border: 1px solid var(--indigo-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .access-title { font-size: 20px; font-weight: 800; }
-    .access-sub { font-size: 13px; color: var(--muted); }
-
-    .input-wrap { position: relative; }
-
-    .text-input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 44px 14px 16px;
-      font-size: 16px;
-      color: #fff;
-      outline: none;
-    }
-
-    .text-input:focus { border-color: var(--indigo); }
-
-    .toggle-pass-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      padding: 6px;
-      color: var(--muted);
-    }
-
-    .access-error {
-      font-size: 12.5px;
-      color: #fb7185;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px;
-      border-radius: 14px;
-      background: var(--indigo);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    /* =========================================================================
-       ОСНОВНОЙ КОНТЕЙНЕР ПРИЛОЖЕНИЯ
-       ========================================================================= */
-    .app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100dvh;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 10px 14px 14px;
-      gap: 9px;
-    }
-
-    /* ВЕРХНЯЯ ПАНЕЛЬ */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: var(--indigo-soft);
-      border: 1px solid var(--indigo-border);
-      color: #a5b4fc;
-      font-weight: 800;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-meta { min-width: 0; }
-
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .brand-name {
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ver-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 5px;
-      border-radius: 6px;
-      background: var(--emerald-soft);
-      border: 1px solid var(--emerald-border);
-      color: #6ee7b7;
-      flex-shrink: 0;
-    }
-
-    .brand-deck {
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .segmented {
-      display: flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2px;
-    }
-
-    .seg-btn {
-      padding: 6px 9px;
-      border-radius: 9px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .seg-btn.active {
-      background: var(--indigo);
-      color: #fff;
-    }
-
-    .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ПАНЕЛЬ «ВЕСЬ КОНТЕКСТ» И СЧЁТЧИКИ */
-    .top-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .context-pill {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: left;
-    }
-
-    .context-pill.is-on {
-      background: rgba(99, 102, 241, 0.13);
-      border-color: var(--indigo-border);
-    }
-
-    .context-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .context-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .context-pill.is-on .context-icon {
-      background: rgba(99, 102, 241, 0.25);
-      color: #c7d2fe;
-    }
-
-    .context-title { font-size: 13px; font-weight: 700; color: #fff; }
-    .context-desc { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .context-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-
-    .pill-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-    }
-
-    .context-pill.is-on .pill-badge {
-      background: rgba(99, 102, 241, 0.3);
-      color: #e0e7ff;
-    }
-
-    .switch-track {
-      width: 38px;
-      height: 20px;
-      border-radius: 999px;
-      background: #334155;
-      position: relative;
-    }
-
-    .context-pill.is-on .switch-track { background: var(--indigo); }
-
-    .switch-knob {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #fff;
-      transition: transform 0.2s;
-    }
-
-    .context-pill.is-on .switch-knob { transform: translateX(18px); }
-
+<!-- ... existing code ... -->
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
 
@@ -430,350 +24,90 @@
     }
 
     .stat-val { font-size: 14px; font-weight: 800; line-height: 1.15; }
-    .stat-val.c-due { color: #fbbf24; }
+    .stat-val.c-due { color: #818cf8; }
+    .stat-val.c-proc { color: #fbbf24; }
     .stat-val.c-done { color: #34d399; }
-    .stat-val.c-all { color: #818cf8; }
+    .stat-val.c-all { color: #e2e8f0; }
     .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
-    /* =========================================================================
-       КАРТОЧКА СЛОВА
-       ========================================================================= */
-    .card-stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .flashcard {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 265px;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-
-    .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; }
-    .tag-rank { background: rgba(255, 255, 255, 0.07); color: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .tag-pos { background: var(--indigo-soft); color: #a5b4fc; }
-    .tag-cefr { background: var(--emerald-soft); color: #6ee7b7; }
-
-    .phase-indicator {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .dot-wrap { position: relative; width: 14px; height: 14px; display: flex; align-items: center; justify-content: center; }
-    .dot-ring { position: absolute; inset: 0; border-radius: 50%; animation: pulseRing 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
-    .dot-core { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--subtle); }
-
-    .recall-bar-track { width: 100%; height: 4px; background: var(--surface); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
-    .recall-bar-fill { height: 100%; width: 0%; background: var(--indigo); border-radius: 999px; transition: width 0.08s linear; }
-
-    .card-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      text-align: center;
-      gap: 8px;
-    }
-
-    .speak-block {
-      border-radius: 14px;
-      padding: 6px 10px;
-      border: 1px solid transparent;
-      transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .speak-block.speaking-now {
-      background-color: rgba(99, 102, 241, 0.18) !important;
-      border-color: rgba(129, 140, 248, 0.55) !important;
-      box-shadow: 0 0 16px rgba(99, 102, 241, 0.22);
-    }
-
-    .lemma-text { font-size: 34px; font-weight: 800; letter-spacing: -0.6px; color: #fff; line-height: 1.1; }
-    .ipa-text { margin-top: 4px; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #a5b4fc; }
-    .forms-block { font-size: 13px; color: #e2e8f0; font-weight: 600; }
-    .forms-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--subtle); margin-right: 6px; }
-
-    .answer-area {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      transition: opacity 0.2s ease;
-    }
-
-    .answer-area.masked { opacity: 0; pointer-events: none; }
-
-    .translation-text { font-size: 20px; font-weight: 700; color: #34d399; line-height: 1.25; }
-    .collocations-block { background: rgba(255, 255, 255, 0.03); font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
-    .example-en { font-size: 14px; font-weight: 600; color: #f8fafc; line-height: 1.35; }
-    .example-ru { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
-
-    /* =========================================================================
-       ЖИВАЯ ПАНЕЛЬ МИКРОФОНА И СТАТУСА
-       ========================================================================= */
-    .voice-bar {
+    /* БАННЕР ОБНОВЛЕНИЯ ПРОГРАММЫ */
+    .update-banner {
       width: 100%;
-      border-radius: 16px;
-      padding: 11px 13px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(16, 185, 129, 0.16));
+      border: 1px solid var(--indigo-border);
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      cursor: pointer;
-      touch-action: manipulation;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .voice-bar.state-listening { background: rgba(99, 102, 241, 0.14); border-color: var(--indigo-border); }
-    .voice-bar.state-matched   { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald-border); }
-    .voice-bar.state-warn      { background: var(--amber-soft); border-color: var(--amber-border); }
-
-    .voice-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .voice-bar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-
-    .mic-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--subtle); flex-shrink: 0; }
-    .mic-dot.active { background: var(--emerald); animation: micPulse 1.4s ease-in-out infinite; }
-    .mic-dot.warn   { background: var(--amber); }
-
-    .voice-status { font-size: 12.5px; font-weight: 600; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .voice-heard {
+    .update-banner-text {
       font-size: 12px;
-      color: #a5b4fc;
-      background: rgba(0, 0, 0, 0.28);
-      border-radius: 10px;
-      padding: 6px 10px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 700;
+      color: #e0e7ff;
+      line-height: 1.3;
     }
 
-    .mini-chip {
-      padding: 6px 10px;
-      border-radius: 9px;
+    .update-banner-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--indigo);
+      color: #fff;
       font-size: 11.5px;
-      font-weight: 700;
-      background: var(--indigo-soft);
-      color: #c7d2fe;
+      font-weight: 800;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* =========================================================================
-       НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ
-       ========================================================================= */
-    .footer-controls { display: flex; flex-direction: column; gap: 8px; }
-
-    .rating-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
-    .rate-btn-fsrs {
-      padding: 13px 6px;
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-weight: 800;
-      font-size: 14px;
-      border: 1px solid transparent;
-    }
-
-    .rate-btn-fsrs small { font-size: 10.5px; font-weight: 600; opacity: 0.8; }
-    .btn-again { background: var(--rose-soft); border-color: var(--rose-border); color: #fda4af; }
-    .btn-good  { background: var(--indigo-soft); border-color: var(--indigo-border); color: #c7d2fe; }
-    .btn-easy  { background: var(--emerald-soft); border-color: var(--emerald-border); color: #6ee7b7; }
-
-    .main-actions { display: flex; gap: 8px; }
-
-    .btn-play-pause {
-      flex: 1;
-      padding: 15px 18px;
-      border-radius: 18px;
-      background: #ffffff;
-      color: #0b0d12;
-      font-size: 16px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .btn-repeat {
-      padding: 15px 16px;
-      border-radius: 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* =========================================================================
-       МОДАЛЬНЫЕ ОКНА
-       ========================================================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    @media (min-width: 520px) {
-      .modal-backdrop { align-items: center; padding: 16px; }
-    }
-
-    .modal-sheet {
+    .btn-force-update {
       width: 100%;
-      max-width: 460px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px 24px 0 0;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    @media (min-width: 520px) {
-      .modal-sheet { border-radius: 24px; }
-    }
-
-    .modal-head { display: flex; align-items: center; justify-content: space-between; }
-    .modal-title { font-size: 17px; font-weight: 800; }
-
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .setting-group { display: flex; flex-direction: column; gap: 8px; }
-    .setting-label-row {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(16, 185, 129, 0.18));
+      border: 1px solid var(--indigo-border);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
+      gap: 10px;
+      text-align: left;
     }
-    .setting-val { color: #a5b4fc; text-transform: none; }
 
-    .rate-options { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .rate-opt-btn {
-      padding: 9px 4px;
-      border-radius: 11px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      color: #cbd5e1;
-    }
-    .rate-opt-btn.active { background: var(--indigo-soft); border-color: var(--indigo); color: #fff; }
+    .btn-force-update-title { font-size: 13.5px; font-weight: 800; color: #fff; }
+    .btn-force-update-sub { font-size: 11px; color: #a7f3d0; margin-top: 2px; }
 
-    input[type="range"] { width: 100%; accent-color: var(--indigo); height: 6px; }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 11px 14px;
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: #e2e8f0;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-      display: block;
-      cursor: pointer;
     }
 
-    .btn-danger {
+    .toggle-row-title { font-size: 12.5px; font-weight: 700; color: #e2e8f0; }
+    .toggle-row-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .progress-textarea {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: var(--rose-soft);
-      border: 1px solid var(--rose-border);
-      color: #fda4af;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-    .diag-box {
+      min-height: 68px;
       background: #090b10;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-    }
-
-    .diag-log {
-      max-height: 160px;
-      overflow-y: auto;
+      border-radius: 12px;
+      padding: 8px 10px;
+      color: #cbd5e1;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      line-height: 1.45;
-      color: #94a3b8;
-      white-space: pre-wrap;
-      word-break: break-word;
+      font-size: 11px;
+      resize: vertical;
+      outline: none;
     }
 
-    .toast-container {
-      position: fixed;
-      top: calc(env(safe-area-inset-top) + 12px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      width: 90%;
-      max-width: 380px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      pointer-events: none;
-    }
-
+    .progress-textarea:focus { border-color: var(--indigo); }
+<!-- ... existing code ... -->
     .toast {
       padding: 10px 14px;
       border-radius: 14px;
@@ -785,51 +119,34 @@
       color: #f8fafc;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
       transition: opacity 0.25s, transform 0.25s;
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
     }
 
-    .toast.success { background: #064e3b; border-color: var(--emerald-border); color: #a7f3d0; }
-    .toast.warn    { background: #451a03; border-color: var(--amber-border); color: #fde68a; }
-    .toast.error   { background: #4c0519; border-color: var(--rose-border); color: #fecdd3; }
-  </style>
-</head>
-<body>
-
-  <!-- ЭКРАН ВХОДА ПО ПАРОЛЮ -->
-  <div id="accessGate" class="access-gate">
-    <div id="accessCard" class="access-card">
+    .toast-action-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+<!-- ... existing code ... -->
       <div class="access-brand">
         <div class="access-logo">EN</div>
-        <div class="access-title">Английский 4500 <span class="ver-badge">v4.0</span></div>
+        <div class="access-title">English 4500 <span class="ver-badge">v4.1</span></div>
         <div class="access-sub">Аудио-тренажёр Hands-Free · введите код доступа</div>
       </div>
-
-      <form id="accessForm" autocomplete="off" style="display:flex;flex-direction:column;gap:12px;">
-        <div class="input-wrap">
-          <input id="accessInput" type="password" class="text-input" placeholder="Пароль доступа" required />
-          <button id="btnTogglePass" type="button" class="toggle-pass-btn" aria-label="Показать пароль">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </button>
-        </div>
-        <div id="accessError" class="access-error hidden">Неверный пароль. Попробуйте ещё раз.</div>
-        <button id="btnAccessSubmit" type="submit" class="btn-primary">Войти</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
-  <div id="appShell" class="app-shell hidden">
-
-    <!-- ШАПКА -->
-    <header class="topbar">
+<!-- ... existing code ... -->
       <div class="brand-group">
         <div class="brand-badge">EN</div>
         <div class="brand-meta">
           <div class="brand-title-row">
-            <span class="brand-name">Английский 4500</span>
-            <span class="ver-badge">v4.0</span>
+            <span class="brand-name">English 4500</span>
+            <span id="appVersionBadge" class="ver-badge">v4.1</span>
           </div>
           <div id="deckStatusBadge" class="brand-deck">Колода · 30 слов</div>
         </div>
@@ -837,49 +154,28 @@
 
       <div class="topbar-actions">
         <div class="segmented" role="group" aria-label="Режим работы">
-          <button id="btnModeVoice" type="button" class="seg-btn">🎤 Голос</button>
-          <button id="btnModeAuto" type="button" class="seg-btn">▶ Авто</button>
+          <button id="btnModeAuto" type="button" class="seg-btn">Авто-поток</button>
+          <button id="btnModeVoice" type="button" class="seg-btn">Голос</button>
         </div>
 
-        <button id="btnSyncTop" type="button" class="icon-btn" title="Обновить колоду">
-          <svg id="syncIconTop" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-          </svg>
-        </button>
-
-        <button id="btnOpenSettings" type="button" class="icon-btn" title="Настройки">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-        </button>
-      </div>
-    </header>
+        <button id="btnSyncTop" type="button" class="icon-btn" title="Проверить обновления и колоду">
+<!-- ... existing code ... -->
+    <!-- БАННЕР НОВОЙ ВЕРСИИ ПРОГРАММЫ -->
+    <div id="updateBanner" class="update-banner hidden">
+      <div id="updateBannerText" class="update-banner-text">Доступна новая версия программы</div>
+      <button id="btnForceUpdateBanner" type="button" class="update-banner-btn">Обновить сейчас</button>
+    </div>
 
     <!-- КНОПКА «ВЕСЬ КОНТЕКСТ» И СТАТИСТИКА -->
-    <section class="top-controls">
-      <button id="btnFullContext" type="button" class="context-pill is-on">
-        <div class="context-left">
-          <div class="context-icon">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
-            </svg>
-          </div>
-          <div style="min-width:0;">
-            <div class="context-title">Весь контекст</div>
-            <div id="fullContextDesc" class="context-desc">Формы, сочетания, пример и перевод</div>
-          </div>
-        </div>
-        <div class="context-right">
-          <span id="fullContextBadge" class="pill-badge">ВКЛ</span>
-          <div class="switch-track"><div class="switch-knob"></div></div>
-        </div>
-      </button>
-
+<!-- ... existing code ... -->
       <div class="stats-row">
         <div class="stat-box">
-          <div id="statRemaining" class="stat-val c-due">30</div>
-          <div class="stat-lbl">На сегодня</div>
+          <div id="statDue" class="stat-val c-due">30</div>
+          <div class="stat-lbl">Сегодня</div>
+        </div>
+        <div class="stat-box">
+          <div id="statLearning" class="stat-val c-proc">0</div>
+          <div class="stat-lbl">В процессе</div>
         </div>
         <div class="stat-box">
           <div id="statLearned" class="stat-val c-done">0</div>
@@ -887,150 +183,35 @@
         </div>
         <div class="stat-box">
           <div id="statTotal" class="stat-val c-all">30</div>
-          <div class="stat-lbl">Всего слов</div>
+          <div class="stat-lbl">В колоде</div>
         </div>
       </div>
     </section>
-
-    <!-- КАРТОЧКА СЛОВА И ПЛАШКА МИКРОФОНА -->
-    <main class="card-stage">
-      <div class="flashcard">
-        <div>
-          <div class="card-header">
-            <div class="tags">
-              <span id="cardRank" class="tag tag-rank">#1</span>
-              <span id="cardPos" class="tag tag-pos">verb</span>
-              <span id="cardCefr" class="tag tag-cefr">A1</span>
-            </div>
-            <div class="phase-indicator">
-              <div class="dot-wrap">
-                <span id="phaseRing" class="dot-ring hidden"></span>
-                <span id="phaseDot" class="dot-core"></span>
-              </div>
-              <span id="phaseLabel">Готов</span>
-            </div>
-          </div>
-
-          <div class="recall-bar-track">
-            <div id="recallBarFill" class="recall-bar-fill"></div>
-          </div>
-        </div>
-
-        <div class="card-body">
-          <div id="blkWord" class="speak-block">
-            <div id="cardLemma" class="lemma-text">be</div>
-            <div id="cardIpa" class="ipa-text">/biː/</div>
-          </div>
-
-          <div id="blkForms" class="speak-block forms-block hidden">
-            <span class="forms-label">Формы:</span>
-            <span id="cardForms">was, were — been</span>
-          </div>
-
-          <div id="answerArea" class="answer-area masked">
-            <div id="blkTranslation" class="speak-block">
-              <div id="cardTranslation" class="translation-text">быть, являться, находиться</div>
-            </div>
-
-            <div id="blkCollocations" class="speak-block collocations-block hidden">
-              <div id="cardCollocations"></div>
-            </div>
-
-            <div style="display:flex;flex-direction:column;gap:4px;">
-              <div id="blkExampleEn" class="speak-block">
-                <div id="cardExampleEn" class="example-en"></div>
-              </div>
-              <div id="blkExampleRu" class="speak-block">
-                <div id="cardExampleRu" class="example-ru"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ПЛАШКА МИКРОФОНА / СТАТУСА (ТАП СИНХРОННО ПЕРЕЗАПУСКАЕТ МИКРОФОН) -->
-      <div id="voiceBar" class="voice-bar" role="button" tabindex="0">
-        <div class="voice-bar-top">
-          <div class="voice-bar-left">
-            <span id="micDot" class="mic-dot"></span>
-            <span id="voiceStatusText" class="voice-status">Нажмите «Старт» для начала</span>
-          </div>
-          <button id="btnReveal" type="button" class="mini-chip">Показать ответ</button>
-        </div>
-        <div id="voiceHeardBox" class="voice-heard hidden">Слышу: «...»</div>
-      </div>
-    </main>
-
-    <!-- НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ -->
-    <footer class="footer-controls">
-      <div class="rating-grid">
-        <button id="btnAgain" type="button" class="rate-btn-fsrs btn-again">
-          <span>Забыл</span>
-          <small id="intAgain">1 мин</small>
-        </button>
-        <button id="btnGood" type="button" class="rate-btn-fsrs btn-good">
-          <span>Помню</span>
-          <small id="intGood">1 дн</small>
-        </button>
-        <button id="btnEasy" type="button" class="rate-btn-fsrs btn-easy">
-          <span>Легко</span>
-          <small id="intEasy">4 дн</small>
-        </button>
-      </div>
-
-      <div class="main-actions">
-        <button id="btnPlayPause" type="button" class="btn-play-pause">
-          <svg id="iconPlay" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8 5.14v14l11-7-11-7z" />
-          </svg>
-          <svg id="iconPause" class="hidden" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
-          </svg>
-          <span id="playPauseLabel">Старт</span>
-        </button>
-
-        <button id="btnRepeat" type="button" class="btn-repeat" title="Повторить">
-          <svg width="18" height="18" fill="none" stroke="#818cf8" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-          </svg>
-          <span>Повтор</span>
-        </button>
-      </div>
-    </footer>
-  </div>
-
+<!-- ... existing code ... -->
   <!-- МОДАЛЬНОЕ ОКНО: НАСТРОЙКИ -->
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">Настройки · v4.0</div>
+        <div class="modal-title">Настройки · v4.1</div>
         <button id="btnCloseSettings" type="button" class="close-btn">✕</button>
       </div>
 
+      <!-- Принудительное обновление программы -->
+      <button id="btnForceUpdateSettings" type="button" class="btn-force-update">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="20" height="20" fill="none" stroke="#a5b4fc" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <div>
+            <div class="btn-force-update-title">Принудительно обновить программу</div>
+            <div class="btn-force-update-sub">Сбросит кэш iOS · Прогресс сохранится</div>
+          </div>
+        </div>
+        <span class="ver-badge">v4.1</span>
+      </button>
+
       <!-- Скорость речи -->
-      <div class="setting-group">
-        <div class="setting-label-row">
-          <span>Скорость речи</span>
-          <span id="lblRate" class="setting-val">0.95×</span>
-        </div>
-        <div class="rate-options" id="rateOptions">
-          <button type="button" class="rate-opt-btn" data-rate="0.75">0.75×</button>
-          <button type="button" class="rate-opt-btn" data-rate="0.85">0.85×</button>
-          <button type="button" class="rate-opt-btn" data-rate="0.95">0.95×</button>
-          <button type="button" class="rate-opt-btn" data-rate="1.05">1.05×</button>
-          <button type="button" class="rate-opt-btn" data-rate="1.2">1.2×</button>
-        </div>
-      </div>
-
-      <!-- Пауза на обдумывание -->
-      <div class="setting-group">
-        <div class="setting-label-row">
-          <span>Пауза на обдумывание</span>
-          <span id="lblRecall" class="setting-val">2.5 с</span>
-        </div>
-        <input id="sliderRecall" type="range" min="1" max="6" step="0.5" value="2.5" />
-      </div>
-
+<!-- ... existing code ... -->
       <!-- Пауза авто-потока -->
       <div class="setting-group">
         <div class="setting-label-row">
@@ -1040,1032 +221,97 @@
         <input id="sliderAutoNext" type="range" min="0.8" max="5" step="0.2" value="1.8" />
       </div>
 
+      <!-- Резервный тумблер поведения микрофона -->
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <span>Микрофон на iOS</span>
+        </div>
+        <button id="btnToggleKeepMic" type="button" class="toggle-row">
+          <div style="text-align:left;">
+            <div class="toggle-row-title">Не отключать микрофон во время речи</div>
+            <div id="lblKeepMicDesc" class="toggle-row-sub">ВКЛ · стабильнее для iPhone Safari</div>
+          </div>
+          <span id="badgeKeepMic" class="pill-badge">ВКЛ</span>
+        </button>
+      </div>
+
       <!-- Колода и прогресс -->
       <div class="setting-group">
         <div class="setting-label-row">
           <span>Колода и прогресс</span>
           <span id="lblDeckInfo" class="setting-val">30 слов</span>
         </div>
-        <button id="btnSyncModal" type="button" class="btn-primary">Обновить колоду (./deck.json)</button>
+        <button id="btnSyncModal" type="button" class="btn-primary">Проверить обновления и ./deck.json</button>
         <div class="btn-row-2">
           <label class="btn-secondary">
-            Импорт JSON
+            Импорт колоды
             <input id="fileImportDeck" type="file" accept=".json,application/json" class="hidden" />
           </label>
           <button id="btnAskReset" type="button" class="btn-danger">Сбросить прогресс</button>
+        </div>
+      </div>
+
+      <!-- Экспорт / Импорт прогресса JSON -->
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <span>Резервная копия прогресса (JSON)</span>
+        </div>
+        <textarea id="progressJsonArea" class="progress-textarea" placeholder="Нажмите «Экспорт», чтобы получить JSON, или вставьте сюда сохранённый JSON и нажмите «Импорт»"></textarea>
+        <div class="btn-row-2">
+          <button id="btnExportProgress" type="button" class="btn-secondary">Экспорт (скопировать)</button>
+          <button id="btnImportProgress" type="button" class="btn-secondary">Импорт из поля</button>
         </div>
         <button id="btnLogout" type="button" class="btn-secondary">Выйти (сменить пароль)</button>
       </div>
 
       <!-- Диагностический мини-лог -->
-      <div class="setting-group">
-        <div class="setting-label-row">
-          <span>Диагностический лог (20 событий)</span>
-          <button id="btnCopyLog" type="button" class="mini-chip">Скопировать лог</button>
-        </div>
-        <div class="diag-box">
-          <div id="diagLogView" class="diag-log">Журнал пуст</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО: ПОДТВЕРЖДЕНИЕ СБРОСА -->
-  <div id="resetModal" class="modal-backdrop hidden">
-    <div class="modal-sheet" style="max-width:360px;">
-      <div class="modal-title">Сбросить весь прогресс?</div>
-      <p style="font-size:13px;color:var(--muted);line-height:1.45;">
-        Все интервалы повторений FSRS будут обнулены. Загруженная колода слов останется.
-      </p>
-      <div class="btn-row-2">
-        <button id="btnCancelReset" type="button" class="btn-secondary">Отмена</button>
-        <button id="btnConfirmReset" type="button" class="btn-danger">Сбросить</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST-УВЕДОМЛЕНИЯ -->
-  <div id="toastContainer" class="toast-container"></div>
-
-  <script>
-    'use strict';
-
-    /**
-     * =========================================================================
-     * 0. ГЛОБАЛЬНЫЙ ПЕРЕХВАТ ОШИБОК И ДИАГНОСТИЧЕСКИЙ ЛОГ (20 СОБЫТИЙ)
-     * =========================================================================
-     */
-    const diagLog = [];
-    function logEvent(msg) {
-      try {
-        const ts = new Date().toTimeString().slice(0, 8);
-        diagLog.push('[' + ts + '] ' + String(msg));
-        if (diagLog.length > 20) diagLog.shift();
-        const el = document.getElementById('diagLogView');
-        if (el) el.textContent = diagLog.join('\n');
-      } catch (e) {}
-    }
-
-    window.onerror = function (message, source, lineno) {
-      const txt = 'ERR: ' + message + ' (L' + lineno + ')';
-      logEvent(txt);
-      try {
-        const st = document.getElementById('voiceStatusText');
-        if (st) st.textContent = txt;
-      } catch (e) {}
-      return false;
-    };
-
-    window.addEventListener('unhandledrejection', function (event) {
-      const reason = event && event.reason ? (event.reason.message || String(event.reason)) : 'Promise rejected';
-      const txt = 'ASYNC ERR: ' + reason;
-      logEvent(txt);
-      try {
-        const st = document.getElementById('voiceStatusText');
-        if (st) st.textContent = txt;
-      } catch (e) {}
-    });
-
-    /**
-     * =========================================================================
-     * 1. КОНСТАНТЫ И ВСТРОЕННАЯ КОЛОДА (30 НЕПРАВИЛЬНЫХ ГЛАГОЛОВ, AmE)
-     * =========================================================================
-     */
+<!-- ... existing code ... -->
     const ACCESS_PASSWORD = 'english2026';
+    const APP_VERSION = '4.1';
 
     const STORAGE = {
-      AUTH: 'en4500_v4_auth',
-      DECK: 'en4500_v4_deck',
-      DECK_META: 'en4500_v4_deck_meta',
-      PROGRESS: 'en4500_v4_progress',
-      SETTINGS: 'en4500_v4_settings'
-    };
-
-    const DEFAULT_DECK = [
-      { card_id: "en_0001", rank: 1, lemma: "be", pos: "verb", ipa: "/biː/", cefr: "A1", forms: "was, were — been", translation: "быть, являться, находиться", collocations: "be about to — собираться сделать; be over — закончиться", example_en: "The movie will be over in ten minutes.", example_ru: "Фильм закончится через десять минут." },
-      { card_id: "en_0002", rank: 2, lemma: "have", pos: "verb", ipa: "/hæv/", cefr: "A1", forms: "had — had", translation: "иметь, обладать; приходиться", collocations: "have to — быть должным; have a look — взглянуть", example_en: "We have to leave early to catch the morning train.", example_ru: "Нам нужно выехать рано, чтобы успеть на утренний поезд." },
-      { card_id: "en_0003", rank: 3, lemma: "do", pos: "verb", ipa: "/duː/", cefr: "A1", forms: "did — done", translation: "делать, выполнять", collocations: "do your best — сделать всё возможное; do without — обходиться без", example_en: "Could you do me a quick favor and hold this?", example_ru: "Можешь оказать мне небольшую услугу и подержать это?" },
-      { card_id: "en_0004", rank: 4, lemma: "say", pos: "verb", ipa: "/seɪ/", cefr: "A1", forms: "said — said", translation: "говорить, сказать", collocations: "needless to say — само собой разумеется; say hello — передать привет", example_en: "Did he say when he would be back from the trip?", example_ru: "Он сказал, когда вернётся из поездки?" },
-      { card_id: "en_0005", rank: 5, lemma: "get", pos: "verb", ipa: "/ɡɛt/", cefr: "A1", forms: "got — gotten", translation: "получать; становиться; добираться", collocations: "get up — вставать; get along — ладить", example_en: "I usually get home around seven in the evening.", example_ru: "Обычно я добираюсь домой около семи вечера." },
-      { card_id: "en_0006", rank: 6, lemma: "make", pos: "verb", ipa: "/meɪk/", cefr: "A1", forms: "made — made", translation: "делать, создавать; заставлять", collocations: "make sure — убедиться; make up — придумать, помириться", example_en: "Please make sure the door is locked before you leave.", example_ru: "Пожалуйста, убедись, что дверь заперта, перед тем как уйти." },
-      { card_id: "en_0007", rank: 7, lemma: "go", pos: "verb", ipa: "/ɡoʊ/", cefr: "A1", forms: "went — gone", translation: "идти, ехать; уходить", collocations: "go on — продолжать; go out — выходить в свет", example_en: "Let's go out for coffee after work today.", example_ru: "Давай сходим выпить кофе сегодня после работы." },
-      { card_id: "en_0008", rank: 8, lemma: "know", pos: "verb", ipa: "/noʊ/", cefr: "A1", forms: "knew — known", translation: "знать; быть знакомым", collocations: "let me know — дай мне знать; get to know — узнать поближе", example_en: "Let me know as soon as you arrive at the station.", example_ru: "Дай мне знать, как только приедешь на вокзал." },
-      { card_id: "en_0009", rank: 9, lemma: "take", pos: "verb", ipa: "/teɪk/", cefr: "A1", forms: "took — taken", translation: "брать; занимать (время)", collocations: "take off — взлетать, снимать одежду; take care of — заботиться о", example_en: "It takes about twenty minutes to walk to the park.", example_ru: "Прогулка до парка занимает около двадцати минут." },
-      { card_id: "en_0010", rank: 10, lemma: "see", pos: "verb", ipa: "/siː/", cefr: "A1", forms: "saw — seen", translation: "видеть; понимать; встречаться", collocations: "see off — провожать; see through — видеть насквозь", example_en: "We went to the airport to see our friends off.", example_ru: "Мы поехали в аэропорт, чтобы проводить друзей." },
-      { card_id: "en_0011", rank: 11, lemma: "come", pos: "verb", ipa: "/kʌm/", cefr: "A1", forms: "came — come", translation: "приходить, приезжать", collocations: "come up with — придумать; come across — случайно наткнуться", example_en: "She came up with a brilliant idea for the project.", example_ru: "Она придумала блестящую идею для проекта." },
-      { card_id: "en_0012", rank: 12, lemma: "think", pos: "verb", ipa: "/θɪŋk/", cefr: "A1", forms: "thought — thought", translation: "думать, считать, полагать", collocations: "think over — обдумать; think twice — подумать дважды", example_en: "I need a couple of days to think it over.", example_ru: "Мне нужна пара дней, чтобы всё это обдумать." },
-      { card_id: "en_0013", rank: 13, lemma: "give", pos: "verb", ipa: "/ɡɪv/", cefr: "A1", forms: "gave — given", translation: "давать; дарить", collocations: "give up — сдаваться, бросать; give in — уступать", example_en: "Don't give up just because the first try failed.", example_ru: "Не сдавайся только потому, что первая попытка не удалась." },
-      { card_id: "en_0014", rank: 14, lemma: "find", pos: "verb", ipa: "/faɪnd/", cefr: "A1", forms: "found — found", translation: "находить; обнаруживать", collocations: "find out — выяснить, узнать; find a way — найти способ", example_en: "I will find out what time the store opens tomorrow.", example_ru: "Я выясню, во сколько завтра открывается магазин." },
-      { card_id: "en_0015", rank: 15, lemma: "tell", pos: "verb", ipa: "/tɛl/", cefr: "A1", forms: "told — told", translation: "рассказывать; говорить (кому-то); различать", collocations: "tell apart — различать; tell the truth — говорить правду", example_en: "The twins look so similar that I can't tell them apart.", example_ru: "Близнецы так похожи, что я не могу их различить." },
-      { card_id: "en_0016", rank: 16, lemma: "become", pos: "verb", ipa: "/bɪˈkʌm/", cefr: "A1", forms: "became — become", translation: "становиться, превращаться", collocations: "become aware of — осознать; become used to — привыкнуть к", example_en: "It quickly became clear that we needed a better plan.", example_ru: "Быстро стало ясно, что нам нужен план получше." },
-      { card_id: "en_0017", rank: 17, lemma: "leave", pos: "verb", ipa: "/liːv/", cefr: "A1", forms: "left — left", translation: "уходить, уезжать; оставлять", collocations: "leave out — пропустить, исключить; leave behind — оставить позади", example_en: "The train leaves in ten minutes, so let's hurry.", example_ru: "Поезд отправляется через десять минут, так что поторопимся." },
-      { card_id: "en_0018", rank: 18, lemma: "feel", pos: "verb", ipa: "/fiːl/", cefr: "A1", forms: "felt — felt", translation: "чувствовать; ощущаться", collocations: "feel like — хотеться; feel free — не стесняться", example_en: "I feel much better after a short walk outside.", example_ru: "Я чувствую себя намного лучше после короткой прогулки." },
-      { card_id: "en_0019", rank: 19, lemma: "put", pos: "verb", ipa: "/pʊt/", cefr: "A1", forms: "put — put", translation: "класть, ставить, помещать", collocations: "put off — откладывать; put on — надевать", example_en: "We had to put off the meeting until next Tuesday.", example_ru: "Нам пришлось отложить встречу до следующего вторника." },
-      { card_id: "en_0020", rank: 20, lemma: "bring", pos: "verb", ipa: "/brɪŋ/", cefr: "A1", forms: "brought — brought", translation: "приносить, приводить", collocations: "bring up — поднимать тему, воспитывать; bring back — вернуть", example_en: "Don't forget to bring an umbrella, it might rain.", example_ru: "Не забудь взять зонт, может пойти дождь." },
-      { card_id: "en_0021", rank: 21, lemma: "begin", pos: "verb", ipa: "/bɪˈɡɪn/", cefr: "A1", forms: "began — begun", translation: "начинать, начинаться", collocations: "to begin with — начнём с того, что; begin again — начать сначала", example_en: "The concert is scheduled to begin at eight sharp.", example_ru: "Начало концерта запланировано ровно на восемь." },
-      { card_id: "en_0022", rank: 22, lemma: "keep", pos: "verb", ipa: "/kiːp/", cefr: "A2", forms: "kept — kept", translation: "держать, хранить; продолжать", collocations: "keep going — продолжать идти; keep in touch — оставаться на связи", example_en: "Keep practicing every day and you will see real progress.", example_ru: "Продолжай практиковаться каждый день, и ты увидишь реальный прогресс." },
-      { card_id: "en_0023", rank: 23, lemma: "hold", pos: "verb", ipa: "/hoʊld/", cefr: "A2", forms: "held — held", translation: "держать; проводить (мероприятие)", collocations: "hold on — подожди, держись; hold a meeting — проводить встречу", example_en: "Could you hold this bag for a second while I find my keys?", example_ru: "Не мог бы ты подержать эту сумку секунду, пока я найду ключи?" },
-      { card_id: "en_0024", rank: 24, lemma: "write", pos: "verb", ipa: "/raɪt/", cefr: "A1", forms: "wrote — written", translation: "писать, записывать", collocations: "write down — записать; write back — написать в ответ", example_en: "Please write down the address so we don't forget it.", example_ru: "Пожалуйста, запиши адрес, чтобы мы его не забыли." },
-      { card_id: "en_0025", rank: 25, lemma: "stand", pos: "verb", ipa: "/stænd/", cefr: "A1", forms: "stood — stood", translation: "стоять; выносить, терпеть", collocations: "stand out — выделяться; stand for — означать", example_en: "Her bright red coat really made her stand out in the crowd.", example_ru: "Её ярко-красное пальто действительно выделяло её в толпе." },
-      { card_id: "en_0026", rank: 26, lemma: "hear", pos: "verb", ipa: "/hɪr/", cefr: "A1", forms: "heard — heard", translation: "слышать; узнавать новости", collocations: "hear from — получить весточку от; hear of — слышать о", example_en: "It was great to finally hear from you after all these months.", example_ru: "Было здорово наконец получить от тебя весточку спустя столько месяцев." },
-      { card_id: "en_0027", rank: 27, lemma: "let", pos: "verb", ipa: "/lɛt/", cefr: "A2", forms: "let — let", translation: "позволять, разрешать; пускать", collocations: "let down — подвести; let go — отпустить", example_en: "I promised to help him, so I can't let him down.", example_ru: "Я пообещал ему помочь, поэтому не могу его подвести." },
-      { card_id: "en_0028", rank: 28, lemma: "mean", pos: "verb", ipa: "/miːn/", cefr: "A1", forms: "meant — meant", translation: "значить, иметь в виду; намереваться", collocations: "I mean — я имею в виду; be meant to — предназначаться для", example_en: "I didn't mean to interrupt your conversation.", example_ru: "Я не хотел прерывать ваш разговор." },
-      { card_id: "en_0029", rank: 29, lemma: "set", pos: "verb", ipa: "/sɛt/", cefr: "A2", forms: "set — set", translation: "устанавливать, задавать; ставить", collocations: "set up — настроить, основать; set off — отправиться в путь", example_en: "We set off at sunrise to avoid the heavy traffic.", example_ru: "Мы отправились в путь на рассвете, чтобы избежать пробок." },
-      { card_id: "en_0030", rank: 30, lemma: "meet", pos: "verb", ipa: "/miːt/", cefr: "A1", forms: "met — met", translation: "встречать, знакомиться; соответствовать", collocations: "meet up — встретиться; meet expectations — оправдать ожидания", example_en: "Let's meet up near the main entrance at six.", example_ru: "Давай встретимся у главного входа в шесть." }
-    ];
-
-    /**
-     * =========================================================================
-     * 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
-     * =========================================================================
-     */
-    window._activeUtterance = null;
-    window._utterancePool = [];
-
-    let deck = [...DEFAULT_DECK];
-    let deckMeta = { version: 1, source: 'встроенная' };
-    let progressMap = {};
-    let currentCard = deck[0];
-
+// ... existing code ...
     let settings = {
       mode: 'voice',        // 'voice' | 'auto'
       fullContext: true,    // ВКЛ по умолчанию
       rate: 0.95,
       recallDelayMs: 2500,
-      autoNextDelayMs: 1800
+      autoNextDelayMs: 1800,
+      keepMicDuringSpeech: true
     };
-
-    let flowToken = 0;
-    let isRunning = false;
-    let answerRevealed = false;
-    let activeTimers = [];
-    let recallIntervalId = null;
-    let voiceEn = null;
-    let voiceRu = null;
-    let wakeLock = null;
-
-    // Единый живой экземпляр SpeechRecognition для iOS Safari
-    const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-    let recognition = null;
-    let recognitionActive = false;
-    let voiceWindowOpen = false;
-    let ignoreResultIndex = 0;
-    let lastResultLength = 0;
-    let lastCommandAt = 0;
-    let micRestartTimer = null;
-
-    /**
-     * =========================================================================
-     * 3. БЕЗОПАСНЫЕ ХЕЛПЕРЫ (DOM И LOCALSTORAGE)
-     * =========================================================================
-     */
-    function byId(id) {
-      return document.getElementById(id);
-    }
-
-    function onClick(id, fn) {
-      const el = byId(id);
-      if (!el) return;
-      el.addEventListener('click', function (e) {
-        try {
-          fn(e);
-        } catch (err) {
-          logEvent('Click err [' + id + ']: ' + (err.message || err));
-          showToast('Ошибка: ' + (err.message || err), 'error');
-        }
-      });
-    }
-
-    function safeStorageGet(key) {
-      try { return localStorage.getItem(key); } catch (e) { return null; }
-    }
-
-    function safeStorageSet(key, val) {
-      try { localStorage.setItem(key, val); } catch (e) {}
-    }
-
-    function safeStorageRemove(key) {
-      try { localStorage.removeItem(key); } catch (e) {}
-    }
-
-    /**
-     * =========================================================================
-     * 4. УПРОЩЁННЫЙ FSRS (3 КНОПКИ)
-     * =========================================================================
-     */
-    const DAY_MS = 24 * 60 * 60 * 1000;
-
-    function getCardProgress(cardId) {
-      return progressMap[cardId] || {
-        stability: 0,
-        difficulty: 5.0,
-        intervalDays: 0,
-        reps: 0,
-        lapses: 0,
-        due: 0
-      };
-    }
-
-    function computeFSRS(prev, rating) {
-      const now = Date.now();
-      let stability = prev.stability;
-      let difficulty = prev.difficulty;
-      let reps = prev.reps;
-      let lapses = prev.lapses;
-
-      if (rating === 1) {
-        lapses += 1;
-        difficulty = Math.min(10, difficulty + 1.2);
-        stability = Math.max(0.2, stability * 0.35);
-        return { stability, difficulty, intervalDays: 0, reps, lapses, due: now + 60 * 1000 };
-      }
-
-      if (reps === 0) {
-        stability = rating === 3 ? 4.0 : 1.0;
-        if (rating === 3) difficulty = Math.max(1, difficulty - 0.8);
-        reps = 1;
-      } else {
-        const mult = rating === 3 ? 2.6 : 1.9;
-        const mod = Math.max(1.15, mult - (difficulty - 5) * 0.08);
-        stability = Math.min(365, Math.max(1, stability * mod));
-        difficulty = Math.max(1, difficulty - (rating === 3 ? 0.5 : 0.1));
-        reps += 1;
-      }
-
-      const intervalDays = Math.max(1, Math.round(stability));
-      return { stability, difficulty, intervalDays, reps, lapses, due: now + intervalDays * DAY_MS };
-    }
-
-    function formatInterval(days, isAgain) {
-      if (isAgain) return '1 мин';
-      if (days <= 1) return '1 дн';
-      if (days < 30) return days + ' дн';
-      return Math.round(days / 30) + ' мес';
-    }
-
-    function pickNextCard(excludeId) {
-      const now = Date.now();
-      const due = [];
-      const fresh = [];
-
-      for (let i = 0; i < deck.length; i++) {
-        const c = deck[i];
-        const st = progressMap[c.card_id];
-        if (!st) fresh.push(c);
-        else if (st.due <= now) due.push({ c: c, due: st.due });
-      }
-
-      if (due.length > 0) {
-        due.sort((a, b) => a.due - b.due);
-        const found = due.find(x => x.c.card_id !== excludeId);
-        return (found || due[0]).c;
-      }
-
-      if (fresh.length > 0) {
-        fresh.sort((a, b) => (a.rank || 99999) - (b.rank || 99999));
-        return fresh.find(c => c.card_id !== excludeId) || fresh[0];
-      }
-
-      const all = [...deck].sort((a, b) => getCardProgress(a.card_id).due - getCardProgress(b.card_id).due);
-      return all.find(c => c.card_id !== excludeId) || all[0];
-    }
-
-    /**
-     * =========================================================================
-     * 5. РАСПОЗНАВАНИЕ ГОЛОСОВЫХ КОМАНД (КИРИЛЛИЦА БЕЗ \b)
-     * =========================================================================
-     */
-    function matchVoiceCommand(rawText) {
-      const clean = String(rawText || '')
-        .toLowerCase()
-        .replace(/ё/g, 'е')
-        .replace(/[^a-zа-я0-9\s]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      if (!clean) return null;
-      const words = clean.split(' ');
-      const hasSub = (list) => list.some(s => clean.includes(s));
-      const hasWord = (w) => words.includes(w);
-
-      // 1. СНАЧАЛА «Забыл» (again)
-      if (
-        hasSub(['не помню', 'не знаю', 'забыл', 'забыла', 'забыли', 'снова', 'заново', 'ошибка', 'один']) ||
-        hasWord('1')
-      ) {
-        return { action: 'rate', rating: 1, label: 'Забыл' };
-      }
-
-      // 2. ПОТОМ «Легко» (easy)
-      if (
-        hasSub(['легк', 'лехк', 'лигк', 'лего', 'лихо', 'изи', 'easy', 'дальше', 'следующ', 'три']) ||
-        hasWord('3')
-      ) {
-        return { action: 'rate', rating: 3, label: 'Легко' };
-      }
-
-      // 3. ПОТОМ «Помню» (good)
-      if (
-        hasSub(['помню', 'вспомнил', 'знаю', 'норм', 'хорош', 'да', 'два']) ||
-        hasWord('2')
-      ) {
-        return { action: 'rate', rating: 2, label: 'Помню' };
-      }
-
-      // 4. «Повтор» (repeat)
-      if (hasSub(['повтор', 'еще раз', 'контекст', 'подробн'])) {
-        return { action: 'repeat', label: 'Повтор' };
-      }
-
-      // 5. «Пауза» (pause)
-      if (hasSub(['пауза', 'стоп', 'хватит'])) {
-        return { action: 'pause', label: 'Пауза' };
-      }
-
-      return null;
-    }
-
-    /**
-     * =========================================================================
-     * 6. ЕДИНЫЙ ЖИВОЙ ЭКЗЕМПЛЯР SPEECHRECOGNITION (ПРОВЕРЕНО ДЛЯ iOS SAFARI)
-     * =========================================================================
-     */
-    function ensureRecognitionInstance() {
-      if (!SpeechRecClass) return null;
-      if (recognition) return recognition;
-
-      const rec = new SpeechRecClass();
-      rec.lang = 'ru-RU';
-      rec.continuous = true;
-      rec.interimResults = true;
-      rec.maxAlternatives = 5;
-
-      rec.onstart = function () {
-        recognitionActive = true;
-        lastResultLength = 0;
-        ignoreResultIndex = 0;
-        logEvent('Mic started');
-        if (voiceWindowOpen) {
-          updateVoiceBar('🎤 Жду команду: Забыл / Помню / Легко', 'listening', null);
-        }
-      };
-
-      rec.onresult = function (event) {
-        lastResultLength = event.results.length;
-
-        // Ворота закрыты во время речи диктора — игнорируем эхо
-        if (!voiceWindowOpen) return;
-
-        // Защита от двойного срабатывания (cooldown 900 мс)
-        if (Date.now() - lastCommandAt < 900) return;
-
-        let displayHeard = '';
-        for (let i = ignoreResultIndex; i < event.results.length; i++) {
-          const res = event.results[i];
-          if (!res) continue;
-          if (res[0] && res[0].transcript) {
-            displayHeard = res[0].transcript.trim();
-          }
-          for (let alt = 0; alt < res.length; alt++) {
-            const text = res[alt] && res[alt].transcript ? res[alt].transcript.trim() : '';
-            if (!text) continue;
-            const cmd = matchVoiceCommand(text);
-            if (cmd) {
-              lastCommandAt = Date.now();
-              voiceWindowOpen = false;
-              ignoreResultIndex = event.results.length;
-              logEvent('CMD: ' + cmd.label + ' <= "' + text + '"');
-              updateVoiceBar('✓ Распознано: «' + cmd.label + '»', 'matched', text);
-
-              if (cmd.action === 'rate') rateCard(cmd.rating);
-              else if (cmd.action === 'repeat') repeatCurrentCard();
-              else if (cmd.action === 'pause') pauseSession();
-              return;
-            }
-          }
-        }
-
-        if (displayHeard) {
-          updateVoiceBar('🎤 Жду команду: Забыл / Помню / Легко', 'listening', displayHeard);
-        }
-      };
-
-      rec.onerror = function (event) {
-        const err = event && event.error ? event.error : 'unknown';
-        logEvent('Mic err: ' + err);
-        if (err === 'not-allowed' || err === 'service-not-allowed') {
-          recognitionActive = false;
-          updateVoiceBar('⚠️ Нет доступа к микрофону (тапните здесь)', 'warn', 'Ошибка: ' + err);
-        } else if (err !== 'no-speech' && err !== 'aborted') {
-          updateVoiceBar('⚠️ Микрофон: ' + err + ' (тапните для перезапуска)', 'warn', null);
-        }
-      };
-
-      rec.onend = function () {
-        recognitionActive = false;
-        logEvent('Mic ended');
-        if (isRunning && settings.mode === 'voice') {
-          clearTimeout(micRestartTimer);
-          micRestartTimer = setTimeout(function () {
-            if (isRunning && settings.mode === 'voice' && !recognitionActive) {
-              try {
-                rec.start();
-              } catch (e) {
-                logEvent('Mic auto-restart fail: ' + (e.message || e));
-                updateVoiceBar('⚠️ Тапните здесь, чтобы включить микрофон', 'warn', null);
-              }
-            }
-          }, 150);
-        }
-      };
-
-      recognition = rec;
-      return rec;
-    }
-
-    function startRecognitionSync() {
-      if (!SpeechRecClass) {
-        updateVoiceBar('Микрофон не поддерживается браузером', 'warn', null);
-        return;
-      }
-      const rec = ensureRecognitionInstance();
-      if (!rec || recognitionActive) return;
-      try {
-        rec.start();
-        logEvent('Mic start() sync');
-      } catch (e) {
-        logEvent('Mic start() exc: ' + (e.message || e));
-      }
-    }
-
-    function stopRecognition() {
-      clearTimeout(micRestartTimer);
-      voiceWindowOpen = false;
-      if (recognition && recognitionActive) {
-        try { recognition.abort(); } catch (e) {}
-      }
-      recognitionActive = false;
-    }
-
-    /**
-     * =========================================================================
-     * 7. ЕДИНЫЙ ДВИЖОК ОЗВУЧКИ TTS (ДЛЯ «ГОЛОСА» И «АВТО-ПОТОКА»)
-     * =========================================================================
-     */
-    function initVoices() {
-      try {
-        if (!('speechSynthesis' in window)) return;
-        const load = function () {
-          const list = window.speechSynthesis.getVoices() || [];
-          if (!list.length) return;
-          voiceEn =
-            list.find(v => v.lang === 'en-US' && /Samantha|Ava|Allison|Google US English|Natural/i.test(v.name)) ||
-            list.find(v => v.lang === 'en-US') ||
-            list.find(v => v.lang && v.lang.startsWith('en')) || null;
-          voiceRu =
-            list.find(v => v.lang === 'ru-RU' && /Milena|Yuri|Google|Natural/i.test(v.name)) ||
-            list.find(v => v.lang === 'ru-RU') ||
-            list.find(v => v.lang && v.lang.startsWith('ru')) || null;
-        };
-        load();
-        window.speechSynthesis.onvoiceschanged = load;
-      } catch (e) {}
-    }
-
-    function clearAllTimers() {
-      if (recallIntervalId) {
-        clearInterval(recallIntervalId);
-        recallIntervalId = null;
-      }
-      for (let i = 0; i < activeTimers.length; i++) clearTimeout(activeTimers[i]);
-      activeTimers = [];
-    }
-
-    function cancelSpeech() {
-      clearAllTimers();
-      window._activeUtterance = null;
-      window._utterancePool = [];
-      clearHighlights();
-      setRecallBar(0);
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (e) {}
-    }
-
-    function waitSafe(ms, token) {
-      return new Promise(function (resolve) {
-        if (token !== flowToken) return resolve(false);
-        const id = setTimeout(function () {
-          resolve(token === flowToken);
-        }, ms);
-        activeTimers.push(id);
-      });
-    }
-
-    function speakChunk(text, lang, rate, token, highlightId) {
-      return new Promise(function (resolve) {
-        if (token !== flowToken) return resolve(false);
-        const clean = String(text || '').trim();
-        if (!clean || !('speechSynthesis' in window)) {
-          waitSafe(300, token).then(resolve);
-          return;
-        }
-
-        if (highlightId) highlightBlock(highlightId);
-
-        try {
-          const utter = new SpeechSynthesisUtterance(clean);
-          utter.lang = lang;
-          utter.rate = rate;
-          if (lang === 'en-US' && voiceEn) utter.voice = voiceEn;
-          if (lang === 'ru-RU' && voiceRu) utter.voice = voiceRu;
-
-          window._activeUtterance = utter;
-          window._utterancePool.push(utter);
-          if (window._utterancePool.length > 8) window._utterancePool.shift();
-
-          let settled = false;
-          const finish = function (reason) {
-            if (settled) return;
-            settled = true;
-            clearTimeout(wdId);
-            if (window._activeUtterance === utter) window._activeUtterance = null;
-            if (reason === 'watchdog') logEvent('TTS watchdog: "' + clean.slice(0, 18) + '"');
-            resolve(token === flowToken);
-          };
-
-          utter.onend = function () { finish('end'); };
-          utter.onerror = function () { finish('err'); };
-
-          const wdMs = Math.max(3000, clean.length * 120 + 2500);
-          const wdId = setTimeout(function () { finish('watchdog'); }, wdMs);
-          activeTimers.push(wdId);
-
-          window.speechSynthesis.speak(utter);
-        } catch (e) {
-          resolve(false);
-        }
-      });
-    }
-
-    function parseForms(formsStr) {
-      if (!formsStr) return [];
-      return String(formsStr)
-        .split(/[—–\-,/]+/)
-        .map(s => s.trim())
-        .filter(Boolean);
-    }
-
-    function parseCollocations(str) {
-      if (!str) return [];
-      return String(str)
-        .split(';')
-        .map(item => item.trim())
-        .filter(Boolean)
-        .map(item => {
-          const parts = item.split(/\s*[—–]\s*|\s+-\s+/);
-          return { en: (parts[0] || '').trim(), ru: (parts[1] || '').trim() };
-        })
-        .filter(p => p.en);
-    }
-
-    function waitRecallWithBar(ms, token) {
-      return new Promise(function (resolve) {
-        if (token !== flowToken || !isRunning) return resolve(false);
-        const start = Date.now();
-        setRecallBar(0);
-
-        recallIntervalId = setInterval(function () {
-          if (token !== flowToken || !isRunning) {
-            clearInterval(recallIntervalId);
-            recallIntervalId = null;
-            return;
-          }
-          const elapsed = Date.now() - start;
-          setRecallBar(Math.min(100, (elapsed / ms) * 100));
-          const left = Math.max(0, Math.ceil((ms - elapsed) / 1000));
-          setPhase('thinking', 'Вспомните… ' + left + ' с');
-        }, 60);
-
-        const id = setTimeout(function () {
-          clearInterval(recallIntervalId);
-          recallIntervalId = null;
-          setRecallBar(100);
-          resolve(token === flowToken && isRunning);
-        }, ms);
-        activeTimers.push(id);
-      });
-    }
-
+// ... existing code ...
     async function speakAnswer(card, token) {
       voiceWindowOpen = false;
+      if (settings.mode === 'voice' && !settings.keepMicDuringSpeech) {
+        stopRecognition();
+      }
       setPhase('speaking', 'Озвучка ответа');
-      revealAnswerUI(true);
-      if (settings.mode === 'voice') {
-        updateVoiceBar('🔊 Диктор говорит...', 'neutral', null);
-      }
-
-      const r = settings.rate;
-
-      if (!settings.fullContext) {
-        // Краткий режим
-        if (!(await speakChunk(card.translation, 'ru-RU', r, token, 'blkTranslation'))) return false;
-        if (card.example_en) {
-          if (!(await waitSafe(250, token))) return false;
-          if (!(await speakChunk(card.example_en, 'en-US', r, token, 'blkExampleEn'))) return false;
-        }
-        clearHighlights();
-        return token === flowToken;
-      }
-
-      // Режим «Весь контекст»
-      const forms = parseForms(card.forms);
-      if (forms.length > 0) {
-        if (!(await speakChunk('Формы:', 'ru-RU', r, token, 'blkForms'))) return false;
-        if (!(await waitSafe(200, token))) return false;
-        for (let i = 0; i < forms.length; i++) {
-          if (!(await speakChunk(forms[i], 'en-US', r, token, 'blkForms'))) return false;
-          if (i < forms.length - 1 && !(await waitSafe(250, token))) return false;
-        }
-        if (!(await waitSafe(300, token))) return false;
-      }
-
-      if (!(await speakChunk(card.translation, 'ru-RU', r, token, 'blkTranslation'))) return false;
-      if (!(await waitSafe(300, token))) return false;
-
-      const pairs = parseCollocations(card.collocations);
-      if (pairs.length > 0) {
-        if (!(await speakChunk('Сочетания:', 'ru-RU', r, token, 'blkCollocations'))) return false;
-        if (!(await waitSafe(220, token))) return false;
-        for (let i = 0; i < pairs.length; i++) {
-          if (!(await speakChunk(pairs[i].en, 'en-US', r, token, 'blkCollocations'))) return false;
-          if (pairs[i].ru) {
-            if (!(await waitSafe(200, token))) return false;
-            if (!(await speakChunk(pairs[i].ru, 'ru-RU', r, token, 'blkCollocations'))) return false;
-          }
-          if (i < pairs.length - 1 && !(await waitSafe(320, token))) return false;
-        }
-        if (!(await waitSafe(320, token))) return false;
-      }
-
-      if (card.example_en) {
-        if (!(await speakChunk('Пример:', 'ru-RU', r, token, 'blkExampleEn'))) return false;
-        if (!(await waitSafe(200, token))) return false;
-        if (!(await speakChunk(card.example_en, 'en-US', r, token, 'blkExampleEn'))) return false;
-        if (!(await waitSafe(280, token))) return false;
-      }
-
-      if (card.example_ru) {
-        if (!(await speakChunk(card.example_ru, 'ru-RU', r, token, 'blkExampleRu'))) return false;
-      }
-
-      clearHighlights();
-      return token === flowToken;
-    }
-
-    async function finishAfterAnswer(token) {
-      if (token !== flowToken || !isRunning) return;
-
+// ... existing code ...
       if (settings.mode === 'voice') {
         if (!(await waitSafe(250, token))) return;
+        if (!settings.keepMicDuringSpeech && !recognitionActive) {
+          startRecognitionSync();
+        }
         ignoreResultIndex = lastResultLength;
         voiceWindowOpen = true;
-        setPhase('listening', 'Жду команду…');
-        if (recognitionActive) {
-          updateVoiceBar('🎤 Жду команду: Забыл / Помню / Легко', 'listening', null);
-        } else {
-          updateVoiceBar('⚠️ Тапните здесь, чтобы включить микрофон', 'warn', null);
-        }
-      } else {
-        setPhase('waiting', 'Следующее слово…');
-        updateVoiceBar('▶ Авто-поток: переход к следующему слову…', 'neutral', null);
-        if (!(await waitSafe(settings.autoNextDelayMs, token))) return;
-        rateCard(2, true);
-      }
-    }
-
-    async function playCardFlow(token) {
-      if (!currentCard || token !== flowToken || !isRunning) return;
-
-      answerRevealed = false;
-      voiceWindowOpen = false;
-      renderCard(currentCard, false);
-      logEvent('Card #' + currentCard.rank + ': ' + currentCard.lemma);
-
-      // 1. Озвучка английского слова
-      setPhase('speaking', 'Слово (EN)');
-      if (settings.mode === 'voice') updateVoiceBar('🔊 Диктор говорит...', 'neutral', null);
-      if (!(await speakChunk(currentCard.lemma, 'en-US', settings.rate, token, 'blkWord'))) return;
-      clearHighlights();
-
-      // 2. Пауза на обдумывание
-      if (!(await waitRecallWithBar(settings.recallDelayMs, token))) return;
-
-      // 3. Раскрыть и озвучить ответ
-      if (!(await speakAnswer(currentCard, token))) return;
-
-      // 4. Завершение (ожидание голоса или авто-переход)
-      await finishAfterAnswer(token);
-    }
-
-    /**
-     * =========================================================================
-     * 8. ДЕЙСТВИЯ ПОЛЬЗОВАТЕЛЯ (ВСЕ КНОПКИ РАБОТАЮТ МГНОВЕННО И ВСЕГДА)
-     * =========================================================================
-     */
-    function startSession() {
-      isRunning = true;
-      updatePlayPauseUI();
-      requestWakeLock();
-
-      // Синхронная разблокировка TTS прямо в обработчике клика
-      try {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const unlock = new SpeechSynthesisUtterance(' ');
-          unlock.volume = 0;
-          window.speechSynthesis.speak(unlock);
-        }
-      } catch (e) {}
-
-      // Синхронный запуск единого живого микрофона прямо в обработчике клика
-      if (settings.mode === 'voice') {
-        startRecognitionSync();
-      }
-
-      flowToken += 1;
-      cancelSpeech();
-      if (!currentCard) currentCard = pickNextCard(null);
-      playCardFlow(flowToken);
-    }
-
-    function pauseSession() {
-      flowToken += 1;
-      isRunning = false;
-      cancelSpeech();
-      stopRecognition();
-      releaseWakeLock();
-      setPhase('idle', 'Пауза');
-      updateVoiceBar('На паузе. Нажмите «Старт»', 'neutral', null);
-      updatePlayPauseUI();
-      logEvent('Session paused');
-    }
-
-    function rateCard(rating, silent) {
-      flowToken += 1;
-      voiceWindowOpen = false;
-      cancelSpeech();
-
-      if (!currentCard) currentCard = pickNextCard(null);
-      const prev = getCardProgress(currentCard.card_id);
-      const next = computeFSRS(prev, rating);
-      progressMap[currentCard.card_id] = next;
-      safeStorageSet(STORAGE.PROGRESS, JSON.stringify(progressMap));
-      updateStatsUI();
-
-      if (!silent) {
-        const msg = rating === 1
-          ? 'Забыл · повтор через 1 мин'
-          : rating === 2
-            ? 'Помню · через ' + formatInterval(next.intervalDays, false)
-            : 'Легко · через ' + formatInterval(next.intervalDays, false);
-        showToast(msg, rating === 1 ? 'warn' : 'success');
-      }
-
-      currentCard = pickNextCard(currentCard.card_id);
-      renderCard(currentCard, false);
-
-      if (isRunning) {
-        playCardFlow(flowToken);
-      }
-    }
-
-    async function revealAnswerAction() {
-      revealAnswerUI(true);
-      if (isRunning && currentCard) {
-        flowToken += 1;
-        const token = flowToken;
-        cancelSpeech();
-        const ok = await speakAnswer(currentCard, token);
-        if (ok) await finishAfterAnswer(token);
-      }
-    }
-
-    async function repeatCurrentCard() {
-      if (!currentCard) return;
-      flowToken += 1;
-      const token = flowToken;
-      voiceWindowOpen = false;
-      cancelSpeech();
-
-      if (!answerRevealed) {
-        setPhase('speaking', 'Слово (EN)');
-        await speakChunk(currentCard.lemma, 'en-US', settings.rate, token, 'blkWord');
-        clearHighlights();
-        if (isRunning && token === flowToken) {
-          if (await waitRecallWithBar(settings.recallDelayMs, token)) {
-            if (await speakAnswer(currentCard, token)) {
-              await finishAfterAnswer(token);
-            }
-          }
-        } else if (token === flowToken) {
-          setPhase('idle', 'Готов');
-        }
-      } else {
-        const ok = await speakAnswer(currentCard, token);
-        if (ok && isRunning) {
-          await finishAfterAnswer(token);
-        } else if (token === flowToken) {
-          setPhase('idle', 'Готов');
-        }
-      }
-    }
-
-    function switchMode(newMode) {
-      if (settings.mode === newMode) return;
-      settings.mode = newMode;
-      safeStorageSet(STORAGE.SETTINGS, JSON.stringify(settings));
-      updateModeUI();
-      logEvent('Mode -> ' + newMode);
-
-      if (newMode === 'auto') {
-        stopRecognition();
-      } else if (isRunning) {
-        startRecognitionSync();
-      }
-
-      if (isRunning) {
-        flowToken += 1;
-        cancelSpeech();
-        playCardFlow(flowToken);
-      } else {
-        updateVoiceBar(
-          newMode === 'voice' ? 'Режим «Голос» · нажмите «Старт»' : 'Режим «Авто-поток» · нажмите «Старт»',
-          'neutral',
-          null
-        );
-      }
-    }
-
-    function toggleFullContext() {
-      settings.fullContext = !settings.fullContext;
-      safeStorageSet(STORAGE.SETTINGS, JSON.stringify(settings));
-      updateFullContextUI();
-      showToast(settings.fullContext ? 'Весь контекст ВКЛ' : 'Краткий режим', 'info');
-    }
-
-    /**
-     * =========================================================================
-     * 9. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
-     * =========================================================================
-     */
-    function renderCard(card, showAnswer) {
-      if (!card) return;
-      answerRevealed = !!showAnswer;
-      byId('cardRank').textContent = '#' + (card.rank || 1);
-      byId('cardPos').textContent = card.pos || 'word';
-      byId('cardCefr').textContent = card.cefr || 'A1';
-      byId('cardLemma').textContent = card.lemma || '';
-      byId('cardIpa').textContent = card.ipa || '';
-
-      const blkForms = byId('blkForms');
-      if (card.forms) {
-        byId('cardForms').textContent = card.forms;
-        blkForms.classList.remove('hidden');
-      } else {
-        blkForms.classList.add('hidden');
-      }
-
-      byId('cardTranslation').textContent = card.translation || '';
-
-      const blkColl = byId('blkCollocations');
-      if (card.collocations) {
-        byId('cardCollocations').textContent = card.collocations;
-        blkColl.classList.remove('hidden');
-      } else {
-        blkColl.classList.add('hidden');
-      }
-
-      byId('cardExampleEn').textContent = card.example_en || '';
-      byId('cardExampleRu').textContent = card.example_ru || '';
-
-      revealAnswerUI(answerRevealed);
-
-      const st = getCardProgress(card.card_id);
-      byId('intAgain').textContent = '1 мин';
-      byId('intGood').textContent = formatInterval(computeFSRS(st, 2).intervalDays, false);
-      byId('intEasy').textContent = formatInterval(computeFSRS(st, 3).intervalDays, false);
-    }
-
-    function revealAnswerUI(show) {
-      answerRevealed = !!show;
-      const area = byId('answerArea');
-      if (area) area.classList.toggle('masked', !show);
-    }
-
-    function clearHighlights() {
-      ['blkWord', 'blkForms', 'blkTranslation', 'blkCollocations', 'blkExampleEn', 'blkExampleRu'].forEach(function (id) {
-        const el = byId(id);
-        if (el) el.classList.remove('speaking-now');
-      });
-    }
-
-    function highlightBlock(id) {
-      clearHighlights();
-      const el = byId(id);
-      if (el) el.classList.add('speaking-now');
-    }
-
-    function setPhase(type, label) {
-      const lbl = byId('phaseLabel');
-      const dot = byId('phaseDot');
-      const ring = byId('phaseRing');
-      if (lbl) lbl.textContent = label;
-      if (!dot || !ring) return;
-
-      ring.classList.add('hidden');
-      if (type === 'speaking') {
-        dot.style.background = 'var(--indigo)';
-        ring.style.background = 'var(--indigo)';
-        ring.classList.remove('hidden');
-      } else if (type === 'thinking' || type === 'waiting') {
-        dot.style.background = 'var(--amber)';
-      } else if (type === 'listening') {
-        dot.style.background = 'var(--emerald)';
-        ring.style.background = 'var(--emerald)';
-        ring.classList.remove('hidden');
-      } else {
-        dot.style.background = 'var(--subtle)';
-      }
-    }
-
-    function setRecallBar(pct) {
-      const el = byId('recallBarFill');
-      if (el) el.style.width = pct + '%';
-    }
-
-    function updateVoiceBar(statusText, state, heardText) {
-      const bar = byId('voiceBar');
-      const dot = byId('micDot');
-      const stEl = byId('voiceStatusText');
-      const heardEl = byId('voiceHeardBox');
-      if (!bar || !dot || !stEl || !heardEl) return;
-
-      stEl.textContent = statusText;
-      bar.className = 'voice-bar';
-      dot.className = 'mic-dot';
-
-      if (state === 'listening') {
-        bar.classList.add('state-listening');
-        dot.classList.add('active');
-      } else if (state === 'matched') {
-        bar.classList.add('state-matched');
-        dot.classList.add('active');
-      } else if (state === 'warn') {
-        bar.classList.add('state-warn');
-        dot.classList.add('warn');
-      }
-
-      if (heardText) {
-        heardEl.textContent = 'Слышу: «' + heardText + '»';
-        heardEl.classList.remove('hidden');
-      } else {
-        heardEl.classList.add('hidden');
-      }
-    }
-
-    function updatePlayPauseUI() {
-      byId('iconPlay').classList.toggle('hidden', isRunning);
-      byId('iconPause').classList.toggle('hidden', !isRunning);
-      byId('playPauseLabel').textContent = isRunning ? 'Пауза' : 'Старт';
-    }
-
-    function updateModeUI() {
-      byId('btnModeVoice').classList.toggle('active', settings.mode === 'voice');
-      byId('btnModeAuto').classList.toggle('active', settings.mode === 'auto');
-    }
-
-    function updateFullContextUI() {
-      const pill = byId('btnFullContext');
-      if (pill) pill.classList.toggle('is-on', settings.fullContext);
-      byId('fullContextBadge').textContent = settings.fullContext ? 'ВКЛ' : 'ВЫКЛ';
-      byId('fullContextDesc').textContent = settings.fullContext
-        ? 'Формы, сочетания, пример и перевод'
-        : 'Кратко: слово → перевод → пример EN';
-    }
-
+// ... existing code ...
     function updateStatsUI() {
       const now = Date.now();
-      let remaining = 0;
+      let due = 0;
+      let learning = 0;
       let learned = 0;
 
       for (let i = 0; i < deck.length; i++) {
         const st = progressMap[deck[i].card_id];
-        if (!st || st.due <= now) remaining += 1;
-        if (st && st.reps > 0 && st.intervalDays >= 1) learned += 1;
+        if (!st || st.due <= now) due += 1;
+        if (st && st.reps > 0) {
+          if (st.intervalDays >= 21) learned += 1;
+          else learning += 1;
+        }
       }
 
-      byId('statRemaining').textContent = remaining;
+      byId('statDue').textContent = due;
+      byId('statLearning').textContent = learning;
       byId('statLearned').textContent = learned;
       byId('statTotal').textContent = deck.length;
       byId('deckStatusBadge').textContent = 'Колода v' + deckMeta.version + ' · ' + deck.length + ' слов';
@@ -2081,111 +327,138 @@
       byId('lblRecall').textContent = (settings.recallDelayMs / 1000).toFixed(1) + ' с';
       byId('sliderAutoNext').value = settings.autoNextDelayMs / 1000;
       byId('lblAutoNext').textContent = (settings.autoNextDelayMs / 1000).toFixed(1) + ' с';
+      const badgeMic = byId('badgeKeepMic');
+      const descMic = byId('lblKeepMicDesc');
+      if (badgeMic) badgeMic.textContent = settings.keepMicDuringSpeech ? 'ВКЛ' : 'ВЫКЛ';
+      if (descMic) {
+        descMic.textContent = settings.keepMicDuringSpeech
+          ? 'ВКЛ · стабильнее для iPhone Safari'
+          : 'ВЫКЛ · перезапуск микрофона после каждой фразы';
+      }
     }
 
-    function showToast(msg, type) {
+    function showToast(msg, type, actionLabel, actionFn) {
       try {
         const box = byId('toastContainer');
         if (!box) return;
         const el = document.createElement('div');
         el.className = 'toast ' + (type || 'info');
-        el.textContent = msg;
+
+        const txt = document.createElement('div');
+        txt.textContent = msg;
+        el.appendChild(txt);
+
+        if (actionLabel && typeof actionFn === 'function') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'toast-action-btn';
+          btn.textContent = actionLabel;
+          btn.addEventListener('click', function () {
+            el.remove();
+            actionFn();
+          });
+          el.appendChild(btn);
+        }
+
         box.appendChild(el);
+        const duration = actionLabel ? 5500 : 2300;
         setTimeout(function () {
           el.style.opacity = '0';
           el.style.transform = 'translateY(-6px)';
           setTimeout(function () { el.remove(); }, 250);
-        }, 2100);
+        }, duration);
       } catch (e) {}
     }
 
-    /**
-     * =========================================================================
-     * 10. НЕОБЯЗАТЕЛЬНЫЕ ФУНКЦИИ (ИКОНКА, STORAGE, ./deck.json, WAKELOCK)
-     * =========================================================================
-     */
-    function generateAppIconSafe() {
-      try {
-        const size = 180;
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#1e1b4b');
-        grad.addColorStop(1, '#0b0d12');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, size, size);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 66px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('EN', 90, 72);
-
-        const bars = [14, 28, 40, 22, 34, 24, 14];
-        const bw = 8, gap = 8;
-        let x = (size - (bars.length * bw + (bars.length - 1) * gap)) / 2;
-        bars.forEach(function (h, i) {
-          ctx.fillStyle = i % 2 === 0 ? '#818cf8' : '#10b981';
-          ctx.fillRect(x, 132 - h / 2, bw, h);
-          x += bw + gap;
-        });
-
-        const url = canvas.toDataURL('image/png');
-        const apple = byId('appleTouchIcon');
-        const fav = byId('favIcon');
-        if (apple) apple.href = url;
-        if (fav) fav.href = url;
-      } catch (e) {}
-    }
-
-    function normalizeCards(raw) {
-      return raw
-        .filter(c => c && c.lemma && c.translation)
-        .map((c, idx) => ({
-          card_id: String(c.card_id || ('en_' + String(idx + 1).padStart(4, '0'))),
-          rank: Number(c.rank) || (idx + 1),
-          lemma: String(c.lemma).trim(),
-          pos: String(c.pos || 'word').trim(),
-          ipa: String(c.ipa || '').trim(),
-          cefr: String(c.cefr || 'A1').trim(),
-          forms: String(c.forms || '').trim(),
-          translation: String(c.translation).trim(),
-          collocations: String(c.collocations || '').trim(),
-          example_en: String(c.example_en || '').trim(),
-          example_ru: String(c.example_ru || '').trim()
-        }));
-    }
-
-    function loadLocalDataSafe() {
-      try {
-        const d = safeStorageGet(STORAGE.DECK);
-        const m = safeStorageGet(STORAGE.DECK_META);
-        if (d) {
-          const parsed = JSON.parse(d);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            deck = normalizeCards(parsed);
-            deckMeta = m ? JSON.parse(m) : { version: 1, source: 'кэш' };
-          }
-        }
-        const p = safeStorageGet(STORAGE.PROGRESS);
-        if (p) progressMap = JSON.parse(p) || {};
-        const s = safeStorageGet(STORAGE.SETTINGS);
-        if (s) settings = Object.assign({}, settings, JSON.parse(s));
-      } catch (e) {
-        logEvent('Storage load warn: ' + (e.message || e));
+    function compareVersions(v1, v2) {
+      const a = String(v1 || '0').split('.').map(Number);
+      const b = String(v2 || '0').split('.').map(Number);
+      const len = Math.max(a.length, b.length);
+      for (let i = 0; i < len; i++) {
+        const na = a[i] || 0;
+        const nb = b[i] || 0;
+        if (na > nb) return 1;
+        if (na < nb) return -1;
       }
+      return 0;
     }
 
+    async function forceUpdateApp() {
+      logEvent('Force update started (localStorage preserved)');
+      showToast('Обновляю программу… прогресс сохранится', 'info');
+      try {
+        if ('caches' in window && caches.keys) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        }
+      } catch (e) {
+        logEvent('Cache clear warn: ' + (e.message || e));
+      }
+      try {
+        if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(function (r) { return r.unregister(); }));
+        }
+      } catch (e) {
+        logEvent('SW clear warn: ' + (e.message || e));
+      }
+      const nextUrl = window.location.origin + window.location.pathname + '?v=' + Date.now();
+      window.location.replace(nextUrl);
+    }
+// ... existing code ...
     async function syncRemoteDeckSafe(manual) {
       const icon = byId('syncIconTop');
       if (icon) icon.classList.add('animate-spin');
+
       try {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          logEvent('Sync: offline');
+          if (manual) showToast('Нет подключения к интернету', 'warn');
+          return;
+        }
+
+        // a) Проверка версии программы ./index.html на GitHub
+        let remoteVersion = null;
+        let hasNewerApp = false;
+        try {
+          const htmlRes = await fetch('./index.html?t=' + Date.now(), { cache: 'no-store' });
+          if (htmlRes.ok) {
+            const htmlText = await htmlRes.text();
+            const match = htmlText.match(/APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+            if (match && match[1]) {
+              remoteVersion = match[1];
+              if (compareVersions(remoteVersion, APP_VERSION) > 0) {
+                hasNewerApp = true;
+                const banner = byId('updateBanner');
+                const bannerTxt = byId('updateBannerText');
+                if (bannerTxt) bannerTxt.textContent = 'Доступна новая версия v' + remoteVersion;
+                if (banner) banner.classList.remove('hidden');
+                logEvent('New app version found: v' + remoteVersion);
+              }
+            }
+          }
+        } catch (htmlErr) {
+          logEvent('HTML check err: ' + (htmlErr.message || htmlErr));
+        }
+
+        // b) Проверка словаря ./deck.json (строго различаем 404 и отсутствие сети)
         const res = await fetch('./deck.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        if (res.status === 404) {
+          logEvent('Sync: GitHub online, deck.json 404');
+          if (manual) {
+            const msg = hasNewerApp
+              ? 'Доступна версия v' + remoteVersion + ' · deck.json ещё не загружен'
+              : 'Связь с GitHub есть · файл deck.json ещё не загружен, работает встроенная колода 30 слов';
+            showToast(msg, 'info', 'Обновить программу', forceUpdateApp);
+          }
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+
         const data = await res.json();
         const rawCards = Array.isArray(data) ? data : (Array.isArray(data.cards) ? data.cards : null);
         if (!rawCards || !rawCards.length) throw new Error('Пустой deck.json');
@@ -2210,258 +483,82 @@
           }
         }
 
-        logEvent('Sync OK: v' + ver + ', ' + deck.length + ' слов');
-        if (manual || changed) showToast('Колода обновлена: ' + deck.length + ' слов', 'success');
+        logEvent('Sync OK: deck v' + ver + ', ' + deck.length + ' слов');
+        if (manual) {
+          const msg = hasNewerApp
+            ? 'Доступна v' + remoteVersion + ' · Колода: ' + deck.length + ' слов'
+            : 'Связь с GitHub есть · Колода актуальна (' + deck.length + ' слов)';
+          showToast(msg, 'success', 'Обновить программу', forceUpdateApp);
+        } else if (changed) {
+          showToast('Колода обновлена: ' + deck.length + ' слов', 'success');
+        }
       } catch (err) {
-        logEvent('Sync skip: ' + (err.message || err));
-        if (manual) showToast('Офлайн или ./deck.json не найден', 'info');
+        const isNetworkErr = !navigator.onLine || (err && err.name === 'TypeError');
+        logEvent('Sync err: ' + (err.message || err));
+        if (manual) {
+          showToast(
+            isNetworkErr ? 'Нет подключения к интернету' : ('Ошибка проверки: ' + (err.message || err)),
+            'warn',
+            'Обновить программу',
+            forceUpdateApp
+          );
+        }
       } finally {
         if (icon) icon.classList.remove('animate-spin');
       }
     }
-
-    async function requestWakeLock() {
-      try {
-        if ('wakeLock' in navigator && !wakeLock) {
-          wakeLock = await navigator.wakeLock.request('screen');
-          wakeLock.addEventListener('release', function () { wakeLock = null; });
-        }
-      } catch (e) {}
-    }
-
-    async function releaseWakeLock() {
-      try {
-        if (wakeLock) {
-          await wakeLock.release();
-          wakeLock = null;
-        }
-      } catch (e) {}
-    }
-
-    function checkAccessGate() {
-      if (safeStorageGet(STORAGE.AUTH) === ACCESS_PASSWORD) {
-        byId('accessGate').classList.add('hidden');
-        byId('appShell').classList.remove('hidden');
-        syncRemoteDeckSafe(false);
-      } else {
-        byId('accessGate').classList.remove('hidden');
-        byId('appShell').classList.add('hidden');
-      }
-    }
-
-    /**
-     * =========================================================================
-     * 11. РЕГИСТРАЦИЯ ВСЕХ ОБРАБОТЧИКОВ В ПЕРВУЮ ОЧЕРЕДЬ (DOMContentLoaded)
-     * =========================================================================
-     */
-    function bindAllHandlersFirst() {
-      // Экран пароля
-      const form = byId('accessForm');
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const val = (byId('accessInput').value || '').trim();
-          if (val === ACCESS_PASSWORD) {
-            safeStorageSet(STORAGE.AUTH, ACCESS_PASSWORD);
-            byId('accessError').classList.add('hidden');
-            checkAccessGate();
-          } else {
-            byId('accessError').classList.remove('hidden');
-            const card = byId('accessCard');
-            card.classList.remove('animate-shake');
-            void card.offsetWidth;
-            card.classList.add('animate-shake');
-          }
-        });
-      }
-
-      onClick('btnTogglePass', function () {
-        const inp = byId('accessInput');
-        inp.type = inp.type === 'password' ? 'text' : 'password';
-      });
-
-      // Главные кнопки управления
-      onClick('btnModeVoice', function () { switchMode('voice'); });
-      onClick('btnModeAuto', function () { switchMode('auto'); });
-      onClick('btnFullContext', toggleFullContext);
-      onClick('btnPlayPause', function () { isRunning ? pauseSession() : startSession(); });
-      onClick('btnRepeat', repeatCurrentCard);
-
-      // 3 кнопки FSRS (работают всегда и мгновенно)
-      onClick('btnAgain', function () { rateCard(1, false); });
-      onClick('btnGood', function () { rateCard(2, false); });
-      onClick('btnEasy', function () { rateCard(3, false); });
-
-      // Показать ответ
-      onClick('btnReveal', function (e) {
-        e.stopPropagation();
-        revealAnswerAction();
-      });
-
-      // Тап по плашке микрофона — синхронный принудительный перезапуск
-      onClick('voiceBar', function () {
-        if (settings.mode !== 'voice') {
-          switchMode('voice');
-          return;
-        }
-        logEvent('Manual mic tap restart');
-        stopRecognition();
-        startRecognitionSync();
-        ignoreResultIndex = 0;
-        lastResultLength = 0;
-        if (isRunning) {
-          voiceWindowOpen = true;
-          updateVoiceBar('🎤 Жду команду: Забыл / Помню / Легко', 'listening', null);
-        }
-        showToast('Микрофон перезапущен', 'info');
-      });
-
+// ... existing code ...
       // Обновление колоды и Настройки
       onClick('btnSyncTop', function () { syncRemoteDeckSafe(true); });
       onClick('btnSyncModal', function () { syncRemoteDeckSafe(true); });
+      onClick('btnForceUpdateBanner', forceUpdateApp);
+      onClick('btnForceUpdateSettings', forceUpdateApp);
 
-      onClick('btnOpenSettings', function () {
+      onClick('btnToggleKeepMic', function () {
+        settings.keepMicDuringSpeech = !settings.keepMicDuringSpeech;
+        safeStorageSet(STORAGE.SETTINGS, JSON.stringify(settings));
         syncSettingsUI();
-        byId('settingsModal').classList.remove('hidden');
+        logEvent('keepMicDuringSpeech -> ' + settings.keepMicDuringSpeech);
       });
 
-      onClick('btnCloseSettings', function () {
-        byId('settingsModal').classList.add('hidden');
-      });
-
-      onClick('settingsModal', function (e) {
-        if (e.target && e.target.id === 'settingsModal') {
-          byId('settingsModal').classList.add('hidden');
-        }
-      });
-
-      document.querySelectorAll('.rate-opt-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          settings.rate = parseFloat(btn.dataset.rate) || 0.95;
-          safeStorageSet(STORAGE.SETTINGS, JSON.stringify(settings));
-          syncSettingsUI();
-        });
-      });
-
-      const sRecall = byId('sliderRecall');
-      if (sRecall) {
-        sRecall.addEventListener('input', function (e) {
-          settings.recallDelayMs = Math.round(parseFloat(e.target.value) * 1000);
-          safeStorageSet(STORAGE.SETTINGS, JSON.stringify(settings));
-          syncSettingsUI();
-        });
-      }
-
-      const sAuto = byId('sliderAutoNext');
-      if (sAuto) {
-        sAuto.addEventListener('input', function (e) {
-          settings.autoNextDelayMs = Math.round(parseFloat(e.target.value) * 1000);
-          safeStorageSet(STORAGE.SETTINGS, JSON.stringify(settings));
-          syncSettingsUI();
-        });
-      }
-
-      const fileInp = byId('fileImportDeck');
-      if (fileInp) {
-        fileInp.addEventListener('change', function (e) {
-          const file = e.target.files && e.target.files[0];
-          e.target.value = '';
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function (ev) {
-            try {
-              const parsed = JSON.parse(ev.target.result);
-              const raw = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : null);
-              if (!raw || !raw.length) throw new Error('Пустой JSON');
-              const valid = normalizeCards(raw);
-              if (!valid.length) throw new Error('Нужны поля lemma и translation');
-              pauseSession();
-              deck = valid;
-              deckMeta = { version: (!Array.isArray(parsed) && parsed.version) ? parsed.version : 1, source: 'импорт' };
-              safeStorageSet(STORAGE.DECK, JSON.stringify(deck));
-              safeStorageSet(STORAGE.DECK_META, JSON.stringify(deckMeta));
-              currentCard = pickNextCard(null);
-              renderCard(currentCard, false);
-              updateStatsUI();
-              byId('settingsModal').classList.add('hidden');
-              showToast('Загружено слов: ' + deck.length, 'success');
-            } catch (err) {
-              showToast('Ошибка импорта: ' + (err.message || err), 'error');
-            }
-          };
-          reader.readAsText(file);
-        });
-      }
-
-      onClick('btnCopyLog', function () {
-        const text = diagLog.length ? diagLog.join('\n') : 'Лог пуст';
+      onClick('btnExportProgress', function () {
+        const jsonStr = JSON.stringify(progressMap);
+        const area = byId('progressJsonArea');
+        if (area) area.value = jsonStr;
         const ta = document.createElement('textarea');
-        ta.value = text;
+        ta.value = jsonStr;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         ta.remove();
-        showToast('Лог скопирован', 'success');
+        showToast('Прогресс скопирован в буфер', 'success');
       });
 
-      onClick('btnAskReset', function () {
-        byId('settingsModal').classList.add('hidden');
-        byId('resetModal').classList.remove('hidden');
+      onClick('btnImportProgress', function () {
+        const area = byId('progressJsonArea');
+        const raw = area ? area.value.trim() : '';
+        if (!raw) {
+          showToast('Вставьте JSON прогресса в поле выше', 'warn');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('Неверный формат JSON');
+          }
+          progressMap = parsed;
+          safeStorageSet(STORAGE.PROGRESS, JSON.stringify(progressMap));
+          updateStatsUI();
+          if (currentCard) renderCard(currentCard, answerRevealed);
+          showToast('Прогресс успешно восстановлен', 'success');
+        } catch (err) {
+          showToast('Ошибка импорта: ' + (err.message || err), 'error');
+        }
       });
-
-      onClick('btnCancelReset', function () {
-        byId('resetModal').classList.add('hidden');
-      });
-
-      onClick('btnConfirmReset', function () {
-        pauseSession();
-        progressMap = {};
-        safeStorageSet(STORAGE.PROGRESS, JSON.stringify(progressMap));
-        currentCard = pickNextCard(null);
-        renderCard(currentCard, false);
-        updateStatsUI();
-        byId('resetModal').classList.add('hidden');
-        showToast('Прогресс сброшен', 'info');
-      });
-
-      onClick('btnLogout', function () {
-        pauseSession();
-        safeStorageRemove(STORAGE.AUTH);
-        byId('settingsModal').classList.add('hidden');
-        byId('accessInput').value = '';
-        checkAccessGate();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.target && e.target.tagName === 'INPUT') return;
-        if (!byId('accessGate').classList.contains('hidden')) return;
-        if (e.code === 'Space') { e.preventDefault(); isRunning ? pauseSession() : startSession(); }
-        else if (e.key === '1') rateCard(1, false);
-        else if (e.key === '2') rateCard(2, false);
-        else if (e.key === '3') rateCard(3, false);
-        else if (e.key.toLowerCase() === 'r' || e.key.toLowerCase() === 'к') repeatCurrentCard();
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', function () {
-      // 1. Сначала регистрируем ВСЕ обработчики кнопок
-      bindAllHandlersFirst();
-
-      // 2. Затем выполняем необязательную инициализацию с защитой от сбоев
-      loadLocalDataSafe();
-      generateAppIconSafe();
-      initVoices();
-
-      updateModeUI();
-      updateFullContextUI();
-      updateStatsUI();
-      currentCard = pickNextCard(null);
-      renderCard(currentCard, false);
-      checkAccessGate();
-
-      logEvent('App v4.0 ready');
+// ... existing code ...
+      logEvent('App v' + APP_VERSION + ' ready');
     });
   </script>
 </body>
