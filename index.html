@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -9,58 +9,97 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="English 4500" />
-  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="theme-color" content="#0b0d12" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="favIcon" rel="icon" type="image/png" href="" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            oled: {
-              bg: '#0a0a0f',
-              card: '#14141d',
-              surface: '#1b1b27',
-              border: '#262636',
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    body {
-      background-color: #0a0a0f;
-      color: #f3f4f6;
-      font-family: 'Inter', system-ui, sans-serif;
+    /* =========================================================================
+       БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС (100% АВТОНОМНО, БЕЗ ВНЕШНИХ CDN)
+       ========================================================================= */
+    :root {
+      --bg: #0b0d12;
+      --card: #141821;
+      --surface: #1b202d;
+      --border: #232938;
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --indigo-border: rgba(99, 102, 241, 0.42);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(16, 185, 129, 0.42);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.15);
+      --rose-border: rgba(244, 63, 94, 0.38);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    @keyframes pulseRing {
-      0% { transform: scale(0.92); opacity: 0.75; }
-      70% { transform: scale(1.32); opacity: 0; }
-      100% { transform: scale(1.32); opacity: 0; }
+    button, input {
+      font-family: inherit;
+      color: inherit;
     }
-    .animate-pulse-ring {
-      animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       АНИМАЦИИ
+       ========================================================================= */
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.75; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
     }
 
     @keyframes micPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
-      50% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      50% { transform: scale(1.12); box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
     }
-    .animate-mic-active {
-      animation: micPulse 1.5s ease-in-out infinite;
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     @keyframes shake {
@@ -68,257 +107,1185 @@
       20%, 60% { transform: translateX(-6px); }
       40%, 80% { transform: translateX(6px); }
     }
-    .animate-shake {
-      animation: shake 0.35s ease-in-out;
+
+    .animate-spin { animation: spin 0.9s linear infinite; }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+
+    /* =========================================================================
+       ЭКРАН ВХОДА ПО ПАРОЛЮ
+       ========================================================================= */
+    .access-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
     }
 
-    .speak-section {
-      transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    .access-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .access-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .access-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(16, 185, 129, 0.16));
+      border: 1px solid var(--indigo-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .access-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .access-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 44px 14px 16px;
+      font-size: 15px;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--indigo);
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 6px;
+      color: var(--muted);
+      border-radius: 8px;
+    }
+
+    .access-error {
+      font-size: 12px;
+      color: #fb7185;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: #4f46e5;
+    }
+
+    /* =========================================================================
+       ОСНОВНОЙ КОНТЕЙНЕР ПРИЛОЖЕНИЯ (MOBILE-FIRST IPHONE)
+       ========================================================================= */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 14px 14px;
+      gap: 10px;
+    }
+
+    /* ВЕРХНЯЯ ПАНЕЛЬ */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      color: #a5b4fc;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-deck {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .segmented {
+      display: flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2px;
+    }
+
+    .seg-btn {
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .seg-btn.active {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ПАНЕЛЬ «ВЕСЬ КОНТЕКСТ» И СЧЁТЧИКИ */
+    .top-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .context-pill {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .context-pill.is-on {
+      background: rgba(99, 102, 241, 0.12);
+      border-color: var(--indigo-border);
+    }
+
+    .context-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .context-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .context-pill.is-on .context-icon {
+      background: rgba(99, 102, 241, 0.24);
+      color: #c7d2fe;
+    }
+
+    .context-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .context-desc {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .context-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+    }
+
+    .context-pill.is-on .pill-badge {
+      background: rgba(99, 102, 241, 0.28);
+      color: #e0e7ff;
+    }
+
+    .switch-track {
+      width: 38px;
+      height: 20px;
+      border-radius: 999px;
+      background: #334155;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .context-pill.is-on .switch-track {
+      background: var(--indigo);
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+    }
+
+    .context-pill.is-on .switch-knob {
+      transform: translateX(18px);
+    }
+
+    /* СТАТИСТИКА */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .stat-val.c-new { color: #818cf8; }
+    .stat-val.c-due { color: #fbbf24; }
+    .stat-val.c-done { color: #34d399; }
+
+    .stat-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .deck-progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .deck-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--emerald));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* =========================================================================
+       КАРТОЧКА СЛОВА
+       ========================================================================= */
+    .card-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .flashcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 270px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .tag-rank { background: rgba(255, 255, 255, 0.06); color: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tag-pos { background: var(--indigo-soft); color: #a5b4fc; }
+    .tag-cefr { background: var(--emerald-soft); color: #6ee7b7; }
+
+    .phase-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .dot-wrap {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dot-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      animation: pulseRing 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    .dot-core {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--subtle);
+    }
+
+    .recall-bar-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .recall-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--indigo);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .speak-block {
+      border-radius: 14px;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .speak-block.speaking-now {
+      background-color: rgba(99, 102, 241, 0.16) !important;
+      border-color: rgba(129, 140, 248, 0.5) !important;
+      box-shadow: 0 0 18px rgba(99, 102, 241, 0.2);
+    }
+
+    .lemma-text {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: #fff;
+      line-height: 1.1;
+      word-break: break-word;
+    }
+
+    .ipa-text {
+      margin-top: 4px;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #a5b4fc;
+    }
+
+    .forms-block {
+      font-size: 13px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .forms-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--subtle);
+      margin-right: 6px;
+    }
+
+    .answer-area {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: opacity 0.25s ease;
+    }
+
+    .answer-area.masked {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .translation-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #34d399;
+      line-height: 1.25;
+    }
+
+    .collocations-block {
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .example-en {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .example-ru {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* =========================================================================
+       ЖИВАЯ ПАНЕЛЬ МИКРОФОНА (LIVE VOICE BAR)
+       ========================================================================= */
+    .voice-bar {
+      width: 100%;
+      border-radius: 16px;
+      padding: 11px 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .voice-bar.state-listening {
+      background: rgba(99, 102, 241, 0.14);
+      border-color: var(--indigo-border);
+    }
+
+    .voice-bar.state-matched {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald-border);
+    }
+
+    .voice-bar.state-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .voice-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .voice-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .mic-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--subtle);
+      flex-shrink: 0;
+    }
+
+    .mic-dot.active {
+      background: var(--emerald);
+      animation: micPulse 1.4s ease-in-out infinite;
+    }
+
+    .mic-dot.speaking { background: var(--indigo); }
+    .mic-dot.warn { background: var(--amber); }
+
+    .voice-status {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .voice-heard {
+      font-size: 12px;
+      color: #a5b4fc;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 10px;
+      padding: 6px 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .voice-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-chip {
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+    }
+
+    .mini-chip.accent {
+      background: var(--indigo-soft);
+      color: #c7d2fe;
+    }
+
+    /* =========================================================================
+       НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ (3 КНОПКИ FSRS + СТАРТ/ПАУЗА + ПОВТОР)
+       ========================================================================= */
+    .footer-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .rate-btn-fsrs {
+      padding: 13px 6px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-weight: 800;
+      font-size: 14px;
       border: 1px solid transparent;
     }
-    .speak-active {
-      background-color: rgba(99, 102, 241, 0.14) !important;
-      border-color: rgba(129, 140, 248, 0.45) !important;
-      box-shadow: 0 0 18px rgba(99, 102, 241, 0.18);
+
+    .rate-btn-fsrs small {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.78;
     }
+
+    .btn-again { background: var(--rose-soft); border-color: var(--rose-border); color: #fda4af; }
+    .btn-good  { background: var(--indigo-soft); border-color: var(--indigo-border); color: #c7d2fe; }
+    .btn-easy  { background: var(--emerald-soft); border-color: var(--emerald-border); color: #6ee7b7; }
+
+    .main-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-play-pause {
+      flex: 1;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: #ffffff;
+      color: #0b0d12;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-repeat {
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* =========================================================================
+       МОДАЛЬНЫЕ ОКНА (НАСТРОЙКИ И ПОДТВЕРЖДЕНИЕ СБРОСА)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 520px) {
+      .modal-sheet { border-radius: 24px; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .setting-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .setting-val {
+      color: #a5b4fc;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .rate-options {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .rate-opt-btn {
+      padding: 9px 4px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .rate-opt-btn.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--indigo);
+      height: 6px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .toggle-row-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.3;
+    }
+
+    .toggle-row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      display: block;
+    }
+
+    .btn-danger {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: #fda4af;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ДИАГНОСТИЧЕСКИЙ МИНИ-ЛОГ */
+    .diag-box {
+      background: #090b10;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .diag-log {
+      max-height: 150px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: #94a3b8;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* TOAST-УВЕДОМЛЕНИЯ */
+    .toast-container {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      width: 90%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .toast.success { background: #064e3b; border-color: var(--emerald-border); color: #a7f3d0; }
+    .toast.warn    { background: #451a03; border-color: var(--amber-border); color: #fde68a; }
+    .toast.error   { background: #4c0519; border-color: var(--rose-border); color: #fecdd3; }
   </style>
 </head>
-<body class="min-h-[100dvh] flex flex-col justify-between selection:bg-indigo-500/30">
+<body>
 
   <!-- ===================================================================== -->
   <!-- ЭКРАН ВХОДА ПО ПАРОЛЮ (ACCESS GATE)                                   -->
   <!-- ===================================================================== -->
-  <div id="accessGate" class="fixed inset-0 z-[100] bg-oled-bg flex flex-col items-center justify-center p-6">
-    <div id="accessCard" class="w-full max-w-[400px] bg-oled-card border border-oled-border rounded-3xl p-7 shadow-2xl space-y-6">
-      <div class="flex flex-col items-center text-center space-y-3">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-violet-600/20 border border-indigo-400/35 flex items-center justify-center text-indigo-300 shadow-lg">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-xl font-extrabold text-white tracking-tight">English 4500</h1>
-          <p class="text-xs text-slate-400 mt-1">Введите код доступа для входа в тренажёр</p>
-        </div>
+  <div id="accessGate" class="access-gate">
+    <div id="accessCard" class="access-card">
+      <div class="access-brand">
+        <div class="access-logo">EN</div>
+        <div class="access-title">English 4500</div>
+        <div class="access-sub">Аудио-тренажёр без рук · введите код доступа</div>
       </div>
 
-      <form id="accessForm" class="space-y-3.5" autocomplete="off">
-        <div class="relative">
-          <input
-            id="accessInput"
-            type="password"
-            placeholder="Пароль доступа"
-            class="w-full bg-oled-surface border border-oled-border focus:border-indigo-500 rounded-2xl px-4 py-3.5 pr-12 text-sm text-white placeholder-slate-500 outline-none transition"
-            required
-          />
-          <button id="btnTogglePass" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-white" title="Показать/скрыть пароль">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <form id="accessForm" autocomplete="off" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="input-wrap">
+          <input id="accessInput" type="password" class="text-input" placeholder="Пароль доступа" required />
+          <button id="btnTogglePass" type="button" class="toggle-pass-btn" aria-label="Показать пароль">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <circle cx="12" cy="12" r="3" />
             </svg>
           </button>
         </div>
-
-        <p id="accessError" class="hidden text-xs text-rose-400 text-center font-medium">Неверный пароль. Попробуйте ещё раз.</p>
-
-        <button type="submit" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-bold text-sm shadow-lg transition">
-          Войти
-        </button>
+        <div id="accessError" class="access-error hidden">Неверный пароль. Попробуйте ещё раз.</div>
+        <button type="submit" class="btn-primary">Войти</button>
       </form>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ (MAX-WIDTH 480PX MOBILE-FIRST)                    -->
+  <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ                                                   -->
   <!-- ===================================================================== -->
-  <div id="appShell" class="hidden min-h-[100dvh] flex-col justify-between max-w-[480px] w-full mx-auto">
+  <div id="appShell" class="app-shell hidden">
 
     <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
-    <header class="w-full px-4 pt-3 pb-1.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 font-extrabold text-xs shrink-0">
-          EN
-        </div>
-        <div class="truncate">
-          <h1 class="text-sm font-bold tracking-tight text-white leading-tight truncate">English 4500</h1>
-          <p id="deckStatusBadge" class="text-[11px] text-slate-400 truncate">Колода v1 · 30 слов</p>
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-badge">EN</div>
+        <div class="brand-meta">
+          <div class="brand-name">English 4500</div>
+          <div id="deckStatusBadge" class="brand-deck">Колода · 30 слов</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <div class="bg-oled-card p-0.5 rounded-xl border border-oled-border flex items-center">
-          <button id="modeAutoBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition">
-            Авто-поток
-          </button>
-          <button id="modeVoiceBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition">
-            Голос
-          </button>
+      <div class="topbar-actions">
+        <div class="segmented" role="group" aria-label="Режим работы">
+          <button id="btnModeVoice" type="button" class="seg-btn">Голос</button>
+          <button id="btnModeAuto" type="button" class="seg-btn">Авто-поток</button>
         </div>
 
-        <button id="btnCheckUpdatesTop" type="button" class="p-2 rounded-xl bg-oled-card hover:bg-oled-surface border border-oled-border text-slate-300 hover:text-white transition" title="Проверить обновления колоды">
-          <svg id="syncIconTop" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="btnSyncTop" type="button" class="icon-btn" title="Синхронизировать ./deck.json">
+          <svg id="syncIconTop" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
           </svg>
         </button>
 
-        <button id="btnOpenSettings" type="button" class="p-2 rounded-xl bg-oled-card hover:bg-oled-surface border border-oled-border text-slate-300 hover:text-white transition" title="Настройки">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        <button id="btnOpenSettings" type="button" class="icon-btn" title="Настройки">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
           </svg>
         </button>
       </div>
     </header>
 
-    <!-- КНОПКА «ВЕСЬ КОНТЕКСТ» + МИНИ-СТАТИСТИКА -->
-    <section class="w-full px-4 py-1.5 space-y-2">
-      <button id="btnFullContext" type="button" class="w-full py-2.5 px-3.5 rounded-2xl border transition flex items-center justify-between gap-3 active:scale-[0.99]">
-        <div class="flex items-center gap-2.5 min-w-0 text-left">
-          <div id="fullContextIconWrap" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- КНОПКА «ВЕСЬ КОНТЕКСТ» И СЧЁТЧИКИ -->
+    <section class="top-controls">
+      <button id="btnFullContext" type="button" class="context-pill is-on">
+        <div class="context-left">
+          <div class="context-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
             </svg>
           </div>
-          <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-bold text-white leading-tight">Весь контекст</div>
-            <div id="fullContextDesc" class="text-[11px] text-slate-400 truncate">Формы, сочетания, пример и перевод</div>
+          <div style="min-width:0;">
+            <div class="context-title">Весь контекст</div>
+            <div id="fullContextDesc" class="context-desc">Формы, сочетания, пример и перевод</div>
           </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <span id="fullContextBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-lg">ВКЛ</span>
-          <div id="fullContextSwitch" class="w-10 h-5 rounded-full relative transition-colors">
-            <span id="fullContextKnob" class="absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"></span>
-          </div>
+        <div class="context-right">
+          <span id="fullContextBadge" class="pill-badge">ВКЛ</span>
+          <div class="switch-track"><div class="switch-knob"></div></div>
         </div>
       </button>
 
-      <div class="grid grid-cols-4 gap-1.5 text-center">
-        <div class="bg-oled-card border border-oled-border/70 rounded-xl py-1.5 px-1">
-          <div id="statToday" class="text-sm font-bold text-indigo-400 leading-tight">0</div>
-          <div class="text-[10px] text-slate-400">Сегодня</div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div id="statNew" class="stat-val c-new">30</div>
+          <div class="stat-lbl">Новых</div>
         </div>
-        <div class="bg-oled-card border border-oled-border/70 rounded-xl py-1.5 px-1">
-          <div id="statLearning" class="text-sm font-bold text-amber-400 leading-tight">0</div>
-          <div class="text-[10px] text-slate-400">В процессе</div>
+        <div class="stat-box">
+          <div id="statDue" class="stat-val c-due">0</div>
+          <div class="stat-lbl">Повторить</div>
         </div>
-        <div class="bg-oled-card border border-oled-border/70 rounded-xl py-1.5 px-1">
-          <div id="statMastered" class="text-sm font-bold text-emerald-400 leading-tight">0</div>
-          <div class="text-[10px] text-slate-400">Выучено</div>
+        <div class="stat-box">
+          <div id="statMastered" class="stat-val c-done">0</div>
+          <div class="stat-lbl">Выучено</div>
         </div>
-        <div class="bg-oled-card border border-oled-border/70 rounded-xl py-1.5 px-1">
-          <div id="statTotal" class="text-sm font-bold text-slate-200 leading-tight">30</div>
-          <div class="text-[10px] text-slate-400">В колоде</div>
-        </div>
+      </div>
+
+      <div class="deck-progress-track">
+        <div id="deckProgressFill" class="deck-progress-fill"></div>
       </div>
     </section>
 
-    <!-- ОСНОВНАЯ КАРТОЧКА -->
-    <main class="w-full px-4 py-1.5 flex-1 flex flex-col justify-center">
-      <div class="relative bg-oled-card border border-oled-border rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col justify-between min-h-[300px]">
-
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span id="cardRank" class="px-2 py-0.5 rounded-lg bg-white/5 text-slate-300 text-xs font-mono font-semibold">#1</span>
-            <span id="cardPos" class="px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-medium">verb</span>
-            <span id="cardCefr" class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-semibold">A1</span>
-          </div>
-
-          <div class="flex items-center gap-1.5">
-            <div class="relative flex items-center justify-center w-5 h-5">
-              <span id="pulseRing" class="hidden absolute inset-0 rounded-full bg-indigo-400 animate-pulse-ring"></span>
-              <span id="statusDot" class="relative w-2 h-2 rounded-full bg-slate-500 transition-colors"></span>
+    <!-- КАРТОЧКА СЛОВА И ЖИВАЯ ПАНЕЛЬ МИКРОФОНА -->
+    <main class="card-stage">
+      <div class="flashcard">
+        <div>
+          <div class="card-header">
+            <div class="tags">
+              <span id="cardRank" class="tag tag-rank">#1</span>
+              <span id="cardPos" class="tag tag-pos">verb</span>
+              <span id="cardCefr" class="tag tag-cefr">A1</span>
             </div>
-            <span id="phaseLabel" class="text-[11px] font-medium text-slate-400">Готов к старту</span>
-          </div>
-        </div>
-
-        <div class="w-full h-1 bg-oled-surface rounded-full overflow-hidden mb-3.5">
-          <div id="pauseProgressBar" class="h-full bg-indigo-500 rounded-full transition-all duration-100 ease-linear" style="width: 0%"></div>
-        </div>
-
-        <div id="cardContent" class="flex-1 flex flex-col justify-center text-center space-y-2.5">
-          <div id="secLemma" class="speak-section rounded-2xl py-2 px-3">
-            <div id="cardFrontText" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white break-words">make</div>
-            <div id="cardIpa" class="mt-1 text-xs sm:text-sm font-mono text-indigo-300/90">/meɪk/</div>
-          </div>
-
-          <div id="secForms" class="speak-section rounded-xl py-1.5 px-3 hidden">
-            <span class="text-[11px] uppercase tracking-wider text-slate-500 mr-1.5">Формы:</span>
-            <span id="cardForms" class="text-xs sm:text-sm font-medium text-slate-200">made — made</span>
-          </div>
-
-          <div id="cardBackArea" class="pt-2.5 border-t border-white/10 space-y-2.5 transition-opacity duration-300 opacity-0 pointer-events-none">
-            <div id="secTranslation" class="speak-section rounded-xl py-1.5 px-3">
-              <div id="cardTranslation" class="text-lg sm:text-2xl font-bold text-emerald-400 leading-snug">делать, создавать; заставлять</div>
-            </div>
-
-            <div id="secCollocations" class="speak-section rounded-xl py-2 px-3 bg-white/[0.03]">
-              <div id="cardCollocations" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
-            </div>
-
-            <div class="space-y-1">
-              <div id="secExampleEn" class="speak-section rounded-xl py-1.5 px-3">
-                <p id="cardExampleEn" class="text-sm sm:text-base text-slate-100 font-medium leading-snug"></p>
+            <div class="phase-indicator">
+              <div class="dot-wrap">
+                <span id="phaseRing" class="dot-ring hidden"></span>
+                <span id="phaseDot" class="dot-core"></span>
               </div>
-              <div id="secExampleRu" class="speak-section rounded-xl py-1 px-3">
-                <p id="cardExampleRu" class="text-xs sm:text-sm text-slate-400 leading-snug"></p>
+              <span id="phaseLabel">Готов к старту</span>
+            </div>
+          </div>
+
+          <div class="recall-bar-track">
+            <div id="recallBarFill" class="recall-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div id="blkWord" class="speak-block">
+            <div id="cardLemma" class="lemma-text">make</div>
+            <div id="cardIpa" class="ipa-text">/meɪk/</div>
+          </div>
+
+          <div id="blkForms" class="speak-block forms-block hidden">
+            <span class="forms-label">Формы:</span>
+            <span id="cardForms">made — made</span>
+          </div>
+
+          <div id="answerArea" class="answer-area masked">
+            <div id="blkTranslation" class="speak-block">
+              <div id="cardTranslation" class="translation-text">делать, создавать; заставлять</div>
+            </div>
+
+            <div id="blkCollocations" class="speak-block collocations-block hidden">
+              <div id="cardCollocations"></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div id="blkExampleEn" class="speak-block">
+                <div id="cardExampleEn" class="example-en"></div>
+              </div>
+              <div id="blkExampleRu" class="speak-block">
+                <div id="cardExampleRu" class="example-ru"></div>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- ИНТЕРАКТИВНАЯ ДИАГНОСТИЧЕСКАЯ ПАНЕЛЬ МИКРОФОНА -->
-        <div id="micDiagnosticBox" role="button" tabindex="0" class="mt-3.5 p-2.5 rounded-2xl bg-oled-surface/90 border border-white/10 flex flex-col gap-1.5 transition-colors cursor-pointer active:scale-[0.99]" title="Нажмите, чтобы перезапустить микрофон">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span id="micBadge" class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
-              <span id="voiceStatusText" class="text-xs font-medium text-slate-300 truncate">Нажмите «Старт» для запуска аудио-сессии</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button id="btnQuickAuto" type="button" class="hidden px-2 py-1 rounded-lg bg-indigo-500/25 text-indigo-200 hover:bg-indigo-500/35 text-[11px] font-semibold">
-                Авто-поток
-              </button>
-              <button id="btnRevealManual" type="button" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-indigo-300 text-[11px] font-semibold">
-                Ответ
-              </button>
-            </div>
+      <!-- ЖИВАЯ ПАНЕЛЬ МИКРОФОНА (ТАП ПЕРЕЗАПУСКАЕТ МИКРОФОН СИНХРОННО) -->
+      <div id="voiceBar" class="voice-bar" role="button" tabindex="0" title="Нажмите, чтобы перезапустить микрофон">
+        <div class="voice-bar-top">
+          <div class="voice-bar-left">
+            <span id="micDot" class="mic-dot"></span>
+            <span id="voiceStatusText" class="voice-status">Нажмите «Старт» для начала</span>
           </div>
-          <!-- Подсказка для iOS PWA или код ошибки микрофона -->
-          <div id="micHintBanner" class="hidden text-[11px] text-amber-300/95 bg-amber-500/10 border border-amber-500/25 rounded-xl px-2.5 py-1.5 leading-snug"></div>
+          <div class="voice-actions">
+            <button id="btnReveal" type="button" class="mini-chip accent">Ответ</button>
+          </div>
         </div>
+        <div id="voiceHeardBox" class="voice-heard hidden">Слышу: «...»</div>
       </div>
     </main>
 
     <!-- НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ -->
-    <footer class="w-full px-4 pb-4 pt-1.5 space-y-2.5">
-      <div class="grid grid-cols-3 gap-2">
-        <button id="btnForgot" type="button" class="py-3.5 px-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-[0.98] border border-rose-500/30 text-rose-300 font-bold text-sm transition flex flex-col items-center justify-center">
+    <footer class="footer-controls">
+      <div class="rating-grid">
+        <button id="btnAgain" type="button" class="rate-btn-fsrs btn-again">
           <span>Забыл</span>
-          <span id="intervalForgot" class="text-[10px] font-normal text-rose-300/70 mt-0.5">1 мин · [1]</span>
+          <small id="intAgain">1 мин</small>
         </button>
-        <button id="btnRemember" type="button" class="py-3.5 px-2 rounded-2xl bg-indigo-500/20 hover:bg-indigo-500/30 active:scale-[0.98] border border-indigo-400/35 text-indigo-200 font-bold text-sm transition flex flex-col items-center justify-center">
+        <button id="btnGood" type="button" class="rate-btn-fsrs btn-good">
           <span>Помню</span>
-          <span id="intervalRemember" class="text-[10px] font-normal text-indigo-200/70 mt-0.5">1 дн · [2]</span>
+          <small id="intGood">1 дн</small>
         </button>
-        <button id="btnEasy" type="button" class="py-3.5 px-2 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] border border-emerald-500/30 text-emerald-300 font-bold text-sm transition flex flex-col items-center justify-center">
+        <button id="btnEasy" type="button" class="rate-btn-fsrs btn-easy">
           <span>Легко</span>
-          <span id="intervalEasy" class="text-[10px] font-normal text-emerald-300/70 mt-0.5">4 дн · [3]</span>
+          <small id="intEasy">4 дн</small>
         </button>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="btnPlayPause" type="button" class="flex-1 py-4 px-5 rounded-2xl bg-white hover:bg-slate-100 active:scale-[0.99] text-oled-bg font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2">
-          <svg id="iconPlay" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+      <div class="main-actions">
+        <button id="btnPlayPause" type="button" class="btn-play-pause">
+          <svg id="iconPlay" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
             <path d="M8 5.14v14l11-7-11-7z" />
           </svg>
-          <svg id="iconPause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+          <svg id="iconPause" class="hidden" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
             <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
           </svg>
-          <span id="btnPlayPauseText">Старт</span>
+          <span id="playPauseLabel">Старт</span>
         </button>
 
-        <button id="btnReplayAnswer" type="button" class="py-4 px-4 rounded-2xl bg-oled-card hover:bg-oled-surface active:scale-[0.98] border border-oled-border text-slate-200 font-semibold text-sm transition flex items-center justify-center gap-1.5" title="Повторить ответ / контекст (R)">
-          <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="btnRepeat" type="button" class="btn-repeat" title="Повторить ответ">
+          <svg width="18" height="18" fill="none" stroke="#818cf8" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
           </svg>
           <span>Повтор</span>
@@ -327,133 +1294,119 @@
     </footer>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: НАСТРОЙКИ И КОЛОДА -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-    <div class="w-full max-w-[460px] bg-oled-card border border-oled-border rounded-t-3xl sm:rounded-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white">Настройки и колода</h2>
-        <button id="btnCloseSettings" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5">✕</button>
-      </div>
-
-      <!-- Блок обновления колоды -->
-      <div class="p-3.5 rounded-2xl bg-oled-surface border border-oled-border space-y-2.5">
-        <div class="flex items-center justify-between text-xs">
-          <span class="text-slate-400">Текущая колода:</span>
-          <span id="settingsDeckInfo" class="font-bold text-indigo-300">v1 · 30 слов</span>
-        </div>
-        <button id="btnCheckUpdatesModal" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
-          Проверить обновления (./deck.json)
-        </button>
+  <!-- ===================================================================== -->
+  <!-- МОДАЛЬНОЕ ОКНО: НАСТРОЙКИ И ДИАГНОСТИКА                               -->
+  <!-- ===================================================================== -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">Настройки и колода</div>
+        <button id="btnCloseSettings" type="button" class="close-btn">✕</button>
       </div>
 
       <!-- Скорость речи -->
-      <div class="space-y-2">
-        <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Скорость английской речи</label>
-        <div class="grid grid-cols-4 gap-2" id="rateSelector">
-          <button type="button" data-rate="0.8" class="rate-btn py-2 rounded-xl text-sm font-semibold border">0.8×</button>
-          <button type="button" data-rate="0.9" class="rate-btn py-2 rounded-xl text-sm font-semibold border">0.9×</button>
-          <button type="button" data-rate="1.0" class="rate-btn py-2 rounded-xl text-sm font-semibold border">1.0×</button>
-          <button type="button" data-rate="1.2" class="rate-btn py-2 rounded-xl text-sm font-semibold border">1.2×</button>
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <span>Скорость речи</span>
+          <span id="lblRate" class="setting-val">0.95×</span>
+        </div>
+        <div class="rate-options" id="rateOptions">
+          <button type="button" class="rate-opt-btn" data-rate="0.75">0.75×</button>
+          <button type="button" class="rate-opt-btn" data-rate="0.85">0.85×</button>
+          <button type="button" class="rate-opt-btn" data-rate="0.95">0.95×</button>
+          <button type="button" class="rate-opt-btn" data-rate="1.05">1.05×</button>
+          <button type="button" class="rate-opt-btn" data-rate="1.2">1.2×</button>
         </div>
       </div>
 
-      <!-- Пауза на раздумье -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <label for="pauseSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Пауза на раздумье</label>
-          <span id="pauseValueLabel" class="text-sm font-bold text-indigo-400">3.0 сек</span>
+      <!-- Пауза на припоминание -->
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <span>Пауза на раздумье</span>
+          <span id="lblRecall" class="setting-val">2.5 с</span>
         </div>
-        <input id="pauseSlider" type="range" min="1" max="6" step="0.5" value="3" class="w-full accent-indigo-500 cursor-pointer" />
+        <input id="sliderRecall" type="range" min="1" max="6" step="0.5" value="2.5" />
       </div>
 
-      <!-- Пауза после ответа -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <label for="postPauseSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Пауза после контекста (Авто-поток)</label>
-          <span id="postPauseValueLabel" class="text-sm font-bold text-indigo-400">1.8 сек</span>
+      <!-- Пауза после ответа (Авто-поток) -->
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <span>Пауза после ответа (Авто-поток)</span>
+          <span id="lblAutoNext" class="setting-val">1.8 с</span>
         </div>
-        <input id="postPauseSlider" type="range" min="0.5" max="5" step="0.2" value="1.8" class="w-full accent-indigo-500 cursor-pointer" />
-      </div>
+        <input id="sliderAutoNext" type="range" min="0.8" max="5" step="0.2" value="1.8" />
       </div>
 
-      <!-- Пауза на раздумье -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <label for="pauseSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Пауза на раздумье</label>
-          <span id="pauseValueLabel" class="text-sm font-bold text-indigo-400">3 сек</span>
+      <!-- Режим микрофона (iOS fallback) -->
+      <button id="btnKeepMicToggle" type="button" class="toggle-row">
+        <div>
+          <div class="toggle-row-text">Не отключать микрофон во время речи</div>
+          <div class="toggle-row-sub">Резервный режим iOS, если микрофон не перезапускается</div>
         </div>
-        <input id="pauseSlider" type="range" min="1" max="6" step="1" value="3" class="w-full accent-indigo-500 cursor-pointer" />
-      </div>
+        <span id="keepMicBadge" class="pill-badge">ВЫКЛ</span>
+      </button>
 
-      <!-- Пауза после ответа -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <label for="postPauseSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Пауза после ответа (Авто-поток)</label>
-          <span id="postPauseValueLabel" class="text-sm font-bold text-indigo-400">2 сек</span>
+      <!-- Синхронизация и импорт/экспорт -->
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <span>Колода и прогресс</span>
+          <span id="lblDeckInfo" class="setting-val">30 слов</span>
         </div>
-        <input id="postPauseSlider" type="range" min="1" max="5" step="1" value="2" class="w-full accent-indigo-500 cursor-pointer" />
-      </div>
-
-      <!-- Целевая удерживаемость FSRS -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <label for="retentionSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Целевая удерживаемость (FSRS)</label>
-          <span id="retentionValueLabel" class="text-sm font-bold text-emerald-400">85%</span>
+        <button id="btnSyncModal" type="button" class="btn-primary">Синхронизировать ./deck.json</button>
+        <div class="btn-row-2">
+          <label class="btn-secondary" style="cursor:pointer;">
+            Импорт deck.json
+            <input id="fileImportDeck" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="btnExportProgress" type="button" class="btn-secondary">Экспорт прогресса</button>
         </div>
-        <input id="retentionSlider" type="range" min="80" max="95" step="1" value="85" class="w-full accent-emerald-500 cursor-pointer" />
+        <div class="btn-row-2">
+          <button id="btnAskReset" type="button" class="btn-danger">Сбросить прогресс</button>
+          <button id="btnLogout" type="button" class="btn-secondary">Выйти</button>
+        </div>
       </div>
 
-      <!-- Ручной импорт / экспорт JSON -->
-      <div class="pt-3 border-t border-white/10 space-y-2">
-        <label class="block w-full py-2.5 px-4 rounded-xl bg-oled-surface hover:bg-white/10 border border-oled-border text-slate-200 text-center text-xs font-semibold cursor-pointer transition">
-          Импортировать JSON вручную
-          <input id="fileImportJson" type="file" accept=".json,application/json" class="hidden" />
-        </label>
-        <button id="btnDownloadTemplate" type="button" class="w-full py-2.5 px-4 rounded-xl bg-oled-surface hover:bg-white/10 border border-oled-border text-slate-300 text-xs font-medium transition">
-          Скачать шаблон deck.json
-        </button>
-      </div>
-
-      <!-- Сброс прогресса и выход -->
-      <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-2">
-        <button id="btnAskReset" type="button" class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold transition">
-          Сбросить прогресс
-        </button>
-        <button id="btnLogout" type="button" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-semibold transition">
-          Выйти (заблокировать)
-        </button>
+      <!-- Диагностический мини-лог -->
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <span>Диагностический лог (15 событий)</span>
+          <button id="btnCopyLog" type="button" class="mini-chip accent">Скопировать лог</button>
+        </div>
+        <div class="diag-box">
+          <div id="diagLogView" class="diag-log">Журнал пуст</div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- МОДАЛЬНОЕ ОКНО: ПОДТВЕРЖДЕНИЕ СБРОСА -->
-  <div id="confirmResetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm bg-oled-card border border-oled-border rounded-3xl p-6 space-y-4 shadow-2xl">
-      <h3 class="text-base font-bold text-white">Сбросить весь прогресс?</h3>
-      <p class="text-xs sm:text-sm text-slate-400">
-        Все интервалы FSRS и статистика за сегодня будут обнулены. Сама колода слов останется.
+  <div id="resetModal" class="modal-backdrop hidden">
+    <div class="modal-sheet" style="max-width:360px;">
+      <div class="modal-title">Сбросить весь прогресс?</div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.45;">
+        Все интервалы повторений FSRS будут обнулены. Загруженная колода слов останется без изменений.
       </p>
-      <div class="grid grid-cols-2 gap-2.5 pt-2">
-        <button id="btnCancelReset" type="button" class="py-2.5 rounded-xl bg-oled-surface hover:bg-white/10 text-slate-200 text-sm font-semibold">Отмена</button>
-        <button id="btnConfirmReset" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold">Сбросить</button>
+      <div class="btn-row-2">
+        <button id="btnCancelReset" type="button" class="btn-secondary">Отмена</button>
+        <button id="btnConfirmReset" type="button" class="btn-danger">Сбросить</button>
       </div>
     </div>
   </div>
 
   <!-- TOAST-УВЕДОМЛЕНИЯ -->
-  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[110] pointer-events-none space-y-2 w-[90%] max-w-sm"></div>
+  <div id="toastContainer" class="toast-container"></div>
 
   <script>
     /**
      * =========================================================================
-     * 0. ПАРОЛЬ ДОСТУПА (ACCESS GATE)
+     * 0. КОНФИГУРАЦИЯ ДОСТУПА
      * =========================================================================
      */
-    const ACCESS_PASSWORD = "english2026";
+    const ACCESS_PASSWORD = 'english2026';
 
     /**
      * =========================================================================
-     * 1. ГЕНЕРАЦИЯ ИКОНКИ ДЛЯ IPHONE (180x180 PNG ЧЕРЕЗ CANVAS)
+     * 1. ГЕНЕРАЦИЯ ИКОНКИ PWA (180x180 PNG) ДЛЯ IPHONE HOME SCREEN
      * =========================================================================
      */
     (function generateAppIcon() {
@@ -466,66 +1419,59 @@
 
         const grad = ctx.createLinearGradient(0, 0, size, size);
         grad.addColorStop(0, '#1e1b4b');
-        grad.addColorStop(0.55, '#0f1021');
-        grad.addColorStop(1, '#090910');
+        grad.addColorStop(0.55, '#111422');
+        grad.addColorStop(1, '#0b0d12');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, size, size);
 
-        const rad = ctx.createRadialGradient(90, 74, 10, 90, 74, 85);
-        rad.addColorStop(0, 'rgba(99, 102, 241, 0.35)');
-        rad.addColorStop(1, 'rgba(99, 102, 241, 0)');
-        ctx.fillStyle = rad;
+        const glow = ctx.createRadialGradient(90, 74, 12, 90, 74, 86);
+        glow.addColorStop(0, 'rgba(99, 102, 241, 0.36)');
+        glow.addColorStop(1, 'rgba(99, 102, 241, 0)');
+        ctx.fillStyle = glow;
         ctx.fillRect(0, 0, size, size);
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 66px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.font = '800 66px -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('EN', 90, 74);
+        ctx.fillText('EN', 90, 72);
 
-        const bars = [14, 26, 38, 22, 34, 24, 14];
-        const barWidth = 8;
+        const bars = [14, 28, 40, 22, 34, 24, 14];
+        const bw = 8;
         const gap = 8;
-        const totalW = bars.length * barWidth + (bars.length - 1) * gap;
-        let x = (size - totalW) / 2;
-        const baseY = 132;
-
+        let x = (size - (bars.length * bw + (bars.length - 1) * gap)) / 2;
+        const cy = 132;
         bars.forEach((h, i) => {
-          ctx.fillStyle = i % 2 === 0 ? '#818cf8' : '#34d399';
-          const y = baseY - h / 2;
+          ctx.fillStyle = i % 2 === 0 ? '#818cf8' : '#10b981';
+          const y = cy - h / 2;
           ctx.beginPath();
-          if (ctx.roundRect) {
-            ctx.roundRect(x, y, barWidth, h, 4);
-          } else {
-            ctx.rect(x, y, barWidth, h);
-          }
+          if (ctx.roundRect) ctx.roundRect(x, y, bw, h, 4);
+          else ctx.rect(x, y, bw, h);
           ctx.fill();
-          x += barWidth + gap;
+          x += bw + gap;
         });
 
-        const dataUrl = canvas.toDataURL('image/png');
+        const url = canvas.toDataURL('image/png');
         const appleLink = document.getElementById('appleTouchIcon');
         const favLink = document.getElementById('favIcon');
-        if (appleLink) appleLink.href = dataUrl;
-        if (favLink) favLink.href = dataUrl;
-      } catch (e) {
-        console.warn('Не удалось сгенерировать иконку:', e);
-      }
+        if (appleLink) appleLink.href = url;
+        if (favLink) favLink.href = url;
+      } catch (e) {}
     })();
 
     /**
      * =========================================================================
-     * 2. ВСТРОЕННАЯ СТАРТОВАЯ ЧАСТОТНАЯ КОЛОДА (30 СЛОВ, GENERAL AMERICAN)
+     * 2. СТАРТОВАЯ ЧАСТОТНАЯ КОЛОДА (30 КЛЮЧЕВЫХ СЛОВ, GENERAL AMERICAN)
      * =========================================================================
      */
     const DEFAULT_DECK = [
       { card_id: "en_0001", rank: 1, lemma: "be", pos: "verb", ipa: "/biː/", cefr: "A1", forms: "was, were — been", translation: "быть, являться, находиться", collocations: "be about to — собираться сделать; be used to — привыкнуть к; be over — закончиться", example_en: "The movie will be over in about ten minutes.", example_ru: "Фильм закончится примерно через десять минут." },
-      { card_id: "en_0002", rank: 2, lemma: "make", pos: "verb", ipa: "/meɪk/", cefr: "A1", forms: "made — made", translation: "делать, создавать; заставлять", collocations: "make a decision — принять решение; make sure — убедиться; make up — придумать, помириться", example_en: "Please make sure the door is locked before you leave.", example_ru: "Пожалуйста, убедись, что дверь заперта, перед тем как уйти." },
-      { card_id: "en_0003", rank: 3, lemma: "have", pos: "verb", ipa: "/hæv/", cefr: "A1", forms: "had — had", translation: "иметь, обладать; приходиться", collocations: "have to — быть должным; have a look — взглянуть; have fun — веселиться", example_en: "We have to leave early to catch the morning train.", example_ru: "Нам нужно выехать рано, чтобы успеть на утренний поезд." },
-      { card_id: "en_0004", rank: 4, lemma: "do", pos: "verb", ipa: "/duː/", cefr: "A1", forms: "did — done", translation: "делать, выполнять", collocations: "do your best — сделать всё возможное; do without — обходиться без; do a favor — оказать услугу", example_en: "Could you do me a quick favor and hold this?", example_ru: "Можешь оказать мне небольшую услугу и подержать это?" },
-      { card_id: "en_0005", rank: 5, lemma: "say", pos: "verb", ipa: "/seɪ/", cefr: "A1", forms: "said — said", translation: "говорить, сказать", collocations: "needless to say — само собой разумеется; say hello — передать привет; that is to say — то есть", example_en: "Did he say when he would be back from the trip?", example_ru: "Он сказал, когда вернётся из поездки?" },
-      { card_id: "en_0006", rank: 6, lemma: "go", pos: "verb", ipa: "/ɡoʊ/", cefr: "A1", forms: "went — gone", translation: "идти, ехать; уходить", collocations: "go on — продолжать; go through — пережить, пройти через; go out — выходить в свет", example_en: "Let's go out for coffee after work today.", example_ru: "Давай сходим выпить кофе сегодня после работы." },
-      { card_id: "en_0007", rank: 7, lemma: "get", pos: "verb", ipa: "/ɡɛt/", cefr: "A1", forms: "got — gotten", translation: "получать; становиться; добираться", collocations: "get up — вставать; get along — ладить; get over — преодолеть, оправиться", example_en: "I usually get home around seven in the evening.", example_ru: "Обычно я добираюсь домой около семи вечера." },
+      { card_id: "en_0002", rank: 2, lemma: "have", pos: "verb", ipa: "/hæv/", cefr: "A1", forms: "had — had", translation: "иметь, обладать; приходиться", collocations: "have to — быть должным; have a look — взглянуть; have fun — веселиться", example_en: "We have to leave early to catch the morning train.", example_ru: "Нам нужно выехать рано, чтобы успеть на утренний поезд." },
+      { card_id: "en_0003", rank: 3, lemma: "do", pos: "verb", ipa: "/duː/", cefr: "A1", forms: "did — done", translation: "делать, выполнять", collocations: "do your best — сделать всё возможное; do without — обходиться без; do a favor — оказать услугу", example_en: "Could you do me a quick favor and hold this?", example_ru: "Можешь оказать мне небольшую услугу и подержать это?" },
+      { card_id: "en_0004", rank: 4, lemma: "say", pos: "verb", ipa: "/seɪ/", cefr: "A1", forms: "said — said", translation: "говорить, сказать", collocations: "needless to say — само собой разумеется; say hello — передать привет; that is to say — то есть", example_en: "Did he say when he would be back from the trip?", example_ru: "Он сказал, когда вернётся из поездки?" },
+      { card_id: "en_0005", rank: 5, lemma: "go", pos: "verb", ipa: "/ɡoʊ/", cefr: "A1", forms: "went — gone", translation: "идти, ехать; уходить", collocations: "go on — продолжать; go through — пережить, пройти через; go out — выходить в свет", example_en: "Let's go out for coffee after work today.", example_ru: "Давай сходим выпить кофе сегодня после работы." },
+      { card_id: "en_0006", rank: 6, lemma: "get", pos: "verb", ipa: "/ɡɛt/", cefr: "A1", forms: "got — gotten", translation: "получать; становиться; добираться", collocations: "get up — вставать; get along — ладить; get over — преодолеть, оправиться", example_en: "I usually get home around seven in the evening.", example_ru: "Обычно я добираюсь домой около семи вечера." },
+      { card_id: "en_0007", rank: 7, lemma: "make", pos: "verb", ipa: "/meɪk/", cefr: "A1", forms: "made — made", translation: "делать, создавать; заставлять", collocations: "make a decision — принять решение; make sure — убедиться; make up — придумать, помириться", example_en: "Please make sure the door is locked before you leave.", example_ru: "Пожалуйста, убедись, что дверь заперта, перед тем как уйти." },
       { card_id: "en_0008", rank: 8, lemma: "know", pos: "verb", ipa: "/noʊ/", cefr: "A1", forms: "knew — known", translation: "знать; быть знакомым", collocations: "let me know — дай мне знать; as far as I know — насколько я знаю; get to know — узнать поближе", example_en: "Let me know as soon as you arrive at the station.", example_ru: "Дай мне знать, как только приедешь на вокзал." },
       { card_id: "en_0009", rank: 9, lemma: "think", pos: "verb", ipa: "/θɪŋk/", cefr: "A1", forms: "thought — thought", translation: "думать, считать, полагать", collocations: "think over — обдумать; think twice — подумать дважды; think up — выдумать", example_en: "I need a couple of days to think it over.", example_ru: "Мне нужна пара дней, чтобы всё это обдумать." },
       { card_id: "en_0010", rank: 10, lemma: "take", pos: "verb", ipa: "/teɪk/", cefr: "A1", forms: "took — taken", translation: "брать; занимать (время)", collocations: "take off — взлетать, снимать одежду; take care of — заботиться о; take part — участвовать", example_en: "It takes about twenty minutes to walk to the park.", example_ru: "Прогулка до парка занимает около двадцати минут." },
@@ -534,297 +1480,219 @@
       { card_id: "en_0013", rank: 13, lemma: "give", pos: "verb", ipa: "/ɡɪv/", cefr: "A1", forms: "gave — given", translation: "давать; дарить", collocations: "give up — сдаваться, бросать; give in — уступать; give away — отдавать даром", example_en: "Don't give up just because the first try failed.", example_ru: "Не сдавайся только потому, что первая попытка не удалась." },
       { card_id: "en_0014", rank: 14, lemma: "find", pos: "verb", ipa: "/faɪnd/", cefr: "A1", forms: "found — found", translation: "находить; обнаруживать", collocations: "find out — выяснить, узнать; find a way — найти способ", example_en: "I will find out what time the store opens tomorrow.", example_ru: "Я выясню, во сколько завтра открывается магазин." },
       { card_id: "en_0015", rank: 15, lemma: "tell", pos: "verb", ipa: "/tɛl/", cefr: "A1", forms: "told — told", translation: "рассказывать; говорить (кому-то); различать", collocations: "tell apart — различать; tell the truth — говорить правду; tell off — отчитать", example_en: "The twins look so similar that I can't tell them apart.", example_ru: "Близнецы так похожи, что я не могу их различить." },
-      { card_id: "en_0016", rank: 16, lemma: "keep", pos: "verb", ipa: "/kiːp/", cefr: "A2", forms: "kept — kept", translation: "держать, хранить; продолжать", collocations: "keep going — продолжать идти; keep up with — не отставать от; keep in touch — оставаться на связи", example_en: "Keep practicing every day and you will see real progress.", example_ru: "Продолжай практиковаться каждый день, и ты увидишь реальный прогресс." },
+      { card_id: "en_0016", rank: 16, lemma: "become", pos: "verb", ipa: "/bɪˈkʌm/", cefr: "A1", forms: "became — become", translation: "становиться, превращаться", collocations: "become aware of — осознать; become used to — привыкнуть к", example_en: "It quickly became clear that we needed a better plan.", example_ru: "Быстро стало ясно, что нам нужен план получше." },
       { card_id: "en_0017", rank: 17, lemma: "leave", pos: "verb", ipa: "/liːv/", cefr: "A1", forms: "left — left", translation: "уходить, уезжать; оставлять", collocations: "leave out — пропустить, исключить; leave behind — оставить позади; leave a message — оставить сообщение", example_en: "The train leaves in ten minutes, so let's hurry.", example_ru: "Поезд отправляется через десять минут, так что поторопимся." },
       { card_id: "en_0018", rank: 18, lemma: "feel", pos: "verb", ipa: "/fiːl/", cefr: "A1", forms: "felt — felt", translation: "чувствовать; ощущаться", collocations: "feel like — хотеться; feel free — не стесняться; feel up to — быть в состоянии", example_en: "I feel much better after a short walk outside.", example_ru: "Я чувствую себя намного лучше после короткой прогулки." },
       { card_id: "en_0019", rank: 19, lemma: "put", pos: "verb", ipa: "/pʊt/", cefr: "A1", forms: "put — put", translation: "класть, ставить, помещать", collocations: "put off — откладывать; put on — надевать; put up with — мириться с", example_en: "We had to put off the meeting until next Tuesday.", example_ru: "Нам пришлось отложить встречу до следующего вторника." },
       { card_id: "en_0020", rank: 20, lemma: "bring", pos: "verb", ipa: "/brɪŋ/", cefr: "A1", forms: "brought — brought", translation: "приносить, приводить", collocations: "bring up — поднимать тему, воспитывать; bring back — вернуть; bring about — вызывать, приводить к", example_en: "Don't forget to bring an umbrella, it might rain.", example_ru: "Не забудь взять зонт, может пойти дождь." },
       { card_id: "en_0021", rank: 21, lemma: "begin", pos: "verb", ipa: "/bɪˈɡɪn/", cefr: "A1", forms: "began — begun", translation: "начинать, начинаться", collocations: "to begin with — начнём с того, что; begin again — начать сначала", example_en: "The concert is scheduled to begin at eight sharp.", example_ru: "Начало концерта запланировано ровно на восемь." },
-      { card_id: "en_0022", rank: 22, lemma: "hold", pos: "verb", ipa: "/hoʊld/", cefr: "A2", forms: "held — held", translation: "держать; проводить (мероприятие)", collocations: "hold on — подожди, держись; hold back — сдерживать; hold a meeting — проводить встречу", example_en: "Could you hold this bag for a second while I find my keys?", example_ru: "Не мог бы ты подержать эту сумку секунду, пока я найду ключи?" },
-      { card_id: "en_0023", rank: 23, lemma: "write", pos: "verb", ipa: "/raɪt/", cefr: "A1", forms: "wrote — written", translation: "писать, записывать", collocations: "write down — записать; write back — написать в ответ", example_en: "Please write down the address so we don't forget it.", example_ru: "Пожалуйста, запиши адрес, чтобы мы его не забыли." },
-      { card_id: "en_0024", rank: 24, lemma: "stand", pos: "verb", ipa: "/stænd/", cefr: "A1", forms: "stood — stood", translation: "стоять; выносить, терпеть", collocations: "stand out — выделяться; stand for — означать; can't stand — терпеть не могу", example_en: "Her bright red coat really made her stand out in the crowd.", example_ru: "Её ярко-красное пальто действительно выделяло её в толпе." },
-      { card_id: "en_0025", rank: 25, lemma: "hear", pos: "verb", ipa: "/hɪr/", cefr: "A1", forms: "heard — heard", translation: "слышать; узнавать новости", collocations: "hear from — получить весточку от; hear of — слышать о", example_en: "It was great to finally hear from you after all these months.", example_ru: "Было здорово наконец получить от тебя весточку спустя столько месяцев." },
-      { card_id: "en_0026", rank: 26, lemma: "let", pos: "verb", ipa: "/lɛt/", cefr: "A2", forms: "let — let", translation: "позволять, разрешать; пускать", collocations: "let down — подвести; let in — впустить; let go — отпустить", example_en: "I promised to help him, so I can't let him down.", example_ru: "Я пообещал ему помочь, поэтому не могу его подвести." },
-      { card_id: "en_0027", rank: 27, lemma: "mean", pos: "verb", ipa: "/miːn/", cefr: "A1", forms: "meant — meant", translation: "значить, иметь в виду; намереваться", collocations: "I mean — я имею в виду; be meant to — предназначаться для", example_en: "I didn't mean to interrupt your conversation.", example_ru: "Я не хотел прерывать ваш разговор." },
-      { card_id: "en_0028", rank: 28, lemma: "set", pos: "verb", ipa: "/sɛt/", cefr: "A2", forms: "set — set", translation: "устанавливать, задавать; ставить", collocations: "set up — настроить, основать; set off — отправиться в путь; set a goal — поставить цель", example_en: "We set off at sunrise to avoid the heavy traffic.", example_ru: "Мы отправились в путь на рассвете, чтобы избежать пробок." },
-      { card_id: "en_0029", rank: 29, lemma: "meet", pos: "verb", ipa: "/miːt/", cefr: "A1", forms: "met — met", translation: "встречать, знакомиться; соответствовать", collocations: "meet up — встретиться; meet expectations — оправдать ожидания", example_en: "Let's meet up near the main entrance at six.", example_ru: "Давай встретимся у главного входа в шесть." },
+      { card_id: "en_0022", rank: 22, lemma: "keep", pos: "verb", ipa: "/kiːp/", cefr: "A2", forms: "kept — kept", translation: "держать, хранить; продолжать", collocations: "keep going — продолжать идти; keep up with — не отставать от; keep in touch — оставаться на связи", example_en: "Keep practicing every day and you will see real progress.", example_ru: "Продолжай практиковаться каждый день, и ты увидишь реальный прогресс." },
+      { card_id: "en_0023", rank: 23, lemma: "hold", pos: "verb", ipa: "/hoʊld/", cefr: "A2", forms: "held — held", translation: "держать; проводить (мероприятие)", collocations: "hold on — подожди, держись; hold back — сдерживать; hold a meeting — проводить встречу", example_en: "Could you hold this bag for a second while I find my keys?", example_ru: "Не мог бы ты подержать эту сумку секунду, пока я найду ключи?" },
+      { card_id: "en_0024", rank: 24, lemma: "write", pos: "verb", ipa: "/raɪt/", cefr: "A1", forms: "wrote — written", translation: "писать, записывать", collocations: "write down — записать; write back — написать в ответ", example_en: "Please write down the address so we don't forget it.", example_ru: "Пожалуйста, запиши адрес, чтобы мы его не забыли." },
+      { card_id: "en_0025", rank: 25, lemma: "stand", pos: "verb", ipa: "/stænd/", cefr: "A1", forms: "stood — stood", translation: "стоять; выносить, терпеть", collocations: "stand out — выделяться; stand for — означать; can't stand — терпеть не могу", example_en: "Her bright red coat really made her stand out in the crowd.", example_ru: "Её ярко-красное пальто действительно выделяло её в толпе." },
+      { card_id: "en_0026", rank: 26, lemma: "hear", pos: "verb", ipa: "/hɪr/", cefr: "A1", forms: "heard — heard", translation: "слышать; узнавать новости", collocations: "hear from — получить весточку от; hear of — слышать о", example_en: "It was great to finally hear from you after all these months.", example_ru: "Было здорово наконец получить от тебя весточку спустя столько месяцев." },
+      { card_id: "en_0027", rank: 27, lemma: "let", pos: "verb", ipa: "/lɛt/", cefr: "A2", forms: "let — let", translation: "позволять, разрешать; пускать", collocations: "let down — подвести; let in — впустить; let go — отпустить", example_en: "I promised to help him, so I can't let him down.", example_ru: "Я пообещал ему помочь, поэтому не могу его подвести." },
+      { card_id: "en_0028", rank: 28, lemma: "mean", pos: "verb", ipa: "/miːn/", cefr: "A1", forms: "meant — meant", translation: "значить, иметь в виду; намереваться", collocations: "I mean — я имею в виду; be meant to — предназначаться для", example_en: "I didn't mean to interrupt your conversation.", example_ru: "Я не хотел прерывать ваш разговор." },
+      { card_id: "en_0029", rank: 29, lemma: "set", pos: "verb", ipa: "/sɛt/", cefr: "A2", forms: "set — set", translation: "устанавливать, задавать; ставить", collocations: "set up — настроить, основать; set off — отправиться в путь; set a goal — поставить цель", example_en: "We set off at sunrise to avoid the heavy traffic.", example_ru: "Мы отправились в путь на рассвете, чтобы избежать пробок." },
       { card_id: "en_0030", rank: 30, lemma: "run", pos: "verb", ipa: "/rʌn/", cefr: "A1", forms: "ran — run", translation: "бегать; управлять; работать (о механизме)", collocations: "run out of — исчерпать, закончиться; run into — случайно встретить; run a business — вести бизнес", example_en: "We ran out of milk, so I need to stop by the store.", example_ru: "У нас закончилось молоко, так что мне нужно зайти в магазин." }
     ];
 
     /**
      * =========================================================================
-     * 3. ХРАНИЛИЩЕ, АВТООБНОВЛЕНИЕ ./deck.json И СОСТОЯНИЕ
+     * 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ, КОНЕЧНЫЙ АВТОМАТ И ДИАГНОСТИЧЕСКИЙ ЛОГ
      * =========================================================================
      */
-    const STORAGE_KEYS = {
-      AUTH: 'en4500_auth_token_v1',
-      DECK: 'en4500_deck_cache_v1',
-      DECK_META: 'en4500_deck_meta_v1',
-      PROGRESS: 'en4500_fsrs_progress_v1',
-      SETTINGS: 'en4500_settings_v1',
-      STATS: 'en4500_stats_v1'
+    const STORAGE = {
+      AUTH: 'en4500_auth_v2',
+      DECK: 'en4500_deck_v2',
+      DECK_META: 'en4500_deck_meta_v2',
+      PROGRESS: 'en4500_progress_v2',
+      SETTINGS: 'en4500_settings_v2'
     };
 
-    const appState = {
-      deck: [],
-      deckMeta: { version: 1, source: 'встроенная' },
-      progress: {},
-      settings: {
-        rate: 1.0,
-        pauseSec: 3.0,
-        postPauseSec: 1.8,
-        retention: 85,
-        fullContextMode: true,
-        mode: 'voice' // 'voice' | 'auto'
-      },
-      stats: {
-        date: new Date().toISOString().slice(0, 10),
-        todayCount: 0
-      },
-      runtime: {
-        isRunning: false,
-        currentCard: null,
-        phase: 'idle',
-        speechToken: 0,
-        activeTimers: [],
-        pauseIntervalId: null,
-        voiceEn: null,
-        voiceRu: null,
-        // ЕДИНЫЙ ПОСТОЯННЫЙ ЭКЗЕМПЛЯР SpeechRecognition (КРИТИЧНО ДЛЯ iOS SAFARI)
-        recognition: null,
-        recognitionSupported: false,
-        micAlive: false,           // Фактическое состояние сессии webkitSpeechRecognition
-        voiceWindowOpen: false,    // Ворота команд: false во время TTS (игнорируем эхо), true через 200 мс после TTS
-        commandCooldownUntil: 0,   // Защита от двойного срабатывания на interim/final
-        lastConfirmedUntil: 0,
-        lastMicError: '',
-        wakeLock: null
-      }
+    // Защита от сборки мусора iOS Safari для SpeechSynthesisUtterance
+    window.__utteranceKeepAlive = [];
+    window.__activeUtterance = null;
+
+    // Строгий конечный автомат
+    let flowToken = 0;
+    let isRunning = false;
+    let phase = 'idle'; // 'idle' | 'speaking_word' | 'recall_pause' | 'speaking_answer' | 'waiting_rating' | 'auto_next_pause'
+    let ratingHandledForToken = -1;
+
+    // Состояние микрофона
+    const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    let recognition = null;
+    let micState = 'stopped'; // 'stopped' | 'starting' | 'listening' | 'error'
+    let micRestartTimer = null;
+    let micWatchdogInterval = null;
+    let consumedOffsets = {}; // Для опционального режима keepMicDuringTTS = true
+    let micWarmedUp = false;
+
+    // Таймеры и голоса
+    let activeTimers = [];
+    let recallIntervalId = null;
+    let lastCancelAt = 0;
+    let voiceEn = null;
+    let voiceRu = null;
+    let wakeLock = null;
+
+    // Данные и настройки
+    let deck = [];
+    let deckMeta = { version: 1, source: 'встроенная' };
+    let progressMap = {};
+    let currentCard = null;
+    let settings = {
+      mode: 'voice',           // 'voice' | 'auto'
+      fullContext: true,       // true = Весь контекст, false = Кратко
+      rate: 0.95,              // 0.75 | 0.85 | 0.95 | 1.05 | 1.2
+      recallDelayMs: 2500,     // 1000..6000
+      autoNextDelayMs: 1800,   // 800..5000
+      keepMicDuringTTS: false  // false = чистый перезапуск после TTS (рекомендуется для iOS)
     };
 
-    function isStandalonePWA() {
-      return (
-        window.navigator.standalone === true ||
-        window.matchMedia('(display-mode: standalone)').matches
-      );
+    // Диагностический мини-лог (последние 15 событий)
+    const diagLog = [];
+    function logEvent(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      diagLog.push(`[${ts}] ${msg}`);
+      if (diagLog.length > 15) diagLog.shift();
+      const el = document.getElementById('diagLogView');
+      if (el) el.textContent = diagLog.join('\n');
     }
 
-    function normalizeCards(rawCards) {
-      return rawCards
-        .filter(i => i && i.lemma && i.translation)
-        .map((i, idx) => ({
-          card_id: String(i.card_id || `en_${String(idx + 1).padStart(4, '0')}`),
-          rank: Number(i.rank) || (idx + 1),
-          lemma: String(i.lemma).trim(),
-          pos: String(i.pos || 'word').trim(),
-          ipa: String(i.ipa || '').trim(),
-          cefr: String(i.cefr || 'A1').trim(),
-          forms: String(i.forms || '').trim(),
-          translation: String(i.translation).trim(),
-          collocations: String(i.collocations || '').trim(),
-          example_en: String(i.example_en || '').trim(),
-          example_ru: String(i.example_ru || '').trim()
+    /**
+     * =========================================================================
+     * 4. ЗАГРУЗКА / СОХРАНЕНИЕ ДАННЫХ И АВТО-СИНХРОНИЗАЦИЯ ./deck.json
+     * =========================================================================
+     */
+    function normalizeCards(raw) {
+      return raw
+        .filter(c => c && c.lemma && c.translation)
+        .map((c, idx) => ({
+          card_id: String(c.card_id || `en_${String(idx + 1).padStart(4, '0')}`),
+          rank: Number(c.rank) || (idx + 1),
+          lemma: String(c.lemma).trim(),
+          pos: String(c.pos || 'word').trim(),
+          ipa: String(c.ipa || '').trim(),
+          cefr: String(c.cefr || 'A1').trim(),
+          forms: String(c.forms || '').trim(),
+          translation: String(c.translation).trim(),
+          collocations: String(c.collocations || '').trim(),
+          example_en: String(c.example_en || '').trim(),
+          example_ru: String(c.example_ru || '').trim()
         }));
     }
 
-    function loadLocalState() {
+    function loadLocalData() {
       try {
-        const savedDeck = localStorage.getItem(STORAGE_KEYS.DECK);
-        const savedMeta = localStorage.getItem(STORAGE_KEYS.DECK_META);
-        if (savedDeck) {
-          const parsed = JSON.parse(savedDeck);
+        const d = localStorage.getItem(STORAGE.DECK);
+        const m = localStorage.getItem(STORAGE.DECK_META);
+        if (d) {
+          const parsed = JSON.parse(d);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            appState.deck = parsed;
-            appState.deckMeta = savedMeta ? JSON.parse(savedMeta) : { version: 1, source: 'кэш' };
+            deck = normalizeCards(parsed);
+            deckMeta = m ? JSON.parse(m) : { version: 1, source: 'кэш' };
           }
         }
-        if (!appState.deck.length) {
-          appState.deck = [...DEFAULT_DECK];
-          appState.deckMeta = { version: 1, source: 'встроенная' };
+        if (!deck.length) {
+          deck = [...DEFAULT_DECK];
+          deckMeta = { version: 1, source: 'встроенная' };
         }
 
-        const savedProgress = localStorage.getItem(STORAGE_KEYS.PROGRESS);
-        appState.progress = savedProgress ? JSON.parse(savedProgress) : {};
+        const p = localStorage.getItem(STORAGE.PROGRESS);
+        if (p) progressMap = JSON.parse(p) || {};
 
-        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-        if (savedSettings) {
-          const parsedSettings = JSON.parse(savedSettings);
-          if (typeof parsedSettings.fullContext === 'boolean' && typeof parsedSettings.fullContextMode !== 'boolean') {
-            parsedSettings.fullContextMode = parsedSettings.fullContext;
-          }
-          appState.settings = { ...appState.settings, ...parsedSettings };
-        }
-        if (typeof appState.settings.fullContextMode !== 'boolean') {
-          appState.settings.fullContextMode = true;
-        }
-
-        const today = new Date().toISOString().slice(0, 10);
-        const savedStats = localStorage.getItem(STORAGE_KEYS.STATS);
-        if (savedStats) {
-          const parsed = JSON.parse(savedStats);
-          appState.stats = parsed.date === today ? parsed : { date: today, todayCount: 0 };
-        }
+        const s = localStorage.getItem(STORAGE.SETTINGS);
+        if (s) settings = { ...settings, ...JSON.parse(s) };
       } catch (e) {
-        console.error('Ошибка чтения localStorage:', e);
-        appState.deck = [...DEFAULT_DECK];
+        deck = [...DEFAULT_DECK];
+        progressMap = {};
       }
-    }
-
-    function saveProgress() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(appState.progress));
-        localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(appState.stats));
-      } catch (e) {}
     }
 
     function saveSettings() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appState.settings));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE.SETTINGS, JSON.stringify(settings)); } catch (e) {}
     }
 
-    function saveDeckCache(cards, meta) {
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE.PROGRESS, JSON.stringify(progressMap)); } catch (e) {}
+    }
+
+    function saveDeckCache() {
       try {
-        localStorage.setItem(STORAGE_KEYS.DECK, JSON.stringify(cards));
-        localStorage.setItem(STORAGE_KEYS.DECK_META, JSON.stringify(meta));
+        localStorage.setItem(STORAGE.DECK, JSON.stringify(deck));
+        localStorage.setItem(STORAGE.DECK_META, JSON.stringify(deckMeta));
       } catch (e) {
-        showToast('Колода велика для кэша браузера', 'warn');
+        showToast('Колода слишком велика для кэша браузера', 'warn');
       }
     }
 
-    async function syncRemoteDeck(manualTrigger = false) {
-      const syncIcon = document.getElementById('syncIconTop');
-      if (syncIcon) syncIcon.classList.add('animate-spin');
+    async function syncRemoteDeck(manual = false) {
+      const icon = document.getElementById('syncIconTop');
+      if (icon) icon.classList.add('animate-spin');
 
       try {
-        const res = await fetch(`./deck.json?v=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`./deck.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-
         const rawCards = Array.isArray(data) ? data : (Array.isArray(data.cards) ? data.cards : null);
-        if (!rawCards || rawCards.length === 0) throw new Error('Пустой deck.json');
+        if (!rawCards || !rawCards.length) throw new Error('Пустой deck.json');
 
-        const remoteVersion = !Array.isArray(data) && data.version ? data.version : 1;
         const normalized = normalizeCards(rawCards);
         if (!normalized.length) throw new Error('Нет валидных карточек');
 
-        const prevCount = appState.deck.length;
-        const prevVersion = appState.deckMeta.version;
+        const ver = (!Array.isArray(data) && data.version) ? data.version : 1;
+        const changed = ver !== deckMeta.version || normalized.length !== deck.length;
 
-        // Объединяем карточки по card_id, не затирая прогресс FSRS пользователя
-        const existingMap = new Map(appState.deck.map(c => [c.card_id, c]));
-        normalized.forEach(c => existingMap.set(c.card_id, c));
-        const mergedDeck = normalized;
-
-        appState.deck = mergedDeck;
-        appState.deckMeta = { version: remoteVersion, source: 'deck.json' };
-        saveDeckCache(mergedDeck, appState.deckMeta);
+        // Обновляем карточки по card_id, не трогая progressMap[card_id]
+        deck = normalized;
+        deckMeta = { version: ver, source: 'deck.json' };
+        saveDeckCache();
         updateStatsUI();
 
-        if (appState.runtime.currentCard) {
-          const updated = appState.deck.find(c => c.card_id === appState.runtime.currentCard.card_id);
-          if (updated) {
-            appState.runtime.currentCard = updated;
-            if (!appState.runtime.isRunning) renderCard(updated, false);
+        if (currentCard) {
+          const fresh = deck.find(c => c.card_id === currentCard.card_id);
+          if (fresh) {
+            currentCard = fresh;
+            if (!isRunning) renderCard(currentCard, false);
           }
         }
 
-        if (manualTrigger || remoteVersion !== prevVersion || normalized.length !== prevCount) {
-          showToast(`Колода обновлена: v${remoteVersion} · ${normalized.length} слов`, 'success');
+        logEvent(`Sync OK: v${ver}, ${deck.length} слов`);
+        if (manual || changed) {
+          showToast(`Колода обновлена: v${ver} · ${deck.length} слов`, 'success');
         }
       } catch (err) {
-        if (manualTrigger) {
-          showToast('Нет сети или deck.json не найден (работаем офлайн)', 'info');
-        }
+        logEvent(`Sync skip: ${err.message}`);
+        if (manual) showToast('Нет сети или ./deck.json не найден (работаем офлайн)', 'info');
       } finally {
-        if (syncIcon) syncIcon.classList.remove('animate-spin');
+        if (icon) icon.classList.remove('animate-spin');
       }
     }
 
     /**
      * =========================================================================
-     * 4. ЭКРАН ВХОДА ПО ПАРОЛЮ
-     * =========================================================================
-     */
-    function checkAccessGate() {
-      const savedToken = localStorage.getItem(STORAGE_KEYS.AUTH);
-      if (savedToken === ACCESS_PASSWORD) {
-        unlockApp();
-      } else {
-        document.getElementById('accessGate').classList.remove('hidden');
-        document.getElementById('appShell').classList.add('hidden');
-      }
-    }
-
-    function unlockApp() {
-      document.getElementById('accessGate').classList.add('hidden');
-      const shell = document.getElementById('appShell');
-      shell.classList.remove('hidden');
-      shell.classList.add('flex');
-      syncRemoteDeck(false);
-    }
-
-    function lockApp() {
-      pauseSession();
-      localStorage.removeItem(STORAGE_KEYS.AUTH);
-      closeModal('settingsModal');
-      document.getElementById('accessInput').value = '';
-      document.getElementById('accessError').classList.add('hidden');
-      document.getElementById('appShell').classList.add('hidden');
-      document.getElementById('appShell').classList.remove('flex');
-      document.getElementById('accessGate').classList.remove('hidden');
-    }
-
-    /**
-     * =========================================================================
-     * 5. SCREEN WAKE LOCK API
-     * =========================================================================
-     */
-    async function requestWakeLock() {
-      if (!('wakeLock' in navigator)) return;
-      try {
-        if (!appState.runtime.wakeLock) {
-          appState.runtime.wakeLock = await navigator.wakeLock.request('screen');
-          appState.runtime.wakeLock.addEventListener('release', () => {
-            appState.runtime.wakeLock = null;
-          });
-        }
-      } catch (e) {}
-    }
-
-    async function releaseWakeLock() {
-      try {
-        if (appState.runtime.wakeLock) {
-          await appState.runtime.wakeLock.release();
-          appState.runtime.wakeLock = null;
-        }
-      } catch (e) {}
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && appState.runtime.isRunning) {
-        requestWakeLock();
-      }
-    });
-
-    /**
-     * =========================================================================
-     * 6. АЛГОРИТМ FSRS (3 КНОПКИ)
+     * 5. УПРОЩЁННЫЙ FSRS (3 КНОПКИ: ЗАБЫЛ / ПОМНЮ / ЛЕГКО, УДЕРЖИВАЕМОСТЬ 85%)
      * =========================================================================
      */
     const DAY_MS = 24 * 60 * 60 * 1000;
 
-    function getCardState(cardId) {
-      return appState.progress[cardId] || {
-        stability: 0, difficulty: 5.0, intervalDays: 0, reps: 0, lapses: 0, due: 0
+    function getCardProgress(cardId) {
+      return progressMap[cardId] || {
+        stability: 0,
+        difficulty: 5.0,
+        intervalDays: 0,
+        reps: 0,
+        lapses: 0,
+        due: 0
       };
     }
 
-    function computeNextFSRS(prev, rating) {
+    function computeFSRS(prev, rating) {
       const now = Date.now();
       let { stability, difficulty, reps, lapses } = prev;
-      const targetRetention = (appState.settings.retention || 85) / 100;
-      const retentionScale = Math.log(targetRetention) / Math.log(0.85);
 
       if (rating === 1) {
         lapses += 1;
@@ -838,922 +1706,981 @@
         if (rating === 3) difficulty = Math.max(1, difficulty - 0.8);
         reps = 1;
       } else {
-        const factor = rating === 3 ? 2.6 : 1.9;
-        const diffMod = Math.max(1.15, factor - (difficulty - 5) * 0.08);
-        stability = Math.min(365, Math.max(1, stability * diffMod));
+        const mult = rating === 3 ? 2.6 : 1.9;
+        const mod = Math.max(1.15, mult - (difficulty - 5) * 0.08);
+        stability = Math.min(365, Math.max(1, stability * mod));
         difficulty = Math.max(1, difficulty - (rating === 3 ? 0.5 : 0.1));
         reps += 1;
       }
 
-      const intervalDays = Math.max(1, Math.round(stability * retentionScale));
+      const intervalDays = Math.max(1, Math.round(stability));
       return { stability, difficulty, intervalDays, reps, lapses, due: now + intervalDays * DAY_MS };
     }
 
-    function formatIntervalLabel(days, isForgot = false) {
-      if (isForgot) return '1 мин';
-      if (days < 1) return '< 1 дн';
-      if (days === 1) return '1 дн';
+    function formatInterval(days, isAgain = false) {
+      if (isAgain) return '1 мин';
+      if (days <= 1) return '1 дн';
       if (days < 30) return `${days} дн`;
       return `${Math.round(days / 30)} мес`;
     }
 
-    function pickNextCard(excludeCardId = null) {
+    function pickNextCard(excludeId = null) {
       const now = Date.now();
-      const dueCards = [];
-      const newCards = [];
+      const due = [];
+      const fresh = [];
 
-      for (const card of appState.deck) {
-        const st = appState.progress[card.card_id];
-        if (!st) newCards.push(card);
-        else if (st.due <= now) dueCards.push({ card, due: st.due });
+      for (const c of deck) {
+        const st = progressMap[c.card_id];
+        if (!st) fresh.push(c);
+        else if (st.due <= now) due.push({ c, due: st.due });
       }
 
-      if (dueCards.length > 0) {
-        dueCards.sort((a, b) => a.due - b.due);
-        return (dueCards.find(i => i.card.card_id !== excludeCardId) || dueCards[0]).card;
+      if (due.length > 0) {
+        due.sort((a, b) => a.due - b.due);
+        return (due.find(x => x.c.card_id !== excludeId) || due[0]).c;
       }
 
-      if (newCards.length > 0) {
-        newCards.sort((a, b) => (a.rank || 99999) - (b.rank || 99999));
-        return newCards.find(c => c.card_id !== excludeCardId) || newCards[0];
+      if (fresh.length > 0) {
+        fresh.sort((a, b) => (a.rank || 99999) - (b.rank || 99999));
+        return fresh.find(c => c.card_id !== excludeId) || fresh[0];
       }
 
-      const sortedAll = [...appState.deck].sort((a, b) => getCardState(a.card_id).due - getCardState(b.card_id).due);
-      return sortedAll.find(c => c.card_id !== excludeCardId) || sortedAll[0];
+      const all = [...deck].sort((a, b) => getCardProgress(a.card_id).due - getCardProgress(b.card_id).due);
+      return all.find(c => c.card_id !== excludeId) || all[0];
     }
 
     /**
      * =========================================================================
-     * 7. ЕДИНЫЙ ПОСТОЯННЫЙ ЭКЗЕМПЛЯР webkitSpeechRecognition + ВОРОТА КОМАНД
-     *    Специально адаптировано под iOS Safari и PWA (Home Screen)
+     * 6. НАДЁЖНОЕ РАСПОЗНАВАНИЕ ГОЛОСОВЫХ КОМАНД (БЕЗ \b НА КИРИЛЛИЦЕ!)
      * =========================================================================
      */
-    function parseFormsList(formsStr) {
-      if (!formsStr) return [];
-      return String(formsStr)
-        .split(/[—–\-,;]+/)
-        .map(s => s.trim())
-        .filter(Boolean);
-    }
-
-    function parseCollocations(collocationsStr) {
-      if (!collocationsStr) return [];
-      return collocationsStr
-        .split(';')
-        .map(item => item.trim())
-        .filter(Boolean)
-        .map(item => {
-          const parts = item.split(/\s*[—–]\s*|\s+-\s+/);
-          return {
-            en: (parts[0] || '').trim(),
-            ru: (parts[1] || '').trim()
-          };
-        })
-        .filter(pair => pair.en);
-    }
-
-    function normalizeTranscript(raw) {
-      return String(raw || '')
+    function matchVoiceCommand(rawText) {
+      const clean = String(rawText || '')
         .toLowerCase()
         .replace(/ё/g, 'е')
-        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+        .replace(/[^a-zа-я0-9\s]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
-    }
 
-    function matchVoiceCommand(normalizedText) {
-      if (!normalizedText) return null;
+      if (!clean) return null;
 
-      const hasAny = (keywords) => {
-        for (const kw of keywords) {
-          if (kw.length === 1) {
-            if (new RegExp(`(^|\\s)${kw}(\\s|$)`).test(normalizedText)) return true;
-          } else if (normalizedText.includes(kw)) {
-            return true;
-          }
-        }
-        return false;
-      };
+      const words = clean.split(' ').filter(Boolean);
+      const padded = ' ' + clean + ' ';
 
-      // Переключение «Весь контекст»
-      if (hasAny(['весь контекст', 'полный контекст'])) {
-        return { type: 'full_context', label: 'Весь контекст' };
+      const hasPhrase = (phrase) => padded.includes(' ' + phrase + ' ');
+      const hasWord = (list) => words.some(w => list.includes(w));
+      const hasPrefix = (prefixes) => words.some(w => prefixes.some(p => w.startsWith(p)));
+
+      // 1) AGAIN («Забыл» -> rating 1) — проверяем «не помню» СТРОГО ДО «помню»!
+      if (
+        hasPhrase('не помню') || hasPhrase('не знаю') || hasPhrase('не вспомнил') ||
+        hasPhrase('не вспомнила') || hasPhrase('еще раз') ||
+        hasWord(['забыл', 'забыла', 'забыли', 'забыть', 'снова', 'заново', 'плохо', 'сложно', 'трудно', 'нет', 'один', '1', 'again', 'forgot']) ||
+        hasPrefix(['забыл'])
+      ) {
+        return { action: 'rate', rating: 1, label: 'Забыл' };
       }
 
-      // Кнопка 1: «Забыл» / повтор
-      if (hasAny([
-        'забыл', 'забыла', 'не помню', 'не знаю', 'повтор', 'повтори',
-        'снова', 'еще раз', 'плохо', 'один', '1', 'again', 'forgot', 'repeat'
-      ])) {
-        return { type: 'rate', rating: 1, label: 'Забыл' };
+      // 2) EASY («Легко» -> rating 3)
+      if (
+        hasWord(['легко', 'лехко', 'лигко', 'легка', 'леко', 'лего', 'лихо', 'легок', 'легкий', 'легкая', 'изи', 'просто', 'дальше', 'отлично', 'супер', 'три', '3', 'easy', 'next']) ||
+        hasPrefix(['легк', 'лехк', 'лигк', 'следующ'])
+      ) {
+        return { action: 'rate', rating: 3, label: 'Легко' };
       }
 
-      // Кнопка 3: «Легко» (включая все фонетические искажения диктовки iOS)
-      if (hasAny([
-        'легко', 'лехко', 'лигко', 'легка', 'лего', 'лихо', 'легкий',
-        'изи', 'easy', 'дальше', 'следующее', 'три', '3', 'готово'
-      ])) {
-        return { type: 'rate', rating: 3, label: 'Легко' };
+      // 3) GOOD («Помню» -> rating 2)
+      if (
+        hasWord(['помню', 'помни', 'вспомнил', 'вспомнила', 'знаю', 'знал', 'знала', 'норм', 'нормально', 'хорошо', 'понял', 'поняла', 'окей', 'ок', 'да', 'два', '2', 'good', 'ok']) ||
+        hasPrefix(['вспомн'])
+      ) {
+        return { action: 'rate', rating: 2, label: 'Помню' };
       }
 
-      // Кнопка 2: «Помню»
-      if (hasAny([
-        'помню', 'помни', 'вспомнил', 'вспомнила', 'знаю', 'норм',
-        'нормально', 'хорошо', 'два', '2', 'ок', 'окей', 'good', 'remember'
-      ])) {
-        return { type: 'rate', rating: 2, label: 'Помню' };
+      // 4) REPEAT («Повтори»)
+      if (
+        hasWord(['повтори', 'повтор', 'повторить', 'контекст', 'пример', 'repeat']) ||
+        hasPrefix(['повтор'])
+      ) {
+        return { action: 'repeat', label: 'Повтори' };
       }
 
-      // Пауза
-      if (hasAny(['пауза', 'стоп', 'хватит', 'pause', 'stop'])) {
-        return { type: 'pause', label: 'Пауза' };
-      }
-
-      // Раскрыть ответ во время ожидания front_wait
-      if (appState.runtime.phase === 'front_wait' && hasAny(['ответ', 'покажи', 'перевод', 'show', 'answer'])) {
-        return { type: 'reveal', label: 'Ответ' };
+      // 5) PAUSE («Пауза»)
+      if (hasWord(['пауза', 'стоп', 'останови', 'хватит', 'pause', 'stop'])) {
+        return { action: 'pause', label: 'Пауза' };
       }
 
       return null;
     }
 
-    function initSpeechRecognitionSingleton() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        appState.runtime.recognitionSupported = false;
-        if (appState.settings.mode === 'voice') {
-          appState.settings.mode = 'auto';
-          saveSettings();
-        }
-        return;
+    /**
+     * =========================================================================
+     * 7. ЖИЗНЕННЫЙ ЦИКЛ МИКРОФОНА (ANTI-ZOMBIE ДЛЯ iOS SAFARI)
+     * =========================================================================
+     */
+    function clearMicRestartTimer() {
+      if (micRestartTimer) {
+        clearTimeout(micRestartTimer);
+        micRestartTimer = null;
       }
+    }
 
-      appState.runtime.recognitionSupported = true;
-      const rec = new SR();
-      rec.lang = 'ru-RU';
-      rec.continuous = true;
-      rec.interimResults = true;
-      rec.maxAlternatives = 5;
-
-      rec.onstart = () => {
-        appState.runtime.micAlive = true;
-        appState.runtime.lastMicError = '';
-        hideMicHint();
-        refreshMicDiagnosticUI();
-      };
-
-      rec.onresult = (event) => {
-        // Если ворота команд закрыты (идёт TTS) — игнорируем эхо из динамиков!
-        if (!appState.runtime.voiceWindowOpen) return;
-        if (Date.now() < appState.runtime.commandCooldownUntil) return;
-
-        let latestHeard = '';
-        const candidates = [];
-
-        // Сканируем только свежие результаты от resultIndex до конца
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const res = event.results[i];
-          if (res[0] && res[0].transcript) {
-            latestHeard = res[0].transcript.trim();
-          }
-          // Проверяем ВСЕ 5 альтернатив распознавания (0..4)
-          for (let alt = 0; alt < res.length; alt++) {
-            if (res[alt] && res[alt].transcript) {
-              candidates.push(res[alt].transcript);
-            }
-          }
-        }
-
-        if (latestHeard && Date.now() >= appState.runtime.lastConfirmedUntil) {
-          setMicStatusText(`🎤 Слышу: «${latestHeard}»`, true, 'listening');
-        }
-
-        for (const raw of candidates) {
-          const norm = normalizeTranscript(raw);
-          const cmd = matchVoiceCommand(norm);
-          if (cmd) {
-            triggerRecognizedCommand(cmd);
-            return;
-          }
-        }
-      };
-
-      rec.onerror = (event) => {
-        appState.runtime.micAlive = false;
-        const err = event.error || 'unknown';
-        appState.runtime.lastMicError = err;
-
-        if (err === 'not-allowed' || err === 'service-not-allowed') {
-          const pwaNote = isStandalonePWA()
-            ? ' В режиме иконки «На экран Домой» iOS иногда блокирует диктовку. Откройте ссылку прямо в браузере Safari или нажмите на эту плашку.'
-            : ' Разрешите доступ к микрофону для Safari в Настройках iPhone и нажмите на эту плашку.';
-          showMicHint(`Ошибка микрофона (${err}).${pwaNote}`);
-          setMicStatusText(`Микрофон заблокирован (${err}) — нажмите сюда`, false, 'error', true);
-        } else if (err === 'no-speech' || err === 'aborted') {
-          // Штатные события iOS при тишине; перезапустится в onend
-        } else {
-          showMicHint(`Сбой распознавания (${err}). Нажмите на плашку для перезапуска или выберите «Авто-поток».`);
-          setMicStatusText(`Ошибка микрофона (${err}) — нажмите для повтора`, false, 'error', true);
-        }
-      };
-
-      rec.onend = () => {
-        appState.runtime.micAlive = false;
-        // На iOS continuous=true может самопроизвольно завершаться после паузы — мягко перезапускаем, если сессия активна
-        if (
-          appState.runtime.isRunning &&
-          appState.settings.mode === 'voice' &&
-          appState.runtime.lastMicError !== 'not-allowed' &&
-          appState.runtime.lastMicError !== 'service-not-allowed'
-        ) {
-          setTimeout(() => {
-            if (appState.runtime.isRunning && appState.settings.mode === 'voice' && !appState.runtime.micAlive) {
-              try {
-                appState.runtime.recognition.start();
-              } catch (e) {}
-            }
-          }, 150);
-        } else {
-          refreshMicDiagnosticUI();
-        }
-      };
-
-      appState.runtime.recognition = rec;
+    function stopMic() {
+      clearMicRestartTimer();
+      micState = 'stopped';
+      consumedOffsets = {};
+      if (recognition) {
+        const oldRec = recognition;
+        recognition = null;
+        oldRec.onstart = null;
+        oldRec.onresult = null;
+        oldRec.onerror = null;
+        oldRec.onend = null;
+        try { oldRec.abort(); } catch (e) {}
+      }
     }
 
     /**
-     * СИНХРОННЫЙ запуск единого экземпляра SpeechRecognition строго внутри обработчика тапа пользователя!
-     * Никогда не вызывается из async setTimeout после speechSynthesis.
+     * Синхронный прогрев разрешений iOS внутри жеста нажатия «Старт»
      */
-    function ensureMicStartedSync() {
-      if (appState.settings.mode !== 'voice') return;
-      if (!appState.runtime.recognitionSupported || !appState.runtime.recognition) {
-        setMicStatusText('Браузер не поддерживает микрофон — используйте Авто-поток', false, 'error', true);
-        return;
-      }
-      if (appState.runtime.micAlive) return;
-
+    function warmUpAudioAndMicSync() {
       try {
-        appState.runtime.lastMicError = '';
-        appState.runtime.recognition.start();
-        appState.runtime.micAlive = true;
-      } catch (e) {
-        // Если уже запущен (InvalidStateError) — считаем живым
-        if (e && e.name === 'InvalidStateError') {
-          appState.runtime.micAlive = true;
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const silent = new SpeechSynthesisUtterance(' ');
+          silent.volume = 0;
+          window.speechSynthesis.speak(silent);
         }
-      }
-    }
+      } catch (e) {}
 
-    /**
-     * Полная остановка микрофона (вызывается ТОЛЬКО при нажатии «Пауза» или переключении в «Авто-поток»)
-     */
-    function stopMicCompletely() {
-      appState.runtime.voiceWindowOpen = false;
-      appState.runtime.micAlive = false;
-      if (appState.runtime.recognition) {
+      if (settings.mode !== 'voice' || !SpeechRecClass) return;
+
+      if (settings.keepMicDuringTTS) {
+        // В резервном режиме сразу запускаем постоянный экземпляр
+        startFreshMic(flowToken, true);
+        micWarmedUp = true;
+      } else if (!micWarmedUp) {
+        // Прогреваем разрешение микрофона в синхронном жесте и сразу отпускаем до TTS
         try {
-          appState.runtime.recognition.abort();
+          const probe = new SpeechRecClass();
+          probe.lang = 'ru-RU';
+          probe.onstart = () => {
+            micWarmedUp = true;
+            try { probe.abort(); } catch (e) {}
+          };
+          probe.onerror = () => {};
+          probe.start();
+          logEvent('Mic permission warm-up');
         } catch (e) {}
       }
     }
 
-    function triggerRecognizedCommand(cmd) {
-      // Закрываем ворота и ставим кулдаун 900 мс, чтобы одна фраза не сработала дважды
-      appState.runtime.voiceWindowOpen = false;
-      appState.runtime.commandCooldownUntil = Date.now() + 900;
-      appState.runtime.lastConfirmedUntil = Date.now() + 900;
-
-      setMicStatusText(`✓ Распознано: «${cmd.label}»`, false, 'confirmed');
-
-      if (cmd.type === 'full_context') {
-        toggleFullContext();
-        replayAnswerAudio();
-      } else if (cmd.type === 'rate') {
-        rateCurrentCard(cmd.rating);
-      } else if (cmd.type === 'pause') {
-        pauseSession();
-      } else if (cmd.type === 'reveal') {
-        revealAndSpeakAnswer();
+    function startFreshMic(expectedToken, forceStart = false) {
+      if (!SpeechRecClass) {
+        micState = 'error';
+        updateVoiceBar('Браузер не поддерживает микрофон', 'warn', null);
+        return;
       }
+      if (!forceStart && (!isRunning || settings.mode !== 'voice')) return;
+      if (!forceStart && !settings.keepMicDuringTTS && (phase !== 'waiting_rating' || expectedToken !== flowToken)) return;
+
+      stopMic();
+      micState = 'starting';
+      consumedOffsets = {};
+
+      try {
+        const rec = new SpeechRecClass();
+        rec.lang = 'ru-RU';
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 5;
+
+        rec.onstart = () => {
+          if (recognition !== rec) return;
+          micState = 'listening';
+          logEvent('Mic start');
+          if (phase === 'waiting_rating') {
+            updateVoiceBar('🎤 Слушаю — скажите: Забыл / Помню / Легко', 'listening', null);
+          }
+        };
+
+        rec.onresult = (event) => {
+          if (recognition !== rec) return;
+
+          // В режиме keepMicDuringTTS фиксируем длину текста во время речи диктора, чтобы игнорировать эхо
+          if (phase !== 'waiting_rating') {
+            for (let i = 0; i < event.results.length; i++) {
+              const txt = (event.results[i][0] && event.results[i][0].transcript) || '';
+              consumedOffsets[i] = Math.max(consumedOffsets[i] || 0, txt.length);
+            }
+            return;
+          }
+
+          if (ratingHandledForToken === flowToken) return;
+
+          let displayHeard = '';
+          const candidates = [];
+
+          // Для свежего экземпляра всегда сканируем с индекса 0 и все 5 альтернатив
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            const offset = settings.keepMicDuringTTS ? (consumedOffsets[i] || 0) : 0;
+
+            const primary = (res[0] && res[0].transcript) ? res[0].transcript.slice(offset).trim() : '';
+            if (primary) displayHeard = primary;
+
+            for (let alt = 0; alt < res.length; alt++) {
+              const rawAlt = (res[alt] && res[alt].transcript) ? res[alt].transcript : '';
+              const freshPart = rawAlt.slice(offset).trim();
+              if (freshPart) candidates.push(freshPart);
+            }
+          }
+
+          if (displayHeard) {
+            updateVoiceBar('🎤 Слушаю — скажите: Забыл / Помню / Легко', 'listening', displayHeard);
+          }
+
+          for (const text of candidates) {
+            const cmd = matchVoiceCommand(text);
+            if (cmd) {
+              ratingHandledForToken = flowToken;
+              logEvent(`CMD: "${cmd.label}" <= "${text}"`);
+              updateVoiceBar(`✓ Команда: ${cmd.label}`, 'matched', text);
+
+              if (!settings.keepMicDuringTTS) {
+                stopMic();
+              } else {
+                // Помечаем всё текущее содержимое как обработанное
+                for (let i = 0; i < event.results.length; i++) {
+                  const t = (event.results[i][0] && event.results[i][0].transcript) || '';
+                  consumedOffsets[i] = t.length;
+                }
+              }
+
+              if (cmd.action === 'rate') {
+                rateCard(cmd.rating);
+              } else if (cmd.action === 'repeat') {
+                replayAnswer();
+              } else if (cmd.action === 'pause') {
+                pauseSession();
+              }
+              return;
+            }
+          }
+        };
+
+        rec.onerror = (event) => {
+          if (recognition !== rec) return;
+          const err = event.error || 'unknown';
+          logEvent(`Mic err: ${err}`);
+
+          if (err === 'not-allowed' || err === 'service-not-allowed') {
+            micState = 'error';
+            updateVoiceBar('⚠️ Нажмите здесь, чтобы включить микрофон', 'warn', `Ошибка: ${err}`);
+          } else if (err === 'no-speech' || err === 'aborted') {
+            // Штатное завершение при тишине; перезапустится в onend
+          } else {
+            micState = 'error';
+            updateVoiceBar('⚠️ Сбой микрофона — нажмите для перезапуска', 'warn', `Ошибка: ${err}`);
+          }
+        };
+
+        rec.onend = () => {
+          if (recognition !== rec) return;
+          micState = 'stopped';
+          logEvent('Mic end');
+
+          const shouldRestart =
+            isRunning &&
+            settings.mode === 'voice' &&
+            ratingHandledForToken !== flowToken &&
+            (phase === 'waiting_rating' || settings.keepMicDuringTTS);
+
+          if (shouldRestart) {
+            clearMicRestartTimer();
+            const tokenAtEnd = flowToken;
+            micRestartTimer = setTimeout(() => {
+              if (isRunning && settings.mode === 'voice' && tokenAtEnd === flowToken && ratingHandledForToken !== flowToken) {
+                if (phase === 'waiting_rating' || settings.keepMicDuringTTS) {
+                  startFreshMic(tokenAtEnd);
+                }
+              }
+            }, 250);
+          }
+        };
+
+        recognition = rec;
+        rec.start();
+      } catch (e) {
+        micState = 'error';
+        logEvent(`Mic start exc: ${e.message}`);
+        updateVoiceBar('⚠️ Нажмите здесь, чтобы включить микрофон', 'warn', null);
+      }
+    }
+
+    function startMicWatchdog() {
+      if (micWatchdogInterval) clearInterval(micWatchdogInterval);
+      micWatchdogInterval = setInterval(() => {
+        if (
+          isRunning &&
+          settings.mode === 'voice' &&
+          phase === 'waiting_rating' &&
+          ratingHandledForToken !== flowToken &&
+          micState !== 'listening' &&
+          micState !== 'starting'
+        ) {
+          logEvent('Watchdog: restart mic');
+          startFreshMic(flowToken);
+        }
+      }, 1500);
     }
 
     /**
      * =========================================================================
-     * 8. TTS (speechSynthesis) С ОБЯЗАТЕЛЬНЫМ WATCHDOG-ТАЙМЕРОМ
+     * 8. ЕДИНЫЙ ДВИЖОК TTS (С ЗАЩИТОЙ ОТ GC И WATCHDOG ДЛЯ iOS SAFARI)
      * =========================================================================
      */
     function initVoices() {
       if (!('speechSynthesis' in window)) return;
       const load = () => {
-        const voices = window.speechSynthesis.getVoices();
-        if (!voices.length) return;
-        appState.runtime.voiceEn =
-          voices.find(v => v.lang === 'en-US' && /Samantha|Ava|Allison|Google US English|Natural/i.test(v.name)) ||
-          voices.find(v => v.lang === 'en-US') ||
-          voices.find(v => v.lang.startsWith('en')) || null;
-        appState.runtime.voiceRu =
-          voices.find(v => v.lang === 'ru-RU' && /Milena|Yuri|Google|Natural/i.test(v.name)) ||
-          voices.find(v => v.lang === 'ru-RU') ||
-          voices.find(v => v.lang.startsWith('ru')) || null;
+        const list = window.speechSynthesis.getVoices();
+        if (!list.length) return;
+        voiceEn =
+          list.find(v => v.lang === 'en-US' && /Samantha|Ava|Allison|Google US English|Natural/i.test(v.name)) ||
+          list.find(v => v.lang === 'en-US') ||
+          list.find(v => v.lang.startsWith('en')) || null;
+        voiceRu =
+          list.find(v => v.lang === 'ru-RU' && /Milena|Yuri|Google|Natural/i.test(v.name)) ||
+          list.find(v => v.lang === 'ru-RU') ||
+          list.find(v => v.lang.startsWith('ru')) || null;
       };
       load();
       window.speechSynthesis.onvoiceschanged = load;
     }
 
-    function sleepSafe(ms, token) {
+    function clearAllTimers() {
+      if (recallIntervalId) {
+        clearInterval(recallIntervalId);
+        recallIntervalId = null;
+      }
+      activeTimers.forEach(id => clearTimeout(id));
+      activeTimers = [];
+    }
+
+    function cancelTTS() {
+      clearAllTimers();
+      window.__activeUtterance = null;
+      window.__utteranceKeepAlive = [];
+      clearHighlights();
+      setRecallBar(0);
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        lastCancelAt = Date.now();
+      }
+    }
+
+    function waitSafe(ms, token) {
       return new Promise((resolve) => {
-        if (token !== appState.runtime.speechToken) return resolve(false);
-        const id = setTimeout(() => resolve(token === appState.runtime.speechToken), ms);
-        appState.runtime.activeTimers.push(id);
+        if (token !== flowToken || !isRunning) return resolve(false);
+        const id = setTimeout(() => resolve(token === flowToken && isRunning), ms);
+        activeTimers.push(id);
       });
     }
 
-    function speakText(text, lang, rate, token) {
-      return new Promise((resolve) => {
-        if (token !== appState.runtime.speechToken) return resolve(false);
+    function speakChunk(text, lang, token, highlightId = null) {
+      return new Promise(async (resolve) => {
+        if (token !== flowToken || !isRunning) return resolve(false);
 
-        // Закрываем ворота команд на время озвучки, но НЕ убиваем сам объект recognition!
-        appState.runtime.voiceWindowOpen = false;
-        refreshMicDiagnosticUI();
-
-        const cleanText = String(text || '').trim();
-        if (!('speechSynthesis' in window) || !cleanText) {
-          return sleepSafe(400, token).then(resolve);
+        const clean = String(text || '').trim();
+        if (!clean || !('speechSynthesis' in window)) {
+          return resolve(await waitSafe(350, token));
         }
 
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(cleanText);
-          // Сохраняем ссылку в window, чтобы сборщик мусора iOS Safari не уничтожил объект до срабатывания onend
-          window._activeUtterance = utter;
-          utter.lang = lang;
-          utter.rate = rate;
-          if (lang === 'en-US' && appState.runtime.voiceEn) utter.voice = appState.runtime.voiceEn;
-          if (lang === 'ru-RU' && appState.runtime.voiceRu) utter.voice = appState.runtime.voiceRu;
+        // Выдерживаем 60 мс после cancel(), чтобы iOS Safari не проглотил следующую фразу
+        const sinceCancel = Date.now() - lastCancelAt;
+        if (sinceCancel < 60) {
+          const ok = await waitSafe(60 - sinceCancel, token);
+          if (!ok) return resolve(false);
+        }
 
-          let settled = false;
-          const finish = () => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(watchdogId);
-            if (window._activeUtterance === utter) {
-              window._activeUtterance = null;
-            }
-            resolve(token === appState.runtime.speechToken);
+        if (highlightId) highlightBlock(highlightId);
+
+        try {
+          const utter = new SpeechSynthesisUtterance(clean);
+          utter.lang = lang;
+          utter.rate = settings.rate;
+          if (lang === 'en-US' && voiceEn) utter.voice = voiceEn;
+          if (lang === 'ru-RU' && voiceRu) utter.voice = voiceRu;
+
+          window.__activeUtterance = utter;
+          window.__utteranceKeepAlive.push(utter);
+          if (window.__utteranceKeepAlive.length > 8) window.__utteranceKeepAlive.shift();
+
+          let done = false;
+          const finish = (reason) => {
+            if (done) return;
+            done = true;
+            clearTimeout(wdId);
+            if (window.__activeUtterance === utter) window.__activeUtterance = null;
+            if (reason === 'watchdog') logEvent(`TTS watchdog: "${clean.slice(0, 18)}"`);
+            resolve(token === flowToken && isRunning);
           };
 
-          utter.onend = finish;
-          utter.onerror = finish;
+          utter.onend = () => finish('end');
+          utter.onerror = () => finish('err');
 
-          // Динамический watchdog-таймер: iOS Safari никогда не зависнет в середине карточки
-          const watchdogMs = Math.max(2400, cleanText.length * 115 + 1700);
-          const watchdogId = setTimeout(finish, watchdogMs);
-          appState.runtime.activeTimers.push(watchdogId);
+          const wdMs = Math.max(3500, Math.round((clean.length * 145) / settings.rate) + 2500);
+          const wdId = setTimeout(() => finish('watchdog'), wdMs);
+          activeTimers.push(wdId);
 
           window.speechSynthesis.speak(utter);
         } catch (e) {
-          window._activeUtterance = null;
           resolve(false);
         }
       });
     }
 
+    function parseForms(formsStr) {
+      if (!formsStr) return [];
+      return String(formsStr)
+        .split(/[—–\-,/]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function parseCollocations(str) {
+      if (!str) return [];
+      return String(str)
+        .split(';')
+        .map(item => item.trim())
+        .filter(Boolean)
+        .map(item => {
+          const parts = item.split(/\s*[—–]\s*|\s+-\s+/);
+          return { en: (parts[0] || '').trim(), ru: (parts[1] || '').trim() };
+        })
+        .filter(p => p.en);
+    }
+
     /**
      * =========================================================================
-     * 9. ЕДИНЫЙ АУДИО-ПАЙПЛАЙН ДЛЯ «ГОЛОСА» И «АВТО-ПОТОКА»
+     * 9. ЕДИНЫЙ ПАЙПЛАЙН КАРТОЧКИ (ОДИНАКОВЫЙ ДЛЯ «ГОЛОСА» И «АВТО-ПОТОКА»)
      * =========================================================================
      */
-    function clearHighlights() {
-      ['secLemma', 'secForms', 'secTranslation', 'secCollocations', 'secExampleEn', 'secExampleRu'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('speak-active');
-      });
-    }
-
-    function highlightSection(id) {
-      clearHighlights();
-      const el = document.getElementById(id);
-      if (el) el.classList.add('speak-active');
-    }
-
-    /**
-     * Сбрасывает текущий цикл TTS и таймеры, не разрушая живой микрофон
-     */
-    function resetSpeechCycle() {
-      appState.runtime.speechToken += 1;
-      appState.runtime.voiceWindowOpen = false;
-      window._activeUtterance = null;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      clearInterval(appState.runtime.pauseIntervalId);
-      appState.runtime.activeTimers.forEach(id => clearTimeout(id));
-      appState.runtime.activeTimers = [];
-      clearHighlights();
-      setPauseBar(0);
-    }
-
-    function waitWithProgress(seconds, token) {
+    function waitRecallWithBar(ms, token) {
       return new Promise((resolve) => {
-        const totalMs = Math.max(200, seconds * 1000);
+        if (token !== flowToken || !isRunning) return resolve(false);
         const start = Date.now();
-        setPauseBar(0);
+        setRecallBar(0);
 
-        // Во время паузы на раздумье в голосовом режиме можно сказать «Ответ» или «Перевод»
-        if (appState.settings.mode === 'voice' && appState.runtime.isRunning) {
-          appState.runtime.voiceWindowOpen = true;
-          refreshMicDiagnosticUI();
-        }
-
-        appState.runtime.pauseIntervalId = setInterval(() => {
-          if (token !== appState.runtime.speechToken) {
-            clearInterval(appState.runtime.pauseIntervalId);
+        recallIntervalId = setInterval(() => {
+          if (token !== flowToken || !isRunning) {
+            clearInterval(recallIntervalId);
+            recallIntervalId = null;
             return;
           }
           const elapsed = Date.now() - start;
-          setPauseBar(Math.min(100, (elapsed / totalMs) * 100));
-          const left = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
-          setPhase('front_wait', `Вспомните… ${left} с`);
+          setRecallBar(Math.min(100, (elapsed / ms) * 100));
+          const left = Math.max(0, Math.ceil((ms - elapsed) / 1000));
+          setPhase('recall_pause', `Вспомните… ${left} с`);
         }, 60);
 
         const id = setTimeout(() => {
-          clearInterval(appState.runtime.pauseIntervalId);
-          setPauseBar(100);
-          appState.runtime.voiceWindowOpen = false;
-          resolve(token === appState.runtime.speechToken);
-        }, totalMs);
-        appState.runtime.activeTimers.push(id);
+          clearInterval(recallIntervalId);
+          recallIntervalId = null;
+          setRecallBar(100);
+          resolve(token === flowToken && isRunning);
+        }, ms);
+        activeTimers.push(id);
       });
     }
 
-    /**
-     * Единая функция полной озвучки ответа для ОБОИХ режимов («Голос» и «Авто-поток»)
-     */
-    async function speakFullAnswer(card, token) {
-      if (token !== appState.runtime.speechToken) return false;
-      appState.runtime.voiceWindowOpen = false;
-      refreshMicDiagnosticUI();
+    async function speakAnswerSequence(card, token) {
+      setPhase('speaking_answer', 'Озвучка ответа');
+      revealAnswerUI(true);
 
-      const enRate = appState.settings.rate;
-      const ruRate = Math.min(1.15, Math.max(0.95, enRate + 0.05));
-      revealCardBack(true);
+      if (settings.mode === 'voice') {
+        updateVoiceBar('🔊 Диктор говорит...', 'neutral', null);
+      }
 
-      if (!appState.settings.fullContextMode) {
-        highlightSection('secTranslation');
-        setPhase('back_tts', 'Перевод (RU)');
-        if (!(await speakText(card.translation, 'ru-RU', ruRate, token))) return false;
-
+      if (!settings.fullContext) {
+        // --- КРАТКИЙ РЕЖИМ ---
+        if (!(await speakChunk(card.translation, 'ru-RU', token, 'blkTranslation'))) return false;
         if (card.example_en) {
-          if (!(await sleepSafe(280, token))) return false;
-          highlightSection('secExampleEn');
-          setPhase('back_tts', 'Пример (EN)');
-          if (!(await speakText(card.example_en, 'en-US', enRate, token))) return false;
+          if (!(await waitSafe(260, token))) return false;
+          if (!(await speakChunk(card.example_en, 'en-US', token, 'blkExampleEn'))) return false;
         }
         clearHighlights();
-        return token === appState.runtime.speechToken;
+        return token === flowToken && isRunning;
       }
 
-      // 1) Невыводимые / неправильные формы глагола
-      const formsList = parseFormsList(card.forms);
-      if (formsList.length > 0) {
-        highlightSection('secForms');
-        setPhase('back_tts', 'Формы слова');
-        if (!(await speakText('Формы:', 'ru-RU', ruRate, token))) return false;
-        if (!(await sleepSafe(220, token))) return false;
-
-        for (let i = 0; i < formsList.length; i++) {
-          if (!(await speakText(formsList[i], 'en-US', enRate, token))) return false;
-          if (i < formsList.length - 1 && !(await sleepSafe(220, token))) return false;
+      // --- РЕЖИМ «ВЕСЬ КОНТЕКСТ» ---
+      // 1) Неправильные формы
+      const forms = parseForms(card.forms);
+      if (forms.length > 0) {
+        if (!(await speakChunk('Формы:', 'ru-RU', token, 'blkForms'))) return false;
+        if (!(await waitSafe(220, token))) return false;
+        for (let i = 0; i < forms.length; i++) {
+          if (!(await speakChunk(forms[i], 'en-US', token, 'blkForms'))) return false;
+          if (i < forms.length - 1 && !(await waitSafe(280, token))) return false;
         }
-        if (!(await sleepSafe(320, token))) return false;
+        if (!(await waitSafe(320, token))) return false;
       }
 
-      // 2) Основной перевод
-      highlightSection('secTranslation');
-      setPhase('back_tts', 'Перевод (RU)');
-      if (!(await speakText(card.translation, 'ru-RU', ruRate, token))) return false;
-      if (!(await sleepSafe(320, token))) return false;
+      // 2) Перевод
+      if (!(await speakChunk(card.translation, 'ru-RU', token, 'blkTranslation'))) return false;
+      if (!(await waitSafe(320, token))) return false;
 
-      // 3) Сочетания и фразовые глаголы (каждая пара последовательно EN -> RU)
+      // 3) Сочетания и фразовые глаголы
       const pairs = parseCollocations(card.collocations);
       if (pairs.length > 0) {
-        highlightSection('secCollocations');
-        setPhase('back_tts', 'Сочетания и фразовые');
-        if (!(await speakText('Сочетания и фразовые глаголы:', 'ru-RU', ruRate, token))) return false;
-        if (!(await sleepSafe(250, token))) return false;
-
+        if (!(await speakChunk('Сочетания:', 'ru-RU', token, 'blkCollocations'))) return false;
+        if (!(await waitSafe(240, token))) return false;
         for (let i = 0; i < pairs.length; i++) {
-          if (!(await speakText(pairs[i].en, 'en-US', enRate, token))) return false;
+          if (!(await speakChunk(pairs[i].en, 'en-US', token, 'blkCollocations'))) return false;
           if (pairs[i].ru) {
-            if (!(await sleepSafe(220, token))) return false;
-            if (!(await speakText(pairs[i].ru, 'ru-RU', ruRate, token))) return false;
+            if (!(await waitSafe(220, token))) return false;
+            if (!(await speakChunk(pairs[i].ru, 'ru-RU', token, 'blkCollocations'))) return false;
           }
-          if (i < pairs.length - 1 && !(await sleepSafe(320, token))) return false;
+          if (i < pairs.length - 1 && !(await waitSafe(350, token))) return false;
         }
-        if (!(await sleepSafe(360, token))) return false;
+        if (!(await waitSafe(350, token))) return false;
       }
 
-      // 4) Предложение-пример на английском
+      // 4) Пример на английском
       if (card.example_en) {
-        highlightSection('secExampleEn');
-        setPhase('back_tts', 'Пример (EN)');
-        if (!(await speakText('Пример:', 'ru-RU', ruRate, token))) return false;
-        if (!(await sleepSafe(220, token))) return false;
-        if (!(await speakText(card.example_en, 'en-US', enRate, token))) return false;
-        if (!(await sleepSafe(320, token))) return false;
+        if (!(await speakChunk('Пример:', 'ru-RU', token, 'blkExampleEn'))) return false;
+        if (!(await waitSafe(220, token))) return false;
+        if (!(await speakChunk(card.example_en, 'en-US', token, 'blkExampleEn'))) return false;
+        if (!(await waitSafe(300, token))) return false;
       }
 
       // 5) Перевод примера на русский
       if (card.example_ru) {
-        highlightSection('secExampleRu');
-        setPhase('back_tts', 'Перевод примера (RU)');
-        if (!(await speakText(card.example_ru, 'ru-RU', ruRate, token))) return false;
+        if (!(await speakChunk(card.example_ru, 'ru-RU', token, 'blkExampleRu'))) return false;
       }
 
       clearHighlights();
-      return token === appState.runtime.speechToken;
+      return token === flowToken && isRunning;
     }
 
-    async function finishCardAfterAnswer(token) {
-      if (token !== appState.runtime.speechToken || !appState.runtime.isRunning) return;
+    async function completeAfterAnswer(token) {
+      if (token !== flowToken || !isRunning) return;
 
-      if (appState.settings.mode === 'auto') {
-        const waitSec = appState.settings.postPauseSec;
-        setPhase('waiting', `Следующее через ${waitSec} с…`);
-        setMicStatusText(`Авто-поток: переход к следующему слову через ${waitSec} с`, false, 'neutral');
-        const ok = await sleepSafe(waitSec * 1000, token);
-        if (!ok || !appState.runtime.isRunning) return;
-        rateCurrentCard(2, true);
+      if (settings.mode === 'voice') {
+        setPhase('waiting_rating', 'Жду оценку…');
+        if (!settings.keepMicDuringTTS) {
+          // Пауза 300 мс для освобождения AVAudioSession на iOS
+          if (!(await waitSafe(300, token))) return;
+          startFreshMic(token);
+        } else {
+          if (micState !== 'listening' && micState !== 'starting') {
+            startFreshMic(token);
+          } else {
+            updateVoiceBar('🎤 Слушаю — скажите: Забыл / Помню / Легко', 'listening', null);
+          }
+        }
       } else {
-        setPhase('back_wait', 'Жду команду…');
-        const ok = await sleepSafe(200, token);
-        if (!ok || !appState.runtime.isRunning) return;
-
-        appState.runtime.voiceWindowOpen = true;
-        refreshMicDiagnosticUI();
+        setPhase('auto_next_pause', 'Следующее слово…');
+        updateVoiceBar('Авто-поток: переход к следующему слову…', 'neutral', null);
+        if (!(await waitSafe(settings.autoNextDelayMs, token))) return;
+        rateCard(2, true);
       }
     }
 
-    /**
-     * Единый сценарий проигрывания карточки для ОБОИХ режимов («Голос» и «Авто-поток»)
-     */
-    async function playCardFlow(token) {
-      const card = appState.runtime.currentCard;
-      if (!card || token !== appState.runtime.speechToken) return;
+    async function playCardFlow(card) {
+      flowToken += 1;
+      const token = flowToken;
+      ratingHandledForToken = -1;
+      currentCard = card;
+
+      cancelTTS();
+      if (!settings.keepMicDuringTTS) stopMic();
 
       renderCard(card, false);
+      logEvent(`Card #${card.rank}: ${card.lemma}`);
 
-      // Шаг 1: Озвучиваем целевое слово (EN) и ждём паузу на припоминание
-      highlightSection('secLemma');
-      setPhase('front_tts', 'Слово (EN)');
-      if (!(await speakText(card.lemma, 'en-US', appState.settings.rate, token)) || !appState.runtime.isRunning) return;
+      // 1. Озвучка слова
+      setPhase('speaking_word', 'Слово (EN)');
+      if (settings.mode === 'voice') updateVoiceBar('🔊 Диктор говорит...', 'neutral', null);
+      if (!(await speakChunk(card.lemma, 'en-US', token, 'blkWord'))) return;
       clearHighlights();
 
-      if (!(await waitWithProgress(appState.settings.pauseSec, token)) || !appState.runtime.isRunning) return;
+      // 2. Пауза на раздумье
+      if (!(await waitRecallWithBar(settings.recallDelayMs, token))) return;
 
-      // Шаг 2: Раскрываем карточку и проговариваем полный контекст (или краткий режим)
-      if (!(await speakFullAnswer(card, token)) || !appState.runtime.isRunning) return;
+      // 3. Озвучка ответа (Весь контекст или Кратко)
+      if (!(await speakAnswerSequence(card, token))) return;
 
-      // Шаг 3: Завершаем карточку в зависимости от выбранного режима («Авто-поток» или «Голос»)
-      await finishCardAfterAnswer(token);
-    }
-
-    function runCardCycle(card) {
-      resetSpeechCycle();
-      const token = appState.runtime.speechToken;
-      appState.runtime.currentCard = card;
-      playCardFlow(token);
-    }
-
-    async function revealAndSpeakAnswer() {
-      const card = appState.runtime.currentCard;
-      if (!card) return;
-      resetSpeechCycle();
-      const token = appState.runtime.speechToken;
-      const wasRunning = appState.runtime.isRunning;
-
-      if (!(await speakFullAnswer(card, token))) return;
-      if (wasRunning) await finishCardAfterAnswer(token);
-      else setPhase('idle', 'Готов');
-    }
-
-    async function replayAnswerAudio() {
-      await revealAndSpeakAnswer();
+      // 4. Ожидание оценки или авто-переход
+      await completeAfterAnswer(token);
     }
 
     /**
-     * ОБРАБОТЧИКИ ТАПА ПОЛЬЗОВАТЕЛЯ (СИНХРОННЫЙ ЗАПУСК МИКРОФОНА)
+     * =========================================================================
+     * 10. УПРАВЛЕНИЕ СЕССИЕЙ И ДЕЙСТВИЯ ПОЛЬЗОВАТЕЛЯ
+     * =========================================================================
      */
     function startSession() {
-      appState.runtime.isRunning = true;
-      updatePlayPauseButton();
+      isRunning = true;
+      updatePlayPauseUI();
       requestWakeLock();
-
-      // Синхронно запускаем единый экземпляр SpeechRecognition прямо в тапе пользователя!
-      if (appState.settings.mode === 'voice') {
-        ensureMicStartedSync();
-      }
-
-      runCardCycle(appState.runtime.currentCard || pickNextCard());
+      warmUpAudioAndMicSync();
+      playCardFlow(currentCard || pickNextCard());
     }
 
     function pauseSession() {
-      appState.runtime.isRunning = false;
-      resetSpeechCycle();
-      stopMicCompletely();
+      flowToken += 1;
+      isRunning = false;
+      cancelTTS();
+      stopMic();
       releaseWakeLock();
       setPhase('idle', 'Пауза');
-      setMicStatusText('Сессия на паузе. Нажмите «Старт»', false, 'neutral');
-      updatePlayPauseButton();
+      updateVoiceBar('Сессия на паузе. Нажмите «Старт»', 'neutral', null);
+      updatePlayPauseUI();
+      logEvent('Session paused');
     }
 
-    function togglePlayPause() {
-      if (appState.runtime.isRunning) pauseSession();
-      else startSession();
+    function rateCard(rating, silent = false) {
+      if (!currentCard) return;
+
+      const prev = getCardProgress(currentCard.card_id);
+      const next = computeFSRS(prev, rating);
+      progressMap[currentCard.card_id] = next;
+      saveProgress();
+      updateStatsUI();
+
+      if (!silent) {
+        const msg = rating === 1
+          ? 'Забыл · повтор через 1 мин'
+          : rating === 2
+            ? `Помню · через ${formatInterval(next.intervalDays)}`
+            : `Легко · через ${formatInterval(next.intervalDays)}`;
+        showToast(msg, rating === 1 ? 'warn' : 'success');
+      }
+
+      const nextCard = pickNextCard(currentCard.card_id);
+      if (isRunning) {
+        playCardFlow(nextCard);
+      } else {
+        flowToken += 1;
+        cancelTTS();
+        stopMic();
+        currentCard = nextCard;
+        renderCard(nextCard, false);
+      }
+    }
+
+    async function replayAnswer() {
+      if (!currentCard) return;
+      flowToken += 1;
+      const token = flowToken;
+      ratingHandledForToken = -1;
+      cancelTTS();
+      if (!settings.keepMicDuringTTS) stopMic();
+
+      const wasRunning = isRunning;
+      isRunning = true; // Временно разрешаем TTS-пайплайн
+      const ok = await speakAnswerSequence(currentCard, token);
+      if (!wasRunning) {
+        isRunning = false;
+        if (ok) setPhase('idle', 'Готов');
+        return;
+      }
+      if (ok) await completeAfterAnswer(token);
+    }
+
+    function switchMode(newMode) {
+      if (settings.mode === newMode) return;
+      settings.mode = newMode;
+      saveSettings();
+      updateModeUI();
+      logEvent(`Mode -> ${newMode}`);
+
+      if (newMode === 'auto') {
+        stopMic();
+      } else if (isRunning) {
+        warmUpAudioAndMicSync();
+      }
+
+      if (isRunning && currentCard) {
+        playCardFlow(currentCard);
+      } else {
+        updateVoiceBar(
+          newMode === 'voice' ? 'Голосовой режим · нажмите «Старт»' : 'Авто-поток · нажмите «Старт»',
+          'neutral',
+          null
+        );
+      }
     }
 
     function toggleFullContext() {
-      appState.settings.fullContextMode = !appState.settings.fullContextMode;
+      settings.fullContext = !settings.fullContext;
       saveSettings();
       updateFullContextUI();
       showToast(
-        appState.settings.fullContextMode
-          ? 'Весь контекст ВКЛ — формы, сочетания и перевод примера'
-          : 'Весь контекст ВЫКЛ — краткий режим',
+        settings.fullContext ? 'Весь контекст ВКЛ' : 'Краткий режим (слово → перевод → пример)',
         'info'
       );
-      // Если идёт озвучка ответа или пауза после неё, сразу перечитываем в новом режиме
-      if (appState.runtime.isRunning && (appState.runtime.phase === 'back_tts' || appState.runtime.phase === 'back_wait' || appState.runtime.phase === 'waiting')) {
-        revealAndSpeakAnswer();
+      if (isRunning && (phase === 'speaking_answer' || phase === 'waiting_rating' || phase === 'auto_next_pause')) {
+        replayAnswer();
       }
     }
 
     /**
      * =========================================================================
-     * 10. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА (UI) И ДИАГНОСТИКИ МИКРОФОНА
+     * 11. SCREEN WAKE LOCK
      * =========================================================================
      */
-    function renderCard(card, showBack) {
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      try {
+        if (!wakeLock) {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLock.addEventListener('release', () => { wakeLock = null; });
+        }
+      } catch (e) {}
+    }
+
+    async function releaseWakeLock() {
+      try {
+        if (wakeLock) {
+          await wakeLock.release();
+          wakeLock = null;
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && isRunning) requestWakeLock();
+    });
+
+    /**
+     * =========================================================================
+     * 12. ОБНОВЛЕНИЕ UI
+     * =========================================================================
+     */
+    function renderCard(card, showAnswer) {
       if (!card) return;
-      document.getElementById('cardRank').textContent = `#${card.rank || '—'}`;
-      document.getElementById('cardPos').textContent = card.pos || 'word';
-      document.getElementById('cardCefr').textContent = card.cefr || 'A1';
-      document.getElementById('cardFrontText').textContent = card.lemma;
+      document.getElementById('cardRank').textContent = `#${card.rank}`;
+      document.getElementById('cardPos').textContent = card.pos;
+      document.getElementById('cardCefr').textContent = card.cefr;
+      document.getElementById('cardLemma').textContent = card.lemma;
       document.getElementById('cardIpa').textContent = card.ipa || '';
 
-      const secForms = document.getElementById('secForms');
-      if (card.forms && card.forms.trim()) {
+      const blkForms = document.getElementById('blkForms');
+      if (card.forms) {
         document.getElementById('cardForms').textContent = card.forms;
-        secForms.classList.remove('hidden');
+        blkForms.classList.remove('hidden');
       } else {
-        secForms.classList.add('hidden');
+        blkForms.classList.add('hidden');
       }
 
       document.getElementById('cardTranslation').textContent = card.translation;
 
-      const secColl = document.getElementById('secCollocations');
-      if (card.collocations && card.collocations.trim()) {
+      const blkColl = document.getElementById('blkCollocations');
+      if (card.collocations) {
         document.getElementById('cardCollocations').textContent = card.collocations;
-        secColl.classList.remove('hidden');
+        blkColl.classList.remove('hidden');
       } else {
-        secColl.classList.add('hidden');
+        blkColl.classList.add('hidden');
       }
 
       document.getElementById('cardExampleEn').textContent = card.example_en || '';
       document.getElementById('cardExampleRu').textContent = card.example_ru || '';
 
-      revealCardBack(showBack);
+      revealAnswerUI(showAnswer);
 
-      const st = getCardState(card.card_id);
-      document.getElementById('intervalForgot').textContent = '1 мин · [1]';
-      document.getElementById('intervalRemember').textContent = `${formatIntervalLabel(computeNextFSRS(st, 2).intervalDays)} · [2]`;
-      document.getElementById('intervalEasy').textContent = `${formatIntervalLabel(computeNextFSRS(st, 3).intervalDays)} · [3]`;
+      const st = getCardProgress(card.card_id);
+      document.getElementById('intAgain').textContent = '1 мин';
+      document.getElementById('intGood').textContent = formatInterval(computeFSRS(st, 2).intervalDays);
+      document.getElementById('intEasy').textContent = formatInterval(computeFSRS(st, 3).intervalDays);
     }
 
-    function revealCardBack(show) {
-      const back = document.getElementById('cardBackArea');
-      back.classList.toggle('opacity-0', !show);
-      back.classList.toggle('pointer-events-none', !show);
-      back.classList.toggle('opacity-100', show);
+    function revealAnswerUI(show) {
+      document.getElementById('answerArea').classList.toggle('masked', !show);
     }
 
-    function setPhase(phase, label) {
-      appState.runtime.phase = phase;
+    function clearHighlights() {
+      ['blkWord', 'blkForms', 'blkTranslation', 'blkCollocations', 'blkExampleEn', 'blkExampleRu'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('speaking-now');
+      });
+    }
+
+    function highlightBlock(id) {
+      clearHighlights();
+      const el = document.getElementById(id);
+      if (el) el.classList.add('speaking-now');
+    }
+
+    function setPhase(newPhase, label) {
+      phase = newPhase;
       document.getElementById('phaseLabel').textContent = label;
-      const dot = document.getElementById('statusDot');
-      const ring = document.getElementById('pulseRing');
+      const dot = document.getElementById('phaseDot');
+      const ring = document.getElementById('phaseRing');
 
-      dot.className = 'relative w-2 h-2 rounded-full transition-colors';
       ring.classList.add('hidden');
-
-      if (phase === 'front_tts' || phase === 'back_tts') {
-        dot.classList.add('bg-indigo-400');
-        ring.className = 'absolute inset-0 rounded-full bg-indigo-400 animate-pulse-ring';
-      } else if (phase === 'front_wait') {
-        dot.classList.add('bg-amber-400');
-      } else if (phase === 'back_wait') {
-        dot.classList.add('bg-emerald-400');
-        ring.className = 'absolute inset-0 rounded-full bg-emerald-400 animate-pulse-ring';
+      if (newPhase === 'speaking_word' || newPhase === 'speaking_answer') {
+        dot.style.background = 'var(--indigo)';
+        ring.style.background = 'var(--indigo)';
+        ring.classList.remove('hidden');
+      } else if (newPhase === 'recall_pause' || newPhase === 'auto_next_pause') {
+        dot.style.background = 'var(--amber)';
+      } else if (newPhase === 'waiting_rating') {
+        dot.style.background = 'var(--emerald)';
+        ring.style.background = 'var(--emerald)';
+        ring.classList.remove('hidden');
       } else {
-        dot.classList.add('bg-slate-500');
+        dot.style.background = 'var(--subtle)';
       }
     }
 
-    function setPauseBar(percent) {
-      document.getElementById('pauseProgressBar').style.width = `${percent}%`;
+    function setRecallBar(pct) {
+      document.getElementById('recallBarFill').style.width = `${pct}%`;
     }
 
-    function refreshMicDiagnosticUI() {
-      if (Date.now() < appState.runtime.lastConfirmedUntil) return;
+    function updateVoiceBar(statusText, state, heardText) {
+      const bar = document.getElementById('voiceBar');
+      const dot = document.getElementById('micDot');
+      const stEl = document.getElementById('voiceStatusText');
+      const heardEl = document.getElementById('voiceHeardBox');
 
-      if (appState.settings.mode === 'auto') {
-        setMicStatusText(
-          appState.runtime.isRunning ? 'Режим «Авто-поток» активен' : 'Режим «Авто-поток» (нажмите Старт)',
-          false,
-          'neutral'
-        );
-        return;
+      stEl.textContent = statusText;
+      bar.className = 'voice-bar';
+      dot.className = 'mic-dot';
+
+      if (state === 'listening') {
+        bar.classList.add('state-listening');
+        dot.classList.add('active');
+      } else if (state === 'matched') {
+        bar.classList.add('state-matched');
+        dot.classList.add('active');
+      } else if (state === 'warn') {
+        bar.classList.add('state-warn');
+        dot.classList.add('warn');
       }
 
-      if (!appState.runtime.isRunning) {
-        setMicStatusText('Голосовой режим · нажмите «Старт»', false, 'neutral');
-        return;
-      }
-
-      if (appState.runtime.lastMicError) {
-        setMicStatusText(`Микрофон: ошибка ${appState.runtime.lastMicError} (нажмите сюда)`, false, 'error', true);
-        return;
-      }
-
-      if (appState.runtime.voiceWindowOpen) {
-        if (appState.runtime.micAlive) {
-          setMicStatusText('🎤 Слушаю: «Забыл / Помню / Легко»…', true, 'listening');
-        } else {
-          setMicStatusText('Микрофон спит — нажмите на эту плашку', false, 'warn', true);
-        }
+      if (heardText) {
+        heardEl.textContent = `Слышу: «${heardText}»`;
+        heardEl.classList.remove('hidden');
       } else {
-        setMicStatusText('Диктор говорит (микрофон на удержании)…', false, 'neutral');
+        heardEl.classList.add('hidden');
       }
     }
 
-    function setMicStatusText(message, isActiveMic, tone = 'neutral', showAutoBtn = false) {
-      const box = document.getElementById('micDiagnosticBox');
-      const textEl = document.getElementById('voiceStatusText');
-      const badge = document.getElementById('micBadge');
-
-      textEl.textContent = message;
-      badge.className = isActiveMic
-        ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-mic-active shrink-0'
-        : tone === 'confirmed'
-          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0'
-          : tone === 'error'
-            ? 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0'
-            : tone === 'warn'
-              ? 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0'
-              : 'w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0';
-
-      if (tone === 'confirmed') {
-        box.className = 'mt-3.5 p-2.5 rounded-2xl bg-emerald-500/20 border border-emerald-400/45 flex flex-col gap-1.5 transition-colors cursor-pointer';
-        textEl.className = 'text-xs font-bold text-emerald-200 truncate';
-      } else if (tone === 'listening') {
-        box.className = 'mt-3.5 p-2.5 rounded-2xl bg-indigo-500/15 border border-indigo-400/35 flex flex-col gap-1.5 transition-colors cursor-pointer';
-        textEl.className = 'text-xs font-semibold text-indigo-100 truncate';
-      } else if (tone === 'error') {
-        box.className = 'mt-3.5 p-2.5 rounded-2xl bg-rose-500/15 border border-rose-500/35 flex flex-col gap-1.5 transition-colors cursor-pointer';
-        textEl.className = 'text-xs font-semibold text-rose-200 truncate';
-      } else {
-        box.className = 'mt-3.5 p-2.5 rounded-2xl bg-oled-surface/90 border border-white/10 flex flex-col gap-1.5 transition-colors cursor-pointer';
-        textEl.className = 'text-xs font-medium text-slate-300 truncate';
-      }
-
-      document.getElementById('btnQuickAuto').classList.toggle('hidden', !showAutoBtn);
-    }
-
-    function showMicHint(text) {
-      const hint = document.getElementById('micHintBanner');
-      hint.textContent = text;
-      hint.classList.remove('hidden');
-    }
-
-    function hideMicHint() {
-      const hint = document.getElementById('micHintBanner');
-      hint.classList.add('hidden');
-    }
-
-    function updatePlayPauseButton() {
-      const isRun = appState.runtime.isRunning;
-      document.getElementById('iconPlay').classList.toggle('hidden', isRun);
-      document.getElementById('iconPause').classList.toggle('hidden', !isRun);
-      document.getElementById('btnPlayPauseText').textContent = isRun ? 'Пауза' : 'Старт';
-    }
-
-    function updateFullContextUI() {
-      const on = appState.settings.fullContextMode;
-      document.getElementById('btnFullContext').className = on
-        ? 'w-full py-2.5 px-3.5 rounded-2xl border border-indigo-500/45 bg-indigo-500/12 transition flex items-center justify-between gap-3 active:scale-[0.99]'
-        : 'w-full py-2.5 px-3.5 rounded-2xl border border-oled-border bg-oled-card transition flex items-center justify-between gap-3 active:scale-[0.99]';
-      document.getElementById('fullContextIconWrap').className = on
-        ? 'w-8 h-8 rounded-xl bg-indigo-500/25 text-indigo-300 flex items-center justify-center shrink-0 transition'
-        : 'w-8 h-8 rounded-xl bg-white/5 text-slate-400 flex items-center justify-center shrink-0 transition';
-      const badge = document.getElementById('fullContextBadge');
-      badge.textContent = on ? 'ВКЛ' : 'ВЫКЛ';
-      badge.className = on
-        ? 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-indigo-500/25 text-indigo-200'
-        : 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/5 text-slate-400';
-      document.getElementById('fullContextSwitch').className = `w-10 h-5 rounded-full relative transition-colors ${on ? 'bg-indigo-500' : 'bg-slate-700'}`;
-      document.getElementById('fullContextKnob').style.transform = on ? 'translateX(22px)' : 'translateX(2px)';
-      document.getElementById('fullContextDesc').textContent = on
-        ? 'Формы, сочетания, пример и перевод (режим «вслепую»)'
-        : 'Кратко: только слово, перевод и пример EN';
+    function updatePlayPauseUI() {
+      document.getElementById('iconPlay').classList.toggle('hidden', isRunning);
+      document.getElementById('iconPause').classList.toggle('hidden', !isRunning);
+      document.getElementById('playPauseLabel').textContent = isRunning ? 'Пауза' : 'Старт';
     }
 
     function updateModeUI() {
-      const isAuto = appState.settings.mode === 'auto';
-      document.getElementById('modeAutoBtn').className = isAuto
-        ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-indigo-600 text-white'
-        : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white';
-      document.getElementById('modeVoiceBtn').className = !isAuto
-        ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-indigo-600 text-white'
-        : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white';
+      const isVoice = settings.mode === 'voice';
+      document.getElementById('btnModeVoice').classList.toggle('active', isVoice);
+      document.getElementById('btnModeAuto').classList.toggle('active', !isVoice);
+    }
+
+    function updateFullContextUI() {
+      const pill = document.getElementById('btnFullContext');
+      pill.classList.toggle('is-on', settings.fullContext);
+      document.getElementById('fullContextBadge').textContent = settings.fullContext ? 'ВКЛ' : 'ВЫКЛ';
+      document.getElementById('fullContextDesc').textContent = settings.fullContext
+        ? 'Формы, сочетания, пример и перевод'
+        : 'Кратко: слово → перевод → пример EN';
     }
 
     function updateStatsUI() {
-      let learning = 0, mastered = 0;
-      for (const card of appState.deck) {
-        const st = appState.progress[card.card_id];
-        if (st) {
-          if (st.intervalDays >= 21) mastered += 1;
-          else learning += 1;
+      const now = Date.now();
+      let newCount = 0;
+      let dueCount = 0;
+      let masteredCount = 0;
+
+      for (const c of deck) {
+        const st = progressMap[c.card_id];
+        if (!st) newCount += 1;
+        else {
+          if (st.intervalDays >= 21) masteredCount += 1;
+          if (st.due <= now) dueCount += 1;
         }
       }
-      document.getElementById('statToday').textContent = appState.stats.todayCount;
-      document.getElementById('statLearning').textContent = learning;
-      document.getElementById('statMastered').textContent = mastered;
-      document.getElementById('statTotal').textContent = appState.deck.length;
 
-      const label = `Колода v${appState.deckMeta.version} · ${appState.deck.length} слов`;
-      document.getElementById('deckStatusBadge').textContent = label;
-      document.getElementById('settingsDeckInfo').textContent = `v${appState.deckMeta.version} · ${appState.deck.length} слов (${appState.deckMeta.source})`;
+      document.getElementById('statNew').textContent = newCount;
+      document.getElementById('statDue').textContent = dueCount;
+      document.getElementById('statMastered').textContent = masteredCount;
+
+      const pct = deck.length ? Math.round(((deck.length - newCount) / deck.length) * 100) : 0;
+      document.getElementById('deckProgressFill').style.width = `${pct}%`;
+
+      document.getElementById('deckStatusBadge').textContent = `Колода v${deckMeta.version} · ${deck.length} слов`;
+      document.getElementById('lblDeckInfo').textContent = `v${deckMeta.version} · ${deck.length} слов (${deckMeta.source})`;
     }
 
-    function syncSettingsModalUI() {
-      document.querySelectorAll('.rate-btn').forEach(btn => {
-        const active = parseFloat(btn.dataset.rate) === appState.settings.rate;
-        btn.className = active
-          ? 'rate-btn py-2 rounded-xl text-sm font-semibold border border-indigo-500 bg-indigo-500/20 text-white'
-          : 'rate-btn py-2 rounded-xl text-sm font-semibold border border-oled-border bg-oled-surface text-slate-300';
+    function syncSettingsUI() {
+      document.getElementById('lblRate').textContent = `${settings.rate}×`;
+      document.querySelectorAll('.rate-opt-btn').forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.dataset.rate) === settings.rate);
       });
-      document.getElementById('pauseSlider').value = appState.settings.pauseSec;
-      document.getElementById('pauseValueLabel').textContent = `${appState.settings.pauseSec} сек`;
-      document.getElementById('postPauseSlider').value = appState.settings.postPauseSec;
-      document.getElementById('postPauseValueLabel').textContent = `${appState.settings.postPauseSec} сек`;
-      document.getElementById('retentionSlider').value = appState.settings.retention || 85;
-      document.getElementById('retentionValueLabel').textContent = `${appState.settings.retention || 85}%`;
+      document.getElementById('sliderRecall').value = settings.recallDelayMs / 1000;
+      document.getElementById('lblRecall').textContent = `${(settings.recallDelayMs / 1000).toFixed(1)} с`;
+      document.getElementById('sliderAutoNext').value = settings.autoNextDelayMs / 1000;
+      document.getElementById('lblAutoNext').textContent = `${(settings.autoNextDelayMs / 1000).toFixed(1)} с`;
+      document.getElementById('keepMicBadge').textContent = settings.keepMicDuringTTS ? 'ВКЛ' : 'ВЫКЛ';
     }
 
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      const colors = {
-        info: 'bg-oled-surface border-white/15 text-slate-100',
-        success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200',
-        warn: 'bg-amber-950/95 border-amber-500/40 text-amber-200',
-        error: 'bg-rose-950/95 border-rose-500/40 text-rose-200'
-      };
-      el.className = `px-4 py-2.5 rounded-2xl border text-xs font-medium text-center shadow-xl transition-all duration-300 ${colors[type] || colors.info}`;
-      el.textContent = message;
-      container.appendChild(el);
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      box.appendChild(el);
       setTimeout(() => {
-        el.classList.add('opacity-0', '-translate-y-2');
-        setTimeout(() => el.remove(), 300);
-      }, 2400);
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 260);
+      }, 2200);
+    }
+
+    function copyDiagnosticLog() {
+      const text = diagLog.length ? diagLog.join('\n') : 'Лог пуст';
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Лог скопирован', 'success');
+      } catch (e) {
+        showToast('Не удалось скопировать лог', 'error');
+      }
     }
 
     /**
      * =========================================================================
-     * 11. ИМПОРТ / ЭКСПОРТ И ПРИВЯЗКА СОБЫТИЙ
+     * 13. ИМПОРТ / ЭКСПОРТ И ПРИВЯЗКА СОБЫТИЙ
      * =========================================================================
      */
-    function handleJsonImport(file) {
+    function handleDeckImport(file) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          const rawCards = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : null);
-          if (!rawCards || !rawCards.length) throw new Error('Ожидается массив карточек или { version, cards }');
-          const valid = normalizeCards(rawCards);
+          const raw = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : null);
+          if (!raw || !raw.length) throw new Error('Ожидается массив карточек или { version, cards }');
+          const valid = normalizeCards(raw);
           if (!valid.length) throw new Error('Нужны поля lemma и translation');
-          const version = !Array.isArray(parsed) && parsed.version ? parsed.version : 1;
-
           pauseSession();
-          appState.deck = valid;
-          appState.deckMeta = { version, source: 'импорт' };
-          saveDeckCache(valid, appState.deckMeta);
-          appState.runtime.currentCard = pickNextCard();
-          renderCard(appState.runtime.currentCard, false);
+          deck = valid;
+          deckMeta = { version: (!Array.isArray(parsed) && parsed.version) ? parsed.version : 1, source: 'импорт' };
+          saveDeckCache();
+          currentCard = pickNextCard();
+          renderCard(currentCard, false);
           updateStatsUI();
-          closeModal('settingsModal');
-          showToast(`Импортировано слов: ${valid.length}`, 'success');
+          document.getElementById('settingsModal').classList.add('hidden');
+          showToast(`Загружено слов: ${deck.length}`, 'success');
         } catch (err) {
           showToast(`Ошибка импорта: ${err.message}`, 'error');
         }
@@ -1761,45 +2688,43 @@
       reader.readAsText(file);
     }
 
-    function downloadTemplateJson() {
-      const payload = { version: 1, cards: DEFAULT_DECK };
+    function exportProgressFile() {
+      const payload = { exportedAt: new Date().toISOString(), progress: progressMap, settings };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'deck.json';
+      a.download = 'english4500_progress.json';
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('Файл deck.json скачан', 'success');
+      showToast('Прогресс экспортирован', 'success');
     }
 
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
+    function checkAccessGate() {
+      if (localStorage.getItem(STORAGE.AUTH) === ACCESS_PASSWORD) {
+        document.getElementById('accessGate').classList.add('hidden');
+        document.getElementById('appShell').classList.remove('hidden');
+        syncRemoteDeck(false);
+      } else {
+        document.getElementById('accessGate').classList.remove('hidden');
+        document.getElementById('appShell').classList.add('hidden');
+      }
     }
 
     function bindEvents() {
-      // Экран пароля
+      // Пароль
       document.getElementById('accessForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const val = document.getElementById('accessInput').value.trim();
         if (val === ACCESS_PASSWORD) {
-          localStorage.setItem(STORAGE_KEYS.AUTH, ACCESS_PASSWORD);
+          localStorage.setItem(STORAGE.AUTH, ACCESS_PASSWORD);
           document.getElementById('accessError').classList.add('hidden');
-          unlockApp();
+          checkAccessGate();
         } else {
-          const err = document.getElementById('accessError');
+          document.getElementById('accessError').classList.remove('hidden');
           const card = document.getElementById('accessCard');
-          err.classList.remove('hidden');
           card.classList.remove('animate-shake');
           void card.offsetWidth;
           card.classList.add('animate-shake');
@@ -1811,179 +2736,140 @@
         inp.type = inp.type === 'password' ? 'text' : 'password';
       });
 
-      // Основные кнопки (каждый тап синхронно удерживает микрофон в Голосовом режиме!)
-      document.getElementById('btnFullContext').addEventListener('click', () => {
-        if (appState.runtime.isRunning && appState.settings.mode === 'voice') ensureMicStartedSync();
-        toggleFullContext();
-      });
+      // Главные кнопки
+      document.getElementById('btnModeVoice').addEventListener('click', () => switchMode('voice'));
+      document.getElementById('btnModeAuto').addEventListener('click', () => switchMode('auto'));
+      document.getElementById('btnFullContext').addEventListener('click', toggleFullContext);
+      document.getElementById('btnPlayPause').addEventListener('click', () => (isRunning ? pauseSession() : startSession()));
+      document.getElementById('btnRepeat').addEventListener('click', replayAnswer);
 
-      document.getElementById('btnPlayPause').addEventListener('click', togglePlayPause);
+      document.getElementById('btnAgain').addEventListener('click', () => rateCard(1));
+      document.getElementById('btnGood').addEventListener('click', () => rateCard(2));
+      document.getElementById('btnEasy').addEventListener('click', () => rateCard(3));
 
-      document.getElementById('btnReplayAnswer').addEventListener('click', () => {
-        if (appState.runtime.isRunning && appState.settings.mode === 'voice') ensureMicStartedSync();
-        replayAnswerAudio();
-      });
-
-      document.getElementById('btnRevealManual').addEventListener('click', (e) => {
+      document.getElementById('btnReveal').addEventListener('click', (e) => {
         e.stopPropagation();
-        if (appState.runtime.isRunning && appState.settings.mode === 'voice') ensureMicStartedSync();
-        if (appState.runtime.isRunning) revealAndSpeakAnswer();
-        else revealCardBack(true);
+        if (isRunning) replayAnswer();
+        else revealAnswerUI(true);
       });
 
-      document.getElementById('btnForgot').addEventListener('click', () => {
-        if (appState.runtime.isRunning && appState.settings.mode === 'voice') ensureMicStartedSync();
-        rateCurrentCard(1);
-      });
-
-      document.getElementById('btnRemember').addEventListener('click', () => {
-        if (appState.runtime.isRunning && appState.settings.mode === 'voice') ensureMicStartedSync();
-        rateCurrentCard(2);
-      });
-
-      document.getElementById('btnEasy').addEventListener('click', () => {
-        if (appState.runtime.isRunning && appState.settings.mode === 'voice') ensureMicStartedSync();
-        rateCurrentCard(3);
-      });
-
-      // Тап по диагностической плашке микрофона — принудительный синхронный рестарт микрофона в жесте пользователя
-      document.getElementById('micDiagnosticBox').addEventListener('click', () => {
-        if (appState.settings.mode !== 'voice') {
-          appState.settings.mode = 'voice';
-          saveSettings();
-          updateModeUI();
+      // Тап по живой панели микрофона — синхронный принудительный рестарт (iOS gesture rescue)
+      document.getElementById('voiceBar').addEventListener('click', () => {
+        if (settings.mode !== 'voice') {
+          switchMode('voice');
+          return;
         }
-        hideMicHint();
-        appState.runtime.lastMicError = '';
-        if (appState.runtime.recognition) {
-          try { appState.runtime.recognition.abort(); } catch (e) {}
-          appState.runtime.micAlive = false;
+        logEvent('Manual mic rescue tap');
+        ratingHandledForToken = -1;
+        if (isRunning && phase !== 'waiting_rating') {
+          flowToken += 1;
+          cancelTTS();
+          revealAnswerUI(true);
+          setPhase('waiting_rating', 'Жду оценку…');
         }
-        ensureMicStartedSync();
-        if (appState.runtime.isRunning && (appState.runtime.phase === 'back_wait' || appState.runtime.phase === 'front_wait')) {
-          appState.runtime.voiceWindowOpen = true;
-        }
-        refreshMicDiagnosticUI();
+        startFreshMic(flowToken, true);
         showToast('Микрофон перезапущен', 'info');
       });
 
-      document.getElementById('btnCheckUpdatesTop').addEventListener('click', () => syncRemoteDeck(true));
-      document.getElementById('btnCheckUpdatesModal').addEventListener('click', () => syncRemoteDeck(true));
+      // Синхронизация и настройки
+      document.getElementById('btnSyncTop').addEventListener('click', () => syncRemoteDeck(true));
+      document.getElementById('btnSyncModal').addEventListener('click', () => syncRemoteDeck(true));
 
-      const switchToAuto = (e) => {
-        if (e) e.stopPropagation();
-        appState.settings.mode = 'auto';
-        saveSettings();
-        stopMicCompletely();
-        hideMicHint();
-        updateModeUI();
-        refreshMicDiagnosticUI();
-        if (appState.runtime.isRunning) runCardCycle(appState.runtime.currentCard);
-      };
-
-      document.getElementById('modeAutoBtn').addEventListener('click', switchToAuto);
-      document.getElementById('btnQuickAuto').addEventListener('click', switchToAuto);
-
-      document.getElementById('modeVoiceBtn').addEventListener('click', () => {
-        appState.settings.mode = 'voice';
-        saveSettings();
-        updateModeUI();
-        if (appState.runtime.isRunning) {
-          ensureMicStartedSync();
-          runCardCycle(appState.runtime.currentCard);
-        } else {
-          refreshMicDiagnosticUI();
-        }
-      });
-
-      // Настройки
       document.getElementById('btnOpenSettings').addEventListener('click', () => {
-        syncSettingsModalUI();
-        openModal('settingsModal');
+        syncSettingsUI();
+        document.getElementById('settingsModal').classList.remove('hidden');
       });
-      document.getElementById('btnCloseSettings').addEventListener('click', () => closeModal('settingsModal'));
+      document.getElementById('btnCloseSettings').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.add('hidden');
+      });
       document.getElementById('settingsModal').addEventListener('click', (e) => {
-        if (e.target.id === 'settingsModal') closeModal('settingsModal');
+        if (e.target.id === 'settingsModal') e.target.classList.add('hidden');
       });
 
-      document.querySelectorAll('.rate-btn').forEach(btn => {
+      document.querySelectorAll('.rate-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          appState.settings.rate = parseFloat(btn.dataset.rate);
+          settings.rate = parseFloat(btn.dataset.rate);
           saveSettings();
-          syncSettingsModalUI();
+          syncSettingsUI();
         });
       });
 
-      document.getElementById('pauseSlider').addEventListener('input', (e) => {
-        appState.settings.pauseSec = parseFloat(e.target.value);
-        document.getElementById('pauseValueLabel').textContent = `${appState.settings.pauseSec} сек`;
+      document.getElementById('sliderRecall').addEventListener('input', (e) => {
+        settings.recallDelayMs = Math.round(parseFloat(e.target.value) * 1000);
         saveSettings();
+        syncSettingsUI();
       });
 
-      document.getElementById('postPauseSlider').addEventListener('input', (e) => {
-        appState.settings.postPauseSec = parseFloat(e.target.value);
-        document.getElementById('postPauseValueLabel').textContent = `${appState.settings.postPauseSec} сек`;
+      document.getElementById('sliderAutoNext').addEventListener('input', (e) => {
+        settings.autoNextDelayMs = Math.round(parseFloat(e.target.value) * 1000);
         saveSettings();
+        syncSettingsUI();
       });
 
-      document.getElementById('retentionSlider').addEventListener('input', (e) => {
-        appState.settings.retention = parseInt(e.target.value, 10);
-        document.getElementById('retentionValueLabel').textContent = `${appState.settings.retention}%`;
+      document.getElementById('btnKeepMicToggle').addEventListener('click', () => {
+        settings.keepMicDuringTTS = !settings.keepMicDuringTTS;
         saveSettings();
-        if (appState.runtime.currentCard) {
-          renderCard(appState.runtime.currentCard, !document.getElementById('cardBackArea').classList.contains('opacity-0'));
-        }
+        syncSettingsUI();
+        showToast(settings.keepMicDuringTTS ? 'Микрофон не отключается во время речи' : 'Чистый перезапуск микрофона после речи', 'info');
       });
 
-      document.getElementById('fileImportJson').addEventListener('change', (e) => {
-        handleJsonImport(e.target.files[0]);
+      document.getElementById('fileImportDeck').addEventListener('change', (e) => {
+        handleDeckImport(e.target.files[0]);
         e.target.value = '';
       });
-      document.getElementById('btnDownloadTemplate').addEventListener('click', downloadTemplateJson);
-      document.getElementById('btnLogout').addEventListener('click', lockApp);
+      document.getElementById('btnExportProgress').addEventListener('click', exportProgressFile);
+      document.getElementById('btnCopyLog').addEventListener('click', copyDiagnosticLog);
 
-      // Сброс
+      // Сброс прогресса и выход
       document.getElementById('btnAskReset').addEventListener('click', () => {
-        closeModal('settingsModal');
-        openModal('confirmResetModal');
+        document.getElementById('settingsModal').classList.add('hidden');
+        document.getElementById('resetModal').classList.remove('hidden');
       });
-      document.getElementById('btnCancelReset').addEventListener('click', () => closeModal('confirmResetModal'));
+      document.getElementById('btnCancelReset').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.add('hidden');
+      });
       document.getElementById('btnConfirmReset').addEventListener('click', () => {
         pauseSession();
-        appState.progress = {};
-        appState.stats = { date: new Date().toISOString().slice(0, 10), todayCount: 0 };
+        progressMap = {};
         saveProgress();
-        appState.runtime.currentCard = pickNextCard();
-        renderCard(appState.runtime.currentCard, false);
+        currentCard = pickNextCard();
+        renderCard(currentCard, false);
         updateStatsUI();
-        closeModal('confirmResetModal');
+        document.getElementById('resetModal').classList.add('hidden');
         showToast('Прогресс сброшен', 'info');
       });
 
-      // Горячие клавиши
+      document.getElementById('btnLogout').addEventListener('click', () => {
+        pauseSession();
+        localStorage.removeItem(STORAGE.AUTH);
+        document.getElementById('settingsModal').classList.add('hidden');
+        document.getElementById('accessInput').value = '';
+        checkAccessGate();
+      });
+
+      // Горячие клавиши для MacBook
       document.addEventListener('keydown', (e) => {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-        if (!document.getElementById('accessGate').classList.contains('hidden')) return;
-        if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
-        else if (e.key === '1') rateCurrentCard(1);
-        else if (e.key === '2') rateCurrentCard(2);
-        else if (e.key === '3') rateCurrentCard(3);
-        else if (e.key.toLowerCase() === 'r' || e.key.toLowerCase() === 'к') replayAnswerAudio();
+        if (e.target.tagName === 'INPUT' || !document.getElementById('accessGate').classList.contains('hidden')) return;
+        if (e.code === 'Space') { e.preventDefault(); isRunning ? pauseSession() : startSession(); }
+        else if (e.key === '1') rateCard(1);
+        else if (e.key === '2') rateCard(2);
+        else if (e.key === '3') rateCard(3);
+        else if (e.key.toLowerCase() === 'r' || e.key.toLowerCase() === 'к') replayAnswer();
       });
     }
 
     function initApp() {
-      loadLocalState();
+      loadLocalData();
       initVoices();
-      initSpeechRecognitionSingleton();
       bindEvents();
-      updateFullContextUI();
       updateModeUI();
+      updateFullContextUI();
       updateStatsUI();
-      appState.runtime.currentCard = pickNextCard();
-      renderCard(appState.runtime.currentCard, false);
-      refreshMicDiagnosticUI();
+      currentCard = pickNextCard();
+      renderCard(currentCard, false);
+      startMicWatchdog();
       checkAccessGate();
+      logEvent('App ready');
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
