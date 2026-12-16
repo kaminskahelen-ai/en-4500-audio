@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>English 4500 · Hands-Free v4.2</title>
+  <title>English 4500 · Hands-Free v4.3</title>
 
   <!-- Настройки PWA и полноэкранного режима для iPhone (iOS Home Screen) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,12 +26,13 @@
       --indigo-border: rgba(99, 102, 241, 0.42);
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.15);
-      --emerald-border: rgba(16, 185, 129, 0.4);
+      --emerald-border: rgba(16, 185, 129, 0.42);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.45);
       --rose: #f43f5e;
       --rose-soft: rgba(244, 63, 94, 0.15);
-      --rose-border: rgba(244, 63, 94, 0.4);
+      --rose-border: rgba(244, 63, 94, 0.42);
     }
 
     * {
@@ -90,11 +91,11 @@
     }
 
     .lock-logo {
-      width: 60px;
-      height: 60px;
+      width: 62px;
+      height: 62px;
       margin: 0 auto 14px;
       border-radius: 18px;
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      background: linear-gradient(135deg, #312e81, #6366f1);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -160,8 +161,8 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: calc(env(safe-area-inset-top, 12px) + 8px) 12px calc(env(safe-area-inset-bottom, 12px) + 12px);
+      gap: 9px;
+      padding: calc(env(safe-area-inset-top, 10px) + 8px) 12px calc(env(safe-area-inset-bottom, 10px) + 12px);
     }
 
     /* ШАПКА */
@@ -183,7 +184,7 @@
       width: 36px;
       height: 36px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #312e81, #4f46e5);
+      background: linear-gradient(135deg, #1e1b4b, #4f46e5);
       border: 1px solid var(--indigo-border);
       display: flex;
       align-items: center;
@@ -209,8 +210,8 @@
     }
 
     .ver-badge {
-      padding: 2px 6px;
-      border-radius: 7px;
+      padding: 2px 7px;
+      border-radius: 99px;
       background: var(--indigo-soft);
       border: 1px solid var(--indigo-border);
       color: #a5b4fc;
@@ -230,7 +231,7 @@
     .topbar-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -243,7 +244,7 @@
     }
 
     .mode-btn {
-      padding: 6px 9px;
+      padding: 6px 8px;
       border-radius: 9px;
       font-size: 11.5px;
       font-weight: 700;
@@ -305,11 +306,46 @@
       white-space: nowrap;
     }
 
+    /* БАННЕР ТЕСТА МИКРОФОНА НА ГЛАВНОМ ЭКРАНЕ */
+    .mic-test-banner {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--indigo-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .mic-test-banner.ok {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+      color: #a7f3d0;
+    }
+
+    .mic-test-banner.warn {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: #fde68a;
+    }
+
+    .mic-test-close {
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
     /* ПАНЕЛЬ «ВЕСЬ КОНТЕКСТ» */
     .context-bar {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 16px;
+      padding: 9px 12px;
+      border-radius: 15px;
       background: var(--card);
       border: 1px solid var(--border);
       display: flex;
@@ -332,8 +368,8 @@
     }
 
     .context-ico {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
       background: var(--surface);
       display: flex;
@@ -343,10 +379,7 @@
       flex-shrink: 0;
     }
 
-    .context-title {
-      font-size: 13px;
-      font-weight: 800;
-    }
+    .context-title { font-size: 13px; font-weight: 800; }
 
     .context-desc {
       font-size: 11px;
@@ -411,7 +444,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 7px 4px;
+      padding: 6px 4px;
       text-align: center;
     }
 
@@ -430,8 +463,8 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 14px;
-      min-height: 310px;
+      padding: 13px;
+      min-height: 300px;
     }
 
     .card-head {
@@ -439,7 +472,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       border-bottom: 1px solid rgba(37, 44, 61, 0.7);
     }
 
@@ -474,6 +507,7 @@
       height: 8px;
       border-radius: 50%;
       background: #64748b;
+      flex-shrink: 0;
     }
 
     .dot.speaking { background: var(--indigo); box-shadow: 0 0 8px var(--indigo); }
@@ -485,8 +519,8 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 14px 2px;
-      gap: 12px;
+      padding: 12px 2px;
+      gap: 10px;
     }
 
     .word-front { text-align: center; }
@@ -509,7 +543,7 @@
     }
 
     .word-forms-hint {
-      margin-top: 8px;
+      margin-top: 7px;
       font-size: 12.5px;
       color: #94a3b8;
     }
@@ -523,7 +557,7 @@
     .answer-box {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       margin-top: 4px;
     }
 
@@ -531,14 +565,14 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       transition: border-color 0.18s, background 0.18s;
     }
 
     .ans-section.active-speak,
     .word-main.active-speak {
       border-color: var(--indigo);
-      background: rgba(99, 102, 241, 0.18);
+      background: rgba(99, 102, 241, 0.2);
     }
 
     .ans-label {
@@ -550,61 +584,38 @@
       margin-bottom: 4px;
     }
 
-    .ans-ru {
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .ans-forms {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #c7d2fe;
-    }
+    .ans-ru { font-size: 18px; font-weight: 800; color: #fff; }
+    .ans-forms { font-size: 13.5px; font-weight: 700; color: #c7d2fe; }
 
     .phrase-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .phrase-item {
-      padding: 5px 8px;
+      padding: 4px 8px;
       border-radius: 9px;
       font-size: 13px;
       line-height: 1.35;
       transition: background 0.15s;
     }
 
-    .phrase-item.active-speak {
-      background: rgba(99, 102, 241, 0.24);
-    }
-
+    .phrase-item.active-speak { background: rgba(99, 102, 241, 0.26); }
     .phrase-en { font-weight: 700; color: #f8fafc; }
     .phrase-ru { color: var(--muted); }
 
-    .ex-en {
-      font-size: 14px;
-      font-weight: 700;
-      color: #f8fafc;
-      line-height: 1.35;
-    }
+    .ex-en { font-size: 14px; font-weight: 700; color: #f8fafc; line-height: 1.35; }
+    .ex-ru { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
 
-    .ex-ru {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.35;
-    }
-
-    /* СТРОКА МИКРОФОНА ВНУТРИ КАРТОЧКИ */
+    /* СТРОКА МИКРОФОНА / СТАТУСА ВНУТРИ КАРТОЧКИ */
     .mic-bar {
       margin-top: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: 6px;
+      padding: 7px 9px;
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -613,21 +624,22 @@
 
     .mic-bar.listening {
       border-color: var(--emerald-border);
-      background: rgba(16, 185, 129, 0.08);
+      background: rgba(16, 185, 129, 0.09);
     }
 
     .mic-bar.heard-ok {
       border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.26);
+      background: rgba(16, 185, 129, 0.28);
     }
 
     .mic-status-btn {
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       text-align: left;
       min-width: 0;
+      padding: 3px 2px;
     }
 
     .mic-text {
@@ -639,15 +651,27 @@
       text-overflow: ellipsis;
     }
 
-    .btn-quick-ans {
-      padding: 6px 12px;
-      border-radius: 10px;
+    .mic-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini {
+      padding: 6px 9px;
+      border-radius: 9px;
       background: var(--card);
       border: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #e2e8f0;
-      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .btn-mini.test {
+      border-color: var(--indigo-border);
+      color: #c7d2fe;
     }
 
     /* ПАНЕЛЬ СТАРТ / ПАУЗА / ПОВТОР */
@@ -677,7 +701,7 @@
     }
 
     .btn-repeat {
-      padding: 13px 16px;
+      padding: 13px 15px;
       border-radius: 16px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -735,7 +759,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(5, 7, 11, 0.78);
+      background: rgba(5, 7, 11, 0.8);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -745,7 +769,7 @@
     .modal-sheet {
       width: 100%;
       max-width: 500px;
-      max-height: 88dvh;
+      max-height: 90dvh;
       overflow-y: auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -753,7 +777,7 @@
       padding: 18px 16px calc(env(safe-area-inset-bottom, 12px) + 16px);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .modal-head {
@@ -775,7 +799,7 @@
 
     .btn-force-update {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-radius: 15px;
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(16, 185, 129, 0.18));
       border: 1px solid var(--indigo-border);
@@ -788,6 +812,28 @@
 
     .btn-force-title { font-size: 13.5px; font-weight: 800; color: #fff; }
     .btn-force-sub { font-size: 11px; color: #a7f3d0; margin-top: 2px; }
+
+    .btn-mic-test-big {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .test-output-box {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #090b10;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
 
     .setting-group {
       display: flex;
@@ -805,6 +851,7 @@
       justify-content: space-between;
       font-size: 12.5px;
       font-weight: 700;
+      gap: 8px;
     }
 
     .setting-val { color: #a5b4fc; font-weight: 800; }
@@ -827,7 +874,7 @@
 
     .progress-area {
       width: 100%;
-      min-height: 70px;
+      min-height: 68px;
       background: #090b10;
       border: 1px solid var(--border);
       border-radius: 11px;
@@ -846,18 +893,18 @@
     }
 
     .btn-sec {
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 9px 11px;
+      border-radius: 11px;
       background: var(--card);
       border: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       text-align: center;
     }
 
     .btn-danger {
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--rose-soft);
       border: 1px solid var(--rose-border);
       color: #fda4af;
@@ -866,7 +913,7 @@
     }
 
     .log-box {
-      max-height: 150px;
+      max-height: 170px;
       overflow-y: auto;
       background: #090b10;
       border: 1px solid var(--border);
@@ -913,7 +960,7 @@
     }
 
     .toast.success { border-color: var(--emerald-border); }
-    .toast.warn { border-color: rgba(245, 158, 11, 0.5); }
+    .toast.warn { border-color: var(--amber-border); }
     .toast.error { border-color: var(--rose-border); }
 
     .toast-btn {
@@ -933,8 +980,8 @@
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
       <div class="lock-logo">EN</div>
-      <div class="lock-title">English 4500 <span class="ver-badge">v4.2</span></div>
-      <div class="lock-sub">Аудио-тренажёр Hands-Free · введите код доступа</div>
+      <div class="lock-title">English 4500 <span class="ver-badge">v4.3</span></div>
+      <div class="lock-sub">Аудио-тренажёр Hands-Free · введите пароль</div>
       <input id="lockInput" class="lock-input" type="password" placeholder="Пароль" autocomplete="current-password" />
       <div id="lockError" class="lock-error"></div>
       <button id="btnUnlock" type="button" class="btn-primary">Войти</button>
@@ -950,9 +997,9 @@
         <div class="brand-info">
           <div class="brand-title-row">
             <span class="brand-name">English 4500</span>
-            <span id="appVersionBadge" class="ver-badge">v4.2</span>
+            <span id="appVersionBadge" class="ver-badge">v4.3</span>
           </div>
-          <div id="deckSubtitle" class="brand-sub">Встроенная колода · 30 слов</div>
+          <div id="deckSubtitle" class="brand-sub">Демо v1 · 30 слов</div>
         </div>
       </div>
 
@@ -981,6 +1028,12 @@
     <div id="updateBanner" class="update-banner hidden">
       <div id="updateBannerText" class="update-banner-text">Доступна новая версия программы</div>
       <button id="btnBannerUpdate" type="button" class="update-banner-btn">Обновить</button>
+    </div>
+
+    <!-- БАННЕР ИЗОЛИРОВАННОГО ТЕСТА МИКРОФОНА -->
+    <div id="micTestBanner" class="mic-test-banner hidden">
+      <div id="micTestBannerText">Слушаю... скажите «Легко»</div>
+      <button id="btnCloseMicTestBanner" type="button" class="mic-test-close">✕</button>
     </div>
 
     <!-- ПЕРЕКЛЮЧАТЕЛЬ «ВЕСЬ КОНТЕКСТ» -->
@@ -1069,11 +1122,14 @@
 
       <!-- СТРОКА МИКРОФОНА / СТАТУСА -->
       <div id="micBar" class="mic-bar">
-        <button id="btnMicRestart" type="button" class="mic-status-btn" title="Нажмите, чтобы перезапустить микрофон">
+        <button id="btnMicWake" type="button" class="mic-status-btn" title="Нажмите, чтобы разбудить микрофон">
           <span id="micDot" class="dot"></span>
           <span id="micText" class="mic-text">Нажмите «Старт» для начала</span>
         </button>
-        <button id="btnQuickAnswer" type="button" class="btn-quick-ans">Ответ</button>
+        <div class="mic-actions">
+          <button id="btnQuickAnswer" type="button" class="btn-mini">Ответ</button>
+          <button id="btnQuickTestMic" type="button" class="btn-mini test">Тест 🎤</button>
+        </div>
       </div>
     </section>
 
@@ -1087,15 +1143,15 @@
     <div class="rating-row">
       <button id="btnRateAgain" type="button" class="rate-btn again">
         <span class="rate-title">Забыл</span>
-        <span id="subAgain" class="rate-sub">1 мин · [1]</span>
+        <span id="subAgain" class="rate-sub">1 мин</span>
       </button>
       <button id="btnRateGood" type="button" class="rate-btn good">
         <span class="rate-title">Помню</span>
-        <span id="subGood" class="rate-sub">1 дн · [2]</span>
+        <span id="subGood" class="rate-sub">1 дн</span>
       </button>
       <button id="btnRateEasy" type="button" class="rate-btn easy">
         <span class="rate-title">Легко</span>
-        <span id="subEasy" class="rate-sub">4 дн · [3]</span>
+        <span id="subEasy" class="rate-sub">4 дн</span>
       </button>
     </div>
   </main>
@@ -1104,61 +1160,62 @@
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">Настройки · v4.2</div>
+        <div class="modal-title">Настройки · v4.3</div>
         <button id="btnCloseSettings" type="button" class="close-btn">✕</button>
       </div>
 
       <button id="btnForceUpdate" type="button" class="btn-force-update">
         <div>
           <div class="btn-force-title">Принудительно обновить программу</div>
-          <div class="btn-force-sub">Очистит кэш iOS · Прогресс и пароль сохранятся</div>
+          <div class="btn-force-sub">Очистит кэш · Прогресс и пароль сохранятся</div>
         </div>
-        <span class="ver-badge">v4.2</span>
+        <span class="ver-badge">v4.3</span>
       </button>
 
+      <!-- ИЗОЛИРОВАННЫЙ ТЕСТ МИКРОФОНА -->
       <div class="setting-group">
-        <div class="setting-row">
-          <span>Скорость EN диктора</span>
-          <span id="lblEnRate" class="setting-val">0.95×</span>
-        </div>
-        <input id="slEnRate" type="range" min="0.65" max="1.35" step="0.05" value="0.95" />
-
-        <div class="setting-row" style="margin-top:6px;">
-          <span>Скорость RU диктора</span>
-          <span id="lblRuRate" class="setting-val">1.05×</span>
-        </div>
-        <input id="slRuRate" type="range" min="0.75" max="1.45" step="0.05" value="1.05" />
+        <button id="btnSettingsTestMic" type="button" class="btn-mic-test-big">🎤 Тест микрофона (без диктора)</button>
+        <div id="settingsTestOutput" class="test-output-box">Нажмите кнопку выше и скажите «Легко» (проверка чистого микрофона без TTS).</div>
       </div>
 
+      <!-- СЛАЙДЕРЫ -->
       <div class="setting-group">
         <div class="setting-row">
-          <span>Пауза перед ответом</span>
-          <span id="lblPauseAns" class="setting-val">2.5 с</span>
+          <span>Скорость речи</span>
+          <span id="lblSpeechRate" class="setting-val">0.95×</span>
         </div>
-        <input id="slPauseAns" type="range" min="0.8" max="6.0" step="0.2" value="2.5" />
+        <input id="slSpeechRate" type="range" min="0.7" max="1.3" step="0.05" value="0.95" />
 
         <div class="setting-row" style="margin-top:6px;">
-          <span>Пауза между карточками (Авто)</span>
-          <span id="lblPauseNext" class="setting-val">1.8 с</span>
+          <span>Пауза на размышление</span>
+          <span id="lblPauseThink" class="setting-val">2.5 сек</span>
         </div>
-        <input id="slPauseNext" type="range" min="0.8" max="5.0" step="0.2" value="1.8" />
+        <input id="slPauseThink" type="range" min="1.0" max="6.0" step="0.2" value="2.5" />
+
+        <div class="setting-row" style="margin-top:6px;">
+          <span>Пауза в Авто-потоке</span>
+          <span id="lblPauseAuto" class="setting-val">1.8 сек</span>
+        </div>
+        <input id="slPauseAuto" type="range" min="0.8" max="4.0" step="0.2" value="1.8" />
       </div>
 
+      <!-- ЭКСПЕРИМЕНТАЛЬНЫЙ ТУМБЛЕР -->
       <div class="setting-group">
-        <button id="btnToggleStopMicTts" type="button" class="toggle-btn">
+        <button id="btnToggleKeepMic" type="button" class="toggle-btn">
           <div>
-            <div style="font-size:12.5px;font-weight:700;">Закрывать микрофон во время речи диктора</div>
-            <div id="lblStopMicDesc" class="toggle-sub">ВЫКЛ · единая живая сессия iOS Safari</div>
+            <div style="font-size:12.5px;font-weight:700;">Не отключать микрофон во время речи</div>
+            <div id="lblKeepMicDesc" class="toggle-sub">ВЫКЛ (рекомендуется для iOS Safari — строгая очередь)</div>
           </div>
-          <span id="pillStopMic" class="pill-state">ВЫКЛ</span>
+          <span id="pillKeepMic" class="pill-state">ВЫКЛ</span>
         </button>
       </div>
 
+      <!-- ЭКСПОРТ / ИМПОРТ ПРОГРЕССА -->
       <div class="setting-group">
         <div class="setting-row">
-          <span>Резервная копия прогресса (JSON)</span>
+          <span>Резервная копия прогресса FSRS (JSON)</span>
         </div>
-        <textarea id="progressTextarea" class="progress-area" placeholder="Нажмите «Экспорт» или вставьте сюда JSON и нажмите «Импорт»"></textarea>
+        <textarea id="progressTextarea" class="progress-area" placeholder="Нажмите «Экспорт» или вставьте JSON и нажмите «Импорт»"></textarea>
         <div class="btn-row-2">
           <button id="btnExportProgress" type="button" class="btn-sec">Экспорт (копировать)</button>
           <button id="btnImportProgress" type="button" class="btn-sec">Импорт JSON</button>
@@ -1166,10 +1223,14 @@
         <button id="btnResetProgress" type="button" class="btn-danger">Сбросить прогресс</button>
       </div>
 
+      <!-- ДИАГНОСТИЧЕСКИЙ ЛОГ -->
       <div class="setting-group">
         <div class="setting-row">
-          <span>Диагностический мини-лог (20 событий)</span>
-          <button id="btnCopyLog" type="button" class="btn-sec" style="padding:4px 9px;font-size:11px;">Скопировать лог</button>
+          <span>Диагностический лог (30 событий)</span>
+          <div style="display:flex;gap:6px;">
+            <button id="btnCopyLog" type="button" class="btn-sec" style="padding:4px 8px;font-size:11px;">Скопировать лог</button>
+            <button id="btnClearLog" type="button" class="btn-sec" style="padding:4px 8px;font-size:11px;">Очистить</button>
+          </div>
         </div>
         <div id="logBox" class="log-box">Инициализация...</div>
       </div>
@@ -1180,12 +1241,12 @@
     (function () {
       'use strict';
 
-      const APP_VERSION = 'v4.2';
+      const APP_VERSION = '4.3';
       const ACCESS_PASSWORD = 'english2026';
 
       const LS = {
-        AUTH: 'en4500_auth_ok',
-        SETTINGS: 'en4500_settings_v42',
+        AUTH: 'en4500_auth',
+        SETTINGS: 'en4500_settings_v43',
         PROGRESS: 'en4500_fsrs_progress',
         DECK: 'en4500_custom_deck',
         DECK_META: 'en4500_deck_meta'
@@ -1193,68 +1254,68 @@
 
       // ВСТРОЕННАЯ ДЕМО-КОЛОДА: 30 ВЫСОКОЧАСТОТНЫХ АНГЛИЙСКИХ ГЛАГОЛОВ
       const DEMO_DECK = [
-        { id: 1, rank: 1, word: 'be', ipa: '/biː/', pos: 'verb', level: 'A1', forms: ['was/were', 'been'], ru: 'быть, находиться, являться', phrases: [{ en: 'be able to', ru: 'быть способным' }, { en: 'be about to', ru: 'собираться что-то сделать' }, { en: 'be up to', ru: 'замышлять, зависеть от' }], example: { en: 'Everything is going to be fine.', ru: 'Всё будет хорошо.' } },
-        { id: 2, rank: 2, word: 'have', ipa: '/hæv/', pos: 'verb', level: 'A1', forms: ['had', 'had'], ru: 'иметь, обладать, приходиться', phrases: [{ en: 'have to', ru: 'быть должным, приходиться' }, { en: 'have a look', ru: 'взглянуть' }, { en: 'have in mind', ru: 'иметь в виду' }], example: { en: 'I have a meeting at three.', ru: 'У меня встреча в три часа.' } },
-        { id: 3, rank: 3, word: 'do', ipa: '/duː/', pos: 'verb', level: 'A1', forms: ['did', 'done'], ru: 'делать, выполнять', phrases: [{ en: 'do well', ru: 'преуспевать' }, { en: 'do without', ru: 'обходиться без' }, { en: 'do a favor', ru: 'оказать услугу' }], example: { en: 'What do you do for a living?', ru: 'Чем вы зарабатываете на жизнь?' } },
-        { id: 4, rank: 4, word: 'say', ipa: '/seɪ/', pos: 'verb', level: 'A1', forms: ['said', 'said'], ru: 'говорить, сказать', phrases: [{ en: 'say again', ru: 'повторить' }, { en: 'that is to say', ru: 'то есть' }, { en: 'needless to say', ru: 'само собой разумеется' }], example: { en: 'She said she would call back.', ru: 'Она сказала, что перезвонит.' } },
-        { id: 5, rank: 5, word: 'go', ipa: '/ɡoʊ/', pos: 'verb', level: 'A1', forms: ['went', 'gone'], ru: 'идти, ехать, уходить', phrases: [{ en: 'go on', ru: 'продолжать' }, { en: 'go through', ru: 'пережить, пройти через' }, { en: 'go out', ru: 'выходить в свет' }], example: { en: 'We need to go before it gets dark.', ru: 'Нам нужно идти, пока не стемнело.' } },
-        { id: 6, rank: 6, word: 'get', ipa: '/ɡɛt/', pos: 'verb', level: 'A1', forms: ['got', 'gotten/got'], ru: 'получать, становиться, добираться', phrases: [{ en: 'get up', ru: 'вставать' }, { en: 'get along', ru: 'ладить' }, { en: 'get over', ru: 'преодолеть' }], example: { en: 'Did you get my message?', ru: 'Ты получил моё сообщение?' } },
-        { id: 7, rank: 7, word: 'make', ipa: '/meɪk/', pos: 'verb', level: 'A1', forms: ['made', 'made'], ru: 'делать, создавать, заставлять', phrases: [{ en: 'make up', ru: 'придумать, помириться' }, { en: 'make sense', ru: 'иметь смысл' }, { en: 'make sure', ru: 'убедиться' }], example: { en: 'Please make sure the door is locked.', ru: 'Пожалуйста, убедись, что дверь заперта.' } },
-        { id: 8, rank: 8, word: 'know', ipa: '/noʊ/', pos: 'verb', level: 'A1', forms: ['knew', 'known'], ru: 'знать, быть знакомым', phrases: [{ en: 'get to know', ru: 'узнать поближе' }, { en: 'as far as I know', ru: 'насколько я знаю' }, { en: 'know by heart', ru: 'знать наизусть' }], example: { en: 'I know exactly what you mean.', ru: 'Я точно знаю, что ты имеешь в виду.' } },
-        { id: 9, rank: 9, word: 'think', ipa: '/θɪŋk/', pos: 'verb', level: 'A1', forms: ['thought', 'thought'], ru: 'думать, полагать, считать', phrases: [{ en: 'think over', ru: 'обдумать' }, { en: 'think about', ru: 'думать о' }, { en: 'think twice', ru: 'хорошенько подумать' }], example: { en: 'Let me think about it for a day.', ru: 'Дай мне подумать об этом один день.' } },
-        { id: 10, rank: 10, word: 'take', ipa: '/teɪk/', pos: 'verb', level: 'A1', forms: ['took', 'taken'], ru: 'брать, занимать (время), принимать', phrases: [{ en: 'take off', ru: 'взлетать, снимать одежду' }, { en: 'take care of', ru: 'заботиться о' }, { en: 'take place', ru: 'происходить' }], example: { en: 'It will take about twenty minutes.', ru: 'Это займёт около двадцати минут.' } },
-        { id: 11, rank: 11, word: 'see', ipa: '/siː/', pos: 'verb', level: 'A1', forms: ['saw', 'seen'], ru: 'видеть, понимать, встречаться', phrases: [{ en: 'see off', ru: 'провожать' }, { en: 'see through', ru: 'видеть насквозь' }, { en: 'wait and see', ru: 'поживём — увидим' }], example: { en: 'I see your point now.', ru: 'Теперь я понимаю твою точку зрения.' } },
-        { id: 12, rank: 12, word: 'come', ipa: '/kʌm/', pos: 'verb', level: 'A1', forms: ['came', 'come'], ru: 'приходить, приезжать', phrases: [{ en: 'come across', ru: 'наткнуться на' }, { en: 'come up with', ru: 'придумать идею' }, { en: 'come back', ru: 'вернуться' }], example: { en: 'She came up with a brilliant plan.', ru: 'Она придумала блестящий план.' } },
-        { id: 13, rank: 13, word: 'want', ipa: '/wɑːnt/', pos: 'verb', level: 'A1', forms: ['wanted', 'wanted'], ru: 'хотеть, желать', phrases: [{ en: 'want back', ru: 'хотеть вернуть' }, { en: 'want in', ru: 'хотеть участвовать' }], example: { en: 'Do you want to grab some coffee?', ru: 'Хочешь взять кофе?' } },
-        { id: 14, rank: 14, word: 'look', ipa: '/lʊk/', pos: 'verb', level: 'A1', forms: ['looked', 'looked'], ru: 'смотреть, выглядеть', phrases: [{ en: 'look for', ru: 'искать' }, { en: 'look forward to', ru: 'ждать с нетерпением' }, { en: 'look after', ru: 'присматривать за' }], example: { en: 'I am looking forward to our trip.', ru: 'Я с нетерпением жду нашу поездку.' } },
-        { id: 15, rank: 15, word: 'use', ipa: '/juːz/', pos: 'verb', level: 'A1', forms: ['used', 'used'], ru: 'использовать, применять', phrases: [{ en: 'use up', ru: 'израсходовать' }, { en: 'be used to', ru: 'привыкнуть к' }], example: { en: 'You can use my laptop if you need.', ru: 'Ты можешь воспользоваться моим ноутбуком, если нужно.' } },
-        { id: 16, rank: 16, word: 'find', ipa: '/faɪnd/', pos: 'verb', level: 'A1', forms: ['found', 'found'], ru: 'находить, обнаруживать', phrases: [{ en: 'find out', ru: 'выяснить, узнать' }, { en: 'find fault', ru: 'придираться' }], example: { en: 'We need to find out what happened.', ru: 'Нам нужно выяснить, что произошло.' } },
-        { id: 17, rank: 17, word: 'give', ipa: '/ɡɪv/', pos: 'verb', level: 'A1', forms: ['gave', 'given'], ru: 'давать, дарить, отдавать', phrases: [{ en: 'give up', ru: 'сдаваться, бросить' }, { en: 'give in', ru: 'уступить' }, { en: 'give away', ru: 'отдать даром, выдать' }], example: { en: 'Never give up on your goals.', ru: 'Никогда не отказывайся от своих целей.' } },
-        { id: 18, rank: 18, word: 'tell', ipa: '/tɛl/', pos: 'verb', level: 'A1', forms: ['told', 'told'], ru: 'рассказывать, говорить кому-то', phrases: [{ en: 'tell apart', ru: 'различать' }, { en: 'tell the truth', ru: 'говорить правду' }], example: { en: 'Can you tell me the way to the station?', ru: 'Не подскажете дорогу к вокзалу?' } },
-        { id: 19, rank: 19, word: 'work', ipa: '/wɜːrk/', pos: 'verb', level: 'A1', forms: ['worked', 'worked'], ru: 'работать, действовать', phrases: [{ en: 'work out', ru: 'тренироваться, сработать' }, { en: 'work on', ru: 'работать над' }], example: { en: 'I hope everything works out for you.', ru: 'Надеюсь, у тебя всё сложится удачно.' } },
-        { id: 20, rank: 20, word: 'call', ipa: '/kɔːl/', pos: 'verb', level: 'A1', forms: ['called', 'called'], ru: 'звонить, называть, звать', phrases: [{ en: 'call off', ru: 'отменить' }, { en: 'call back', ru: 'перезвонить' }, { en: 'call for', ru: 'требовать' }], example: { en: 'They had to call off the concert.', ru: 'Им пришлось отменить концерт.' } },
-        { id: 21, rank: 21, word: 'try', ipa: '/traɪ/', pos: 'verb', level: 'A1', forms: ['tried', 'tried'], ru: 'пытаться, пробовать', phrases: [{ en: 'try on', ru: 'примерять' }, { en: 'try out', ru: 'испытать, протестировать' }], example: { en: 'Let us try a different approach.', ru: 'Давай попробуем другой подход.' } },
-        { id: 22, rank: 22, word: 'ask', ipa: '/æsk/', pos: 'verb', level: 'A1', forms: ['asked', 'asked'], ru: 'спрашивать, просить', phrases: [{ en: 'ask for', ru: 'просить о' }, { en: 'ask out', ru: 'пригласить на свидание' }], example: { en: 'Do not hesitate to ask for help.', ru: 'Не стесняйся просить о помощи.' } },
-        { id: 23, rank: 23, word: 'need', ipa: '/niːd/', pos: 'verb', level: 'A1', forms: ['needed', 'needed'], ru: 'нуждаться, требоваться', phrases: [{ en: 'in need of', ru: 'нуждающийся в' }, { en: 'no need to', ru: 'нет необходимости' }], example: { en: 'We need more time to finish.', ru: 'Нам нужно больше времени, чтобы закончить.' } },
-        { id: 24, rank: 24, word: 'feel', ipa: '/fiːl/', pos: 'verb', level: 'A1', forms: ['felt', 'felt'], ru: 'чувствовать, ощущать', phrases: [{ en: 'feel like', ru: 'быть в настроении, хотеть' }, { en: 'feel free', ru: 'не стесняйся' }], example: { en: 'I feel much better today.', ru: 'Сегодня я чувствую себя намного лучше.' } },
-        { id: 25, rank: 25, word: 'become', ipa: '/bɪˈkʌm/', pos: 'verb', level: 'A2', forms: ['became', 'become'], ru: 'становиться, делаться', phrases: [{ en: 'become of', ru: 'случиться с' }, { en: 'become aware', ru: 'осознать' }], example: { en: 'It quickly became clear what to do.', ru: 'Быстро стало ясно, что делать.' } },
-        { id: 26, rank: 26, word: 'let', ipa: '/lɛt/', pos: 'verb', level: 'A2', forms: ['let', 'let'], ru: 'позволять, разрешать, пускать', phrases: [{ en: 'let down', ru: 'подвести' }, { en: 'let go', ru: 'отпустить' }, { en: 'let know', ru: 'дать знать' }], example: { en: 'Let me know when you arrive.', ru: 'Дай мне знать, когда приедешь.' } },
-        { id: 27, rank: 27, word: 'put', ipa: '/pʊt/', pos: 'verb', level: 'A1', forms: ['put', 'put'], ru: 'класть, ставить, помещать', phrases: [{ en: 'put off', ru: 'откладывать' }, { en: 'put up with', ru: 'мириться с' }, { en: 'put on', ru: 'надевать' }], example: { en: 'Never put off until tomorrow.', ru: 'Никогда не откладывай на завтра.' } },
-        { id: 28, rank: 28, word: 'mean', ipa: '/miːn/', pos: 'verb', level: 'A2', forms: ['meant', 'meant'], ru: 'значить, иметь в виду, намереваться', phrases: [{ en: 'mean to', ru: 'намереваться' }, { en: 'be meant to', ru: 'предназначаться' }], example: { en: 'What does this phrase mean?', ru: 'Что означает эта фраза?' } },
-        { id: 29, rank: 29, word: 'keep', ipa: '/kiːp/', pos: 'verb', level: 'A2', forms: ['kept', 'kept'], ru: 'держать, хранить, продолжать', phrases: [{ en: 'keep up', ru: 'не отставать' }, { en: 'keep in touch', ru: 'поддерживать связь' }, { en: 'keep going', ru: 'продолжать идти' }], example: { en: 'Keep going, you are doing great.', ru: 'Продолжай, у тебя отлично получается.' } },
-        { id: 30, rank: 30, word: 'leave', ipa: '/liːv/', pos: 'verb', level: 'A1', forms: ['left', 'left'], ru: 'уходить, уезжать, оставлять', phrases: [{ en: 'leave out', ru: 'пропустить, исключить' }, { en: 'leave behind', ru: 'оставить позади' }], example: { en: 'The train leaves in five minutes.', ru: 'Поезд отправляется через пять минут.' } }
+        { id: 1, rank: 1, word: 'be', ipa: '/biː/', pos: 'verb', cefr: 'A1', forms: ['was/were', 'been'], ru: 'быть, находиться, являться', collocations: [{ en: 'be able to', ru: 'быть способным' }, { en: 'be about to', ru: 'собираться сделать' }, { en: 'be up to', ru: 'зависеть от, замышлять' }], example: 'Everything is going to be fine.', exampleRu: 'Всё будет хорошо.' },
+        { id: 2, rank: 2, word: 'have', ipa: '/hæv/', pos: 'verb', cefr: 'A1', forms: ['had', 'had'], ru: 'иметь, обладать, приходиться', collocations: [{ en: 'have to', ru: 'быть должным' }, { en: 'have a look', ru: 'взглянуть' }, { en: 'have in mind', ru: 'иметь в виду' }], example: 'I have a meeting at three.', exampleRu: 'У меня встреча в три часа.' },
+        { id: 3, rank: 3, word: 'do', ipa: '/duː/', pos: 'verb', cefr: 'A1', forms: ['did', 'done'], ru: 'делать, выполнять', collocations: [{ en: 'do well', ru: 'преуспевать' }, { en: 'do without', ru: 'обходиться без' }, { en: 'do a favor', ru: 'оказать услугу' }], example: 'What do you do for a living?', exampleRu: 'Чем вы зарабатываете на жизнь?' },
+        { id: 4, rank: 4, word: 'say', ipa: '/seɪ/', pos: 'verb', cefr: 'A1', forms: ['said', 'said'], ru: 'говорить, сказать', collocations: [{ en: 'say again', ru: 'повторить' }, { en: 'that is to say', ru: 'то есть' }, { en: 'needless to say', ru: 'само собой разумеется' }], example: 'She said she would call back.', exampleRu: 'Она сказала, что перезвонит.' },
+        { id: 5, rank: 5, word: 'get', ipa: '/ɡɛt/', pos: 'verb', cefr: 'A1', forms: ['got', 'gotten/got'], ru: 'получать, становиться, добираться', collocations: [{ en: 'get up', ru: 'вставать' }, { en: 'get along', ru: 'ладить' }, { en: 'get over', ru: 'преодолеть' }], example: 'Did you get my message?', exampleRu: 'Ты получил моё сообщение?' },
+        { id: 6, rank: 6, word: 'make', ipa: '/meɪk/', pos: 'verb', cefr: 'A1', forms: ['made', 'made'], ru: 'делать, создавать, заставлять', collocations: [{ en: 'make up', ru: 'придумать, помириться' }, { en: 'make sense', ru: 'иметь смысл' }, { en: 'make sure', ru: 'убедиться' }], example: 'Please make sure the door is locked.', exampleRu: 'Пожалуйста, убедись, что дверь заперта.' },
+        { id: 7, rank: 7, word: 'go', ipa: '/ɡoʊ/', pos: 'verb', cefr: 'A1', forms: ['went', 'gone'], ru: 'идти, ехать, уходить', collocations: [{ en: 'go on', ru: 'продолжать' }, { en: 'go through', ru: 'пережить, пройти через' }, { en: 'go out', ru: 'выходить в свет' }], example: 'We need to go before it gets dark.', exampleRu: 'Нам нужно идти, пока не стемнело.' },
+        { id: 8, rank: 8, word: 'know', ipa: '/noʊ/', pos: 'verb', cefr: 'A1', forms: ['knew', 'known'], ru: 'знать, быть знакомым', collocations: [{ en: 'get to know', ru: 'узнать поближе' }, { en: 'as far as I know', ru: 'насколько я знаю' }, { en: 'know by heart', ru: 'знать наизусть' }], example: 'I know exactly what you mean.', exampleRu: 'Я точно знаю, что ты имеешь в виду.' },
+        { id: 9, rank: 9, word: 'take', ipa: '/teɪk/', pos: 'verb', cefr: 'A1', forms: ['took', 'taken'], ru: 'брать, занимать (время), принимать', collocations: [{ en: 'take off', ru: 'взлетать, снимать' }, { en: 'take care of', ru: 'заботиться о' }, { en: 'take place', ru: 'происходить' }], example: 'It will take about twenty minutes.', exampleRu: 'Это займёт около двадцати минут.' },
+        { id: 10, rank: 10, word: 'see', ipa: '/siː/', pos: 'verb', cefr: 'A1', forms: ['saw', 'seen'], ru: 'видеть, понимать, встречаться', collocations: [{ en: 'see off', ru: 'провожать' }, { en: 'see through', ru: 'видеть насквозь' }, { en: 'wait and see', ru: 'поживём — увидим' }], example: 'I see your point now.', exampleRu: 'Теперь я понимаю твою точку зрения.' },
+        { id: 11, rank: 11, word: 'come', ipa: '/kʌm/', pos: 'verb', cefr: 'A1', forms: ['came', 'come'], ru: 'приходить, приезжать', collocations: [{ en: 'come across', ru: 'наткнуться на' }, { en: 'come up with', ru: 'придумать идею' }, { en: 'come back', ru: 'вернуться' }], example: 'She came up with a brilliant plan.', exampleRu: 'Она придумала блестящий план.' },
+        { id: 12, rank: 12, word: 'think', ipa: '/θɪŋk/', pos: 'verb', cefr: 'A1', forms: ['thought', 'thought'], ru: 'думать, полагать, считать', collocations: [{ en: 'think over', ru: 'обдумать' }, { en: 'think about', ru: 'думать о' }, { en: 'think twice', ru: 'хорошенько подумать' }], example: 'Let me think about it for a day.', exampleRu: 'Дай мне подумать об этом один день.' },
+        { id: 13, rank: 13, word: 'look', ipa: '/lʊk/', pos: 'verb', cefr: 'A1', forms: ['looked', 'looked'], ru: 'смотреть, выглядеть', collocations: [{ en: 'look for', ru: 'искать' }, { en: 'look forward to', ru: 'ждать с нетерпением' }, { en: 'look after', ru: 'присматривать за' }], example: 'I am looking forward to our trip.', exampleRu: 'Я с нетерпением жду нашу поездку.' },
+        { id: 14, rank: 14, word: 'want', ipa: '/wɑːnt/', pos: 'verb', cefr: 'A1', forms: ['wanted', 'wanted'], ru: 'хотеть, желать', collocations: [{ en: 'want back', ru: 'хотеть вернуть' }, { en: 'want in', ru: 'хотеть участвовать' }], example: 'Do you want to grab some coffee?', exampleRu: 'Хочешь взять кофе?' },
+        { id: 15, rank: 15, word: 'give', ipa: '/ɡɪv/', pos: 'verb', cefr: 'A1', forms: ['gave', 'given'], ru: 'давать, дарить, отдавать', collocations: [{ en: 'give up', ru: 'сдаваться, бросить' }, { en: 'give in', ru: 'уступить' }, { en: 'give away', ru: 'отдать даром, выдать' }], example: 'Never give up on your goals.', exampleRu: 'Никогда не отказывайся от своих целей.' },
+        { id: 16, rank: 16, word: 'use', ipa: '/juːz/', pos: 'verb', cefr: 'A1', forms: ['used', 'used'], ru: 'использовать, применять', collocations: [{ en: 'use up', ru: 'израсходовать' }, { en: 'be used to', ru: 'привыкнуть к' }], example: 'You can use my laptop if you need.', exampleRu: 'Ты можешь воспользоваться моим ноутбуком, если нужно.' },
+        { id: 17, rank: 17, word: 'find', ipa: '/faɪnd/', pos: 'verb', cefr: 'A1', forms: ['found', 'found'], ru: 'находить, обнаруживать', collocations: [{ en: 'find out', ru: 'выяснить, узнать' }, { en: 'find fault', ru: 'придираться' }], example: 'We need to find out what happened.', exampleRu: 'Нам нужно выяснить, что произошло.' },
+        { id: 18, rank: 18, word: 'tell', ipa: '/tɛl/', pos: 'verb', cefr: 'A1', forms: ['told', 'told'], ru: 'рассказывать, говорить кому-то', collocations: [{ en: 'tell apart', ru: 'различать' }, { en: 'tell the truth', ru: 'говорить правду' }], example: 'Can you tell me the way to the station?', exampleRu: 'Не подскажете дорогу к вокзалу?' },
+        { id: 19, rank: 19, word: 'ask', ipa: '/æsk/', pos: 'verb', cefr: 'A1', forms: ['asked', 'asked'], ru: 'спрашивать, просить', collocations: [{ en: 'ask for', ru: 'просить о' }, { en: 'ask out', ru: 'пригласить на свидание' }], example: 'Do not hesitate to ask for help.', exampleRu: 'Не стесняйся просить о помощи.' },
+        { id: 20, rank: 20, word: 'work', ipa: '/wɜːrk/', pos: 'verb', cefr: 'A1', forms: ['worked', 'worked'], ru: 'работать, действовать', collocations: [{ en: 'work out', ru: 'тренироваться, сработать' }, { en: 'work on', ru: 'работать над' }], example: 'I hope everything works out for you.', exampleRu: 'Надеюсь, у тебя всё сложится удачно.' },
+        { id: 21, rank: 21, word: 'seem', ipa: '/siːm/', pos: 'verb', cefr: 'A2', forms: ['seemed', 'seemed'], ru: 'казаться, представляться', collocations: [{ en: 'seem like', ru: 'казаться похожим на' }, { en: 'it seems that', ru: 'кажется, что' }], example: 'It seems like a great opportunity.', exampleRu: 'Это кажется отличной возможностью.' },
+        { id: 22, rank: 22, word: 'feel', ipa: '/fiːl/', pos: 'verb', cefr: 'A1', forms: ['felt', 'felt'], ru: 'чувствовать, ощущать', collocations: [{ en: 'feel like', ru: 'быть в настроении, хотеть' }, { en: 'feel free', ru: 'не стесняйся' }], example: 'I feel much better today.', exampleRu: 'Сегодня я чувствую себя намного лучше.' },
+        { id: 23, rank: 23, word: 'try', ipa: '/traɪ/', pos: 'verb', cefr: 'A1', forms: ['tried', 'tried'], ru: 'пытаться, пробовать', collocations: [{ en: 'try on', ru: 'примерять' }, { en: 'try out', ru: 'испытать, протестировать' }], example: 'Let us try a different approach.', exampleRu: 'Давай попробуем другой подход.' },
+        { id: 24, rank: 24, word: 'leave', ipa: '/liːv/', pos: 'verb', cefr: 'A1', forms: ['left', 'left'], ru: 'уходить, уезжать, оставлять', collocations: [{ en: 'leave out', ru: 'пропустить, исключить' }, { en: 'leave behind', ru: 'оставить позади' }], example: 'The train leaves in five minutes.', exampleRu: 'Поезд отправляется через пять минут.' },
+        { id: 25, rank: 25, word: 'call', ipa: '/kɔːl/', pos: 'verb', cefr: 'A1', forms: ['called', 'called'], ru: 'звонить, называть, звать', collocations: [{ en: 'call off', ru: 'отменить' }, { en: 'call back', ru: 'перезвонить' }, { en: 'call for', ru: 'требовать' }], example: 'They had to call off the concert.', exampleRu: 'Им пришлось отменить концерт.' },
+        { id: 26, rank: 26, word: 'keep', ipa: '/kiːp/', pos: 'verb', cefr: 'A2', forms: ['kept', 'kept'], ru: 'держать, хранить, продолжать', collocations: [{ en: 'keep up', ru: 'не отставать' }, { en: 'keep in touch', ru: 'поддерживать связь' }, { en: 'keep going', ru: 'продолжать идти' }], example: 'Keep going, you are doing great.', exampleRu: 'Продолжай, у тебя отлично получается.' },
+        { id: 27, rank: 27, word: 'let', ipa: '/lɛt/', pos: 'verb', cefr: 'A2', forms: ['let', 'let'], ru: 'позволять, разрешать, пускать', collocations: [{ en: 'let down', ru: 'подвести' }, { en: 'let go', ru: 'отпустить' }, { en: 'let know', ru: 'дать знать' }], example: 'Let me know when you arrive.', exampleRu: 'Дай мне знать, когда приедешь.' },
+        { id: 28, rank: 28, word: 'begin', ipa: '/bɪˈɡɪn/', pos: 'verb', cefr: 'A1', forms: ['began', 'begun'], ru: 'начинать, начинаться', collocations: [{ en: 'begin with', ru: 'начинать с' }, { en: 'to begin with', ru: 'для начала, во-первых' }], example: 'Let us begin with the easiest part.', exampleRu: 'Давай начнём с самой лёгкой части.' },
+        { id: 29, rank: 29, word: 'help', ipa: '/hɛlp/', pos: 'verb', cefr: 'A1', forms: ['helped', 'helped'], ru: 'помогать, способствовать', collocations: [{ en: 'help out', ru: 'выручить' }, { en: 'cannot help', ru: 'не могу удержаться' }], example: 'Could you help me carry this box?', exampleRu: 'Не мог бы ты помочь мне донести эту коробку?' },
+        { id: 30, rank: 30, word: 'talk', ipa: '/tɔːk/', pos: 'verb', cefr: 'A1', forms: ['talked', 'talked'], ru: 'разговаривать, беседовать', collocations: [{ en: 'talk over', ru: 'обсудить' }, { en: 'talk into', ru: 'уговорить' }, { en: 'small talk', ru: 'светская беседа' }], example: 'We need to talk about our plans.', exampleRu: 'Нам нужно поговорить о наших планах.' }
       ];
 
       // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
       let deck = DEMO_DECK.slice();
-      let deckMeta = { name: 'Встроенная колода', version: 'demo' };
+      let deckMeta = { name: 'Демо v1', version: '1' };
       let progressMap = {};
       let settings = {
-        mode: 'voice',        // 'voice' | 'auto'
+        mode: 'voice',           // 'voice' | 'auto'
         fullContext: true,
-        enRate: 0.95,
-        ruRate: 1.05,
-        pauseBeforeAnswer: 2.5,
-        pauseBetweenCards: 1.8,
-        stopMicDuringTts: false
+        speechRate: 0.95,
+        pauseThink: 2.5,
+        pauseAuto: 1.8,
+        keepMicDuringTTS: false  // СТРОГО FALSE ПО УМОЛЧАНИЮ ДЛЯ iOS SAFARI
       };
 
       let currentCard = null;
       let isRunning = false;
+      let phase = 'idle'; // 'idle' | 'speaking' | 'waiting_command'
       let answerRevealed = false;
       let flowToken = 0;
 
-      // СОСТОЯНИЕ МИКРОФОНА
+      // СОСТОЯНИЕ МИКРОФОНА И ТЕСТА
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-      let recognition = null;
-      let recRunning = false;
-      let voiceWindowOpen = false;
-      let ignoreResultIndex = 0;
-      let lastResultLength = 0;
+      let activeRec = null;
+      let micRestartTimer = null;
       let lastCommandAt = 0;
-      let micWatchdogTimer = null;
 
-      // ДИАГНОСТИЧЕСКИЙ ЛОГ (ПОСЛЕДНИЕ 20 СОБЫТИЙ)
+      let testRec = null;
+      let testTimer = null;
+      let testHeardAny = false;
+
+      // ДИАГНОСТИЧЕСКИЙ ЛОГ (ПОСЛЕДНИЕ 30 СОБЫТИЙ)
       const diagLog = [];
       function logEvent(msg) {
         const d = new Date();
@@ -1262,7 +1323,7 @@
                    String(d.getMinutes()).padStart(2, '0') + ':' +
                    String(d.getSeconds()).padStart(2, '0');
         diagLog.push('[' + ts + '] ' + msg);
-        if (diagLog.length > 20) diagLog.shift();
+        if (diagLog.length > 30) diagLog.shift();
         const box = byId('logBox');
         if (box) {
           box.textContent = diagLog.join('\n');
@@ -1288,7 +1349,7 @@
         try { localStorage.setItem(k, v); } catch (e) {}
       }
 
-      // ГЕНЕРАЦИЯ ИКОНКИ "EN" ДЛЯ iOS HOME SCREEN
+      // ГЕНЕРАЦИЯ ИКОНКИ "EN" 180x180 ДЛЯ iOS HOME SCREEN
       function generateAppIcons() {
         try {
           const c = document.createElement('canvas');
@@ -1296,7 +1357,7 @@
           c.height = 180;
           const ctx = c.getContext('2d');
           const g = ctx.createLinearGradient(0, 0, 180, 180);
-          g.addColorStop(0, '#1e1b4b');
+          g.addColorStop(0, '#111827');
           g.addColorStop(1, '#4f46e5');
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, 180, 180);
@@ -1357,7 +1418,7 @@
         return ok;
       }
 
-      // FSRS-СТИЛЬ ИНТЕРВАЛЬНОГО ПОВТОРЕНИЯ
+      // FSRS ИНТЕРВАЛЬНОЕ ПОВТОРЕНИЕ
       function getCardState(id) {
         const s = progressMap[id];
         if (s && typeof s === 'object') return s;
@@ -1418,7 +1479,6 @@
         if (dueCards.length) return dueCards[0].card;
         if (newCards.length) return newCards[0];
 
-        // Если все повторены, берём ближайшую по due
         let best = deck[0];
         let bestDue = Infinity;
         for (let i = 0; i < deck.length; i++) {
@@ -1429,6 +1489,25 @@
           }
         }
         return best;
+      }
+
+      // НОРМАЛИЗАЦИЯ ПОЛЕЙ КАРТОЧКИ (ПОДДЕРЖКА collocations И phrases, example И exampleRu)
+      function getCardCollocations(card) {
+        if (Array.isArray(card.collocations)) return card.collocations;
+        if (Array.isArray(card.phrases)) return card.phrases;
+        return [];
+      }
+
+      function getCardExampleEn(card) {
+        if (typeof card.example === 'string') return card.example;
+        if (card.example && card.example.en) return card.example.en;
+        return '';
+      }
+
+      function getCardExampleRu(card) {
+        if (card.exampleRu) return card.exampleRu;
+        if (card.example && card.example.ru) return card.example.ru;
+        return '';
       }
 
       // ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
@@ -1450,10 +1529,10 @@
         byId('deckSubtitle').textContent = deckMeta.name + ' · ' + deck.length + ' слов';
       }
 
-      function setStatus(phase, label) {
+      function setStatus(dotClass, label) {
         const dot = byId('statusDot');
         const lbl = byId('statusLabel');
-        if (dot) dot.className = 'dot ' + (phase || '');
+        if (dot) dot.className = 'dot ' + (dotClass || '');
         if (lbl) lbl.textContent = label || '';
       }
 
@@ -1466,7 +1545,9 @@
           if (state === 'listening') bar.classList.add('listening');
           if (state === 'heard-ok') bar.classList.add('heard-ok');
         }
-        if (dot) dot.className = 'dot ' + (state === 'listening' || state === 'heard-ok' ? 'listening' : (state === 'speaking' ? 'speaking' : ''));
+        if (dot) {
+          dot.className = 'dot ' + (state === 'listening' || state === 'heard-ok' ? 'listening' : (state === 'speaking' ? 'speaking' : ''));
+        }
         if (txt) txt.textContent = text;
       }
 
@@ -1488,7 +1569,7 @@
 
         byId('cardRank').textContent = '#' + (card.rank || card.id);
         byId('cardPos').textContent = card.pos || 'word';
-        byId('cardLevel').textContent = card.level || 'A1';
+        byId('cardLevel').textContent = card.cefr || card.level || 'A1';
         byId('wordMain').textContent = card.word;
         byId('wordIpa').textContent = card.ipa || '';
 
@@ -1502,9 +1583,9 @@
 
         const phrasesBox = byId('ansPhrases');
         phrasesBox.innerHTML = '';
-        const phrases = Array.isArray(card.phrases) ? card.phrases : [];
-        byId('secPhrases').classList.toggle('hidden', phrases.length === 0);
-        phrases.forEach(function (p, idx) {
+        const colls = getCardCollocations(card);
+        byId('secPhrases').classList.toggle('hidden', colls.length === 0);
+        colls.forEach(function (p, idx) {
           const item = document.createElement('div');
           item.className = 'phrase-item';
           item.id = 'phraseItem_' + idx;
@@ -1512,18 +1593,19 @@
           phrasesBox.appendChild(item);
         });
 
-        const ex = card.example || {};
-        byId('ansExEn').textContent = ex.en || '';
-        byId('ansExRu').textContent = ex.ru || '';
-        byId('secExample').classList.toggle('hidden', !ex.en);
+        const exEn = getCardExampleEn(card);
+        const exRu = getCardExampleRu(card);
+        byId('ansExEn').textContent = exEn;
+        byId('ansExRu').textContent = exRu;
+        byId('secExample').classList.toggle('hidden', !exEn);
 
         byId('answerBox').classList.toggle('hidden', !answerRevealed);
 
         const st = getCardState(card.id);
         const prev = previewIntervals(st);
-        byId('subAgain').textContent = '1 мин · [1]';
-        byId('subGood').textContent = prev.goodDays + ' дн · [2]';
-        byId('subEasy').textContent = prev.easyDays + ' дн · [3]';
+        byId('subAgain').textContent = '1 мин';
+        byId('subGood').textContent = prev.goodDays + ' дн';
+        byId('subEasy').textContent = prev.easyDays + ' дн';
       }
 
       function syncModeUI() {
@@ -1541,29 +1623,321 @@
         startBtn.classList.toggle('running', isRunning);
         startBtn.textContent = isRunning ? '⏸ Пауза' : '▶ Старт';
 
-        byId('lblEnRate').textContent = settings.enRate.toFixed(2) + '×';
-        byId('slEnRate').value = settings.enRate;
-        byId('lblRuRate').textContent = settings.ruRate.toFixed(2) + '×';
-        byId('slRuRate').value = settings.ruRate;
-        byId('lblPauseAns').textContent = settings.pauseBeforeAnswer.toFixed(1) + ' с';
-        byId('slPauseAns').value = settings.pauseBeforeAnswer;
-        byId('lblPauseNext').textContent = settings.pauseBetweenCards.toFixed(1) + ' с';
-        byId('slPauseNext').value = settings.pauseBetweenCards;
+        byId('lblSpeechRate').textContent = settings.speechRate.toFixed(2) + '×';
+        byId('slSpeechRate').value = settings.speechRate;
+        byId('lblPauseThink').textContent = settings.pauseThink.toFixed(1) + ' сек';
+        byId('slPauseThink').value = settings.pauseThink;
+        byId('lblPauseAuto').textContent = settings.pauseAuto.toFixed(1) + ' сек';
+        byId('slPauseAuto').value = settings.pauseAuto;
 
-        byId('pillStopMic').textContent = settings.stopMicDuringTts ? 'ВКЛ' : 'ВЫКЛ';
-        byId('lblStopMicDesc').textContent = settings.stopMicDuringTts
-          ? 'ВКЛ · закрывать и открывать микрофон после речи'
-          : 'ВЫКЛ · единая живая сессия iOS Safari';
+        byId('pillKeepMic').textContent = settings.keepMicDuringTTS ? 'ВКЛ' : 'ВЫКЛ';
+        byId('lblKeepMicDesc').textContent = settings.keepMicDuringTTS
+          ? 'ВКЛ (экспериментально — может конфликтовать с iOS)'
+          : 'ВЫКЛ (рекомендуется для iOS Safari — строгая очередь)';
       }
 
       // ============================================================
-      // АУДИО-ДВИЖОК (ЕДИНЫЙ ДЛЯ «АВТО-ПОТОКА» И «ГОЛОСА»)
+      // СТРОГО ПОСЛЕДОВАТЕЛЬНЫЙ МИКРОФОН ДЛЯ iOS SAFARI (continuous = false)
       // ============================================================
-      function cancelSpeech() {
+      function stopMicHard() {
+        clearTimeout(micRestartTimer);
+        micRestartTimer = null;
+        if (activeRec) {
+          const old = activeRec;
+          activeRec = null;
+          try { old.onstart = null; old.onaudiostart = null; old.onspeechstart = null; old.onresult = null; old.onnomatch = null; old.onerror = null; old.onend = null; } catch (e) {}
+          try { old.abort(); } catch (e) {}
+        }
+      }
+
+      function normalizeRu(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/ё/g, 'е')
+          .replace(/[^a-zа-я0-9\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function matchVoiceCommand(transcript) {
+        const clean = normalizeRu(transcript);
+        if (!clean) return null;
+        const tokens = clean.split(' ');
+
+        const hasSub = function (list) {
+          for (let i = 0; i < list.length; i++) {
+            if (clean.indexOf(list[i]) !== -1) return true;
+          }
+          return false;
+        };
+
+        const hasToken = function (list) {
+          for (let i = 0; i < list.length; i++) {
+            if (tokens.indexOf(list[i]) !== -1) return true;
+          }
+          return false;
+        };
+
+        // 1. again (Забыл) — строго перед good!
+        if (hasSub(['не помню', 'не знаю', 'забыл', 'забыла', 'снова', 'один', 'again', 'forgot']) || hasToken(['1'])) {
+          return 'again';
+        }
+        // 2. easy (Легко)
+        if (hasSub(['легк', 'лехк', 'лигк', 'лего', 'лихо', 'изи', 'дальше', 'следующ', 'три', 'easy', 'next']) || hasToken(['3'])) {
+          return 'easy';
+        }
+        // 3. good (Помню)
+        if (hasSub(['помню', 'вспомнил', 'знаю', 'хорошо', 'норм', 'два', 'good']) || hasToken(['да', 'ок', '2'])) {
+          return 'good';
+        }
+        // 4. repeat (Повтор)
+        if (hasSub(['повтор', 'прочитай', 'еще раз', 'repeat'])) {
+          return 'repeat';
+        }
+        // 5. pause (Пауза)
+        if (hasSub(['пауза', 'стоп', 'хватит', 'pause', 'stop'])) {
+          return 'pause';
+        }
+
+        return null;
+      }
+
+      function handleVoiceCommand(cmd, rawText) {
+        const now = Date.now();
+        if (now - lastCommandAt < 850) return;
+        lastCommandAt = now;
+
+        const labels = {
+          again: 'Забыл',
+          good: 'Помню',
+          easy: 'Легко',
+          repeat: 'Повтор',
+          pause: 'Пауза'
+        };
+
+        logEvent('CMD MATCH: ' + cmd + ' («' + rawText + '»)');
+        stopMicHard();
+        setMicUI('heard-ok', '✓ Команда: «' + (labels[cmd] || cmd) + '»');
+
+        if (cmd === 'again' || cmd === 'good' || cmd === 'easy') {
+          setTimeout(function () { rateAndAdvance(cmd); }, 180);
+        } else if (cmd === 'repeat') {
+          setTimeout(repeatCurrentCard, 180);
+        } else if (cmd === 'pause') {
+          stopTraining();
+        }
+      }
+
+      function spawnFreshMic(token) {
+        if (!SpeechRec) {
+          logEvent('Mic: SpeechRecognition API not supported');
+          setMicUI('', 'Микрофон не поддерживается браузером');
+          return;
+        }
+        if (token !== flowToken || !isRunning || phase !== 'waiting_command' || settings.mode !== 'voice') {
+          return;
+        }
+
+        stopMicHard();
+
         try {
-          if (window.speechSynthesis) window.speechSynthesis.cancel();
+          const rec = new SpeechRec();
+          rec.continuous = false; // КРИТИЧНО ДЛЯ iOS SAFARI
+          rec.interimResults = true;
+          rec.maxAlternatives = 5;
+          rec.lang = 'ru-RU';
+          activeRec = rec;
+
+          rec.onstart = function () {
+            if (activeRec !== rec) return;
+            logEvent('Mic: onstart');
+            setMicUI('listening', '🎤 Слушаю: Забыл / Помню / Легко');
+          };
+
+          rec.onaudiostart = function () {
+            if (activeRec !== rec) return;
+            logEvent('Mic: onaudiostart');
+          };
+
+          rec.onspeechstart = function () {
+            if (activeRec !== rec) return;
+            logEvent('Mic: onspeechstart');
+          };
+
+          rec.onresult = function (ev) {
+            if (activeRec !== rec || token !== flowToken || phase !== 'waiting_command') return;
+
+            let bestText = '';
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+              const res = ev.results[i];
+              const tag = res.isFinal ? 'final' : 'interim';
+              if (res[0] && res[0].transcript) {
+                bestText = res[0].transcript.trim();
+                logEvent('Mic: onresult [' + tag + ']: «' + bestText + '»');
+              }
+              for (let a = 0; a < res.length; a++) {
+                const alt = (res[a] && res[a].transcript) ? res[a].transcript : '';
+                const cmd = matchVoiceCommand(alt);
+                if (cmd) {
+                  handleVoiceCommand(cmd, alt.trim());
+                  return;
+                }
+              }
+            }
+
+            if (bestText) {
+              setMicUI('listening', '🎤 Слышу: «' + bestText + '»');
+            }
+          };
+
+          rec.onnomatch = function () {
+            if (activeRec !== rec) return;
+            logEvent('Mic: onnomatch');
+          };
+
+          rec.onerror = function (ev) {
+            if (activeRec !== rec) return;
+            const code = (ev && ev.error) ? ev.error : 'unknown';
+            logEvent('Mic: onerror: ' + code);
+            if (code === 'not-allowed' || code === 'service-not-allowed') {
+              setMicUI('', '⚠️ Доступ к микрофону запрещён (проверьте Safari)');
+            }
+          };
+
+          rec.onend = function () {
+            if (activeRec !== rec) return;
+            activeRec = null;
+            logEvent('Mic: onend');
+            if (token === flowToken && isRunning && phase === 'waiting_command' && settings.mode === 'voice') {
+              micRestartTimer = setTimeout(function () {
+                spawnFreshMic(token);
+              }, 250);
+            }
+          };
+
+          logEvent('Mic: start()');
+          rec.start();
+        } catch (e) {
+          logEvent('Mic: start() exc: ' + (e.message || e));
+          activeRec = null;
+        }
+      }
+
+      // ============================================================
+      // ИЗОЛИРОВАННЫЙ ТЕСТ МИКРОФОНА (БЕЗ ДИКТОРА, ЧИСТЫЙ USER GESTURE)
+      // ============================================================
+      function stopIsolatedMicTest() {
+        clearTimeout(testTimer);
+        testTimer = null;
+        if (testRec) {
+          const r = testRec;
+          testRec = null;
+          try { r.onstart = null; r.onaudiostart = null; r.onspeechstart = null; r.onresult = null; r.onnomatch = null; r.onerror = null; r.onend = null; } catch (e) {}
+          try { r.abort(); } catch (e) {}
+        }
+      }
+
+      function setTestUI(text, cls) {
+        const banner = byId('micTestBanner');
+        const bannerTxt = byId('micTestBannerText');
+        const out = byId('settingsTestOutput');
+        if (banner && bannerTxt) {
+          banner.classList.remove('hidden', 'ok', 'warn');
+          if (cls) banner.classList.add(cls);
+          bannerTxt.textContent = text;
+        }
+        if (out) out.textContent = text;
+      }
+
+      function runIsolatedMicTest() {
+        // Немедленно останавливаем тренировку и TTS
+        stopTraining();
+        stopIsolatedMicTest();
+
+        if (!SpeechRec) {
+          const msg = '⚠️ Браузер не поддерживает SpeechRecognition';
+          logEvent('TestMic: unsupported');
+          setTestUI(msg, 'warn');
+          return;
+        }
+
+        testHeardAny = false;
+        setTestUI('🎤 Слушаю (7 сек)... скажите «Легко»', '');
+
+        try {
+          const rec = new SpeechRec();
+          rec.continuous = false;
+          rec.interimResults = true;
+          rec.maxAlternatives = 5;
+          rec.lang = 'ru-RU';
+          testRec = rec;
+
+          rec.onstart = function () { logEvent('Mic[TEST]: onstart'); };
+          rec.onaudiostart = function () { logEvent('Mic[TEST]: onaudiostart'); };
+          rec.onspeechstart = function () { logEvent('Mic[TEST]: onspeechstart'); };
+
+          rec.onresult = function (ev) {
+            testHeardAny = true;
+            let heard = '';
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+              const res = ev.results[i];
+              const tag = res.isFinal ? 'final' : 'interim';
+              if (res[0] && res[0].transcript) {
+                heard = res[0].transcript.trim();
+                logEvent('Mic[TEST]: onresult [' + tag + ']: «' + heard + '»');
+              }
+            }
+            if (heard) {
+              const cmd = matchVoiceCommand(heard);
+              setTestUI('✓ Услышано: «' + heard + '»' + (cmd ? ' (команда: ' + cmd + ')' : ''), 'ok');
+            }
+          };
+
+          rec.onnomatch = function () { logEvent('Mic[TEST]: onnomatch'); };
+
+          rec.onerror = function (ev) {
+            const code = (ev && ev.error) ? ev.error : 'unknown';
+            logEvent('Mic[TEST]: onerror: ' + code);
+            if (!testHeardAny) {
+              setTestUI('⚠️ Ошибка микрофона (' + code + ') — проверьте Safari (не ярлык) и русскую Диктовку', 'warn');
+            }
+          };
+
+          rec.onend = function () {
+            logEvent('Mic[TEST]: onend');
+            clearTimeout(testTimer);
+            testRec = null;
+            if (!testHeardAny) {
+              setTestUI('⚠️ iOS не передаёт звук — проверьте Safari (не ярлык) и русскую Диктовку', 'warn');
+            }
+          };
+
+          logEvent('Mic[TEST]: start()');
+          rec.start();
+
+          testTimer = setTimeout(function () {
+            if (testRec) {
+              try { testRec.stop(); } catch (e) {}
+            }
+          }, 7000);
+        } catch (e) {
+          logEvent('Mic[TEST]: start() exc: ' + (e.message || e));
+          setTestUI('⚠️ Не удалось запустить микрофон: ' + (e.message || e), 'warn');
+        }
+      }
+
+      // ============================================================
+      // НАДЁЖНЫЙ TTS ДВИЖОК И ЕДИНЫЙ «ВЕСЬ КОНТЕКСТ» ДЛЯ ОБОИХ РЕЖИМОВ
+      // ============================================================
+      function cancelTTSIfNeeded() {
+        try {
+          if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+            window.speechSynthesis.cancel();
+            return true;
+          }
         } catch (e) {}
         window._activeUtterance = null;
+        return false;
       }
 
       function waitSafe(ms, token) {
@@ -1574,14 +1948,21 @@
         });
       }
 
-      function speakOnce(text, lang, rate, token) {
+      async function speakOnce(text, lang, rate, token) {
+        if (!text || token !== flowToken || !isRunning) return false;
+        if (!window.speechSynthesis) return true;
+
+        if (!settings.keepMicDuringTTS) {
+          stopMicHard();
+        }
+
+        if (cancelTTSIfNeeded()) {
+          if (!(await waitSafe(70, token))) return false;
+        }
+
         return new Promise(function (resolve) {
-          if (!text || token !== flowToken || !isRunning) {
+          if (token !== flowToken || !isRunning) {
             resolve(false);
-            return;
-          }
-          if (!window.speechSynthesis) {
-            resolve(true);
             return;
           }
 
@@ -1597,24 +1978,30 @@
           const utt = new SpeechSynthesisUtterance(String(text));
           utt.lang = lang;
           utt.rate = rate;
-          window._activeUtterance = utt; // Защита от GC в iOS Safari
+          window._activeUtterance = utt; // Защита от GC на iOS Safari
 
-          utt.onend = function () { finish(true); };
-          utt.onerror = function (e) {
-            logEvent('TTS err (' + lang + '): ' + (e && e.error ? e.error : 'unknown'));
+          utt.onend = function () {
+            logEvent('TTS end (' + lang + ')');
             finish(true);
           };
 
-          // Динамический watchdog на случай, если iOS Safari пропустит onend
-          const timeoutMs = Math.max(2500, String(text).length * 110 + 1800);
+          utt.onerror = function (e) {
+            const code = (e && e.error) ? e.error : 'unknown';
+            logEvent('TTS err (' + lang + '): ' + code);
+            finish(true);
+          };
+
+          const timeoutMs = Math.max(3500, String(text).length * 135 + 2200);
           const watchdog = setTimeout(function () {
-            logEvent('TTS watchdog triggered');
+            logEvent('TTS watchdog (' + lang + ')');
             finish(true);
           }, timeoutMs);
 
+          logEvent('TTS speak (' + lang + '): ' + String(text).slice(0, 28));
           try {
             window.speechSynthesis.speak(utt);
           } catch (e) {
+            logEvent('TTS exc: ' + (e.message || e));
             finish(true);
           }
         });
@@ -1623,84 +2010,86 @@
       async function playCardFlow(token) {
         if (!currentCard || token !== flowToken || !isRunning) return;
         const card = currentCard;
+        phase = 'speaking';
 
-        voiceWindowOpen = false;
-        if (settings.mode === 'voice' && settings.stopMicDuringTts) {
-          stopRecognition();
-        }
+        if (!settings.keepMicDuringTTS) stopMicHard();
 
         renderCard(card, false);
         setStatus('speaking', 'Озвучка слова');
         setMicUI('speaking', 'Диктор читает слово…');
         highlightEl(byId('wordMain'));
 
-        if (!(await speakOnce(card.word, 'en-US', settings.enRate, token))) return;
+        if (!(await speakOnce(card.word, 'en-US', settings.speechRate, token))) return;
         clearHighlights();
 
-        setStatus('paused', 'Пауза ' + settings.pauseBeforeAnswer.toFixed(1) + ' с');
-        if (!(await waitSafe(settings.pauseBeforeAnswer * 1000, token))) return;
+        setStatus('paused', 'Пауза ' + settings.pauseThink.toFixed(1) + ' с');
+        setMicUI('', 'Подумайте над переводом…');
+        if (!(await waitSafe(settings.pauseThink * 1000, token))) return;
 
-        await speakAnswerFlow(card, token);
+        await speakFullAnswer(card, token);
       }
 
-      async function speakAnswerFlow(card, token) {
+      async function speakFullAnswer(card, token) {
         if (token !== flowToken || !isRunning) return;
+        phase = 'speaking';
 
-        voiceWindowOpen = false;
-        if (settings.mode === 'voice' && settings.stopMicDuringTts) {
-          stopRecognition();
-        }
+        if (!settings.keepMicDuringTTS) stopMicHard();
 
         renderCard(card, true);
         setStatus('speaking', 'Озвучка ответа');
         setMicUI('speaking', 'Диктор читает ответ…');
 
+        const ruRate = Math.min(1.35, settings.speechRate + 0.08);
+        const enRate = settings.speechRate;
+        const colls = getCardCollocations(card);
+        const exEn = getCardExampleEn(card);
+        const exRu = getCardExampleRu(card);
+
         if (settings.fullContext) {
           // 1. Формы
           if (Array.isArray(card.forms) && card.forms.length) {
             highlightEl(byId('secForms'));
-            if (!(await speakOnce('Формы:', 'ru-RU', settings.ruRate, token))) return;
+            if (!(await speakOnce('Формы:', 'ru-RU', ruRate, token))) return;
             for (let i = 0; i < card.forms.length; i++) {
-              if (!(await speakOnce(card.forms[i], 'en-US', settings.enRate, token))) return;
+              if (!(await speakOnce(card.forms[i], 'en-US', enRate, token))) return;
             }
           }
 
           // 2. Перевод
           if (card.ru) {
             highlightEl(byId('secRu'));
-            if (!(await speakOnce(card.ru, 'ru-RU', settings.ruRate, token))) return;
+            if (!(await speakOnce(card.ru, 'ru-RU', ruRate, token))) return;
           }
 
-          // 3. Сочетания и фразовые глаголы
-          if (Array.isArray(card.phrases) && card.phrases.length) {
+          // 3. Сочетания
+          if (colls.length) {
             highlightEl(byId('secPhrases'));
-            if (!(await speakOnce('Сочетания и фразовые глаголы:', 'ru-RU', settings.ruRate, token))) return;
-            for (let i = 0; i < card.phrases.length; i++) {
-              const p = card.phrases[i];
+            if (!(await speakOnce('Сочетания:', 'ru-RU', ruRate, token))) return;
+            for (let i = 0; i < colls.length; i++) {
               highlightEl(byId('phraseItem_' + i));
-              if (!(await speakOnce(p.en, 'en-US', settings.enRate, token))) return;
-              if (!(await speakOnce(p.ru, 'ru-RU', settings.ruRate, token))) return;
+              if (!(await speakOnce(colls[i].en, 'en-US', enRate, token))) return;
+              if (!(await speakOnce(colls[i].ru, 'ru-RU', ruRate, token))) return;
             }
           }
 
           // 4. Пример и перевод примера
-          if (card.example && card.example.en) {
+          if (exEn) {
             highlightEl(byId('secExample'));
-            if (!(await speakOnce('Пример:', 'ru-RU', settings.ruRate, token))) return;
-            if (!(await speakOnce(card.example.en, 'en-US', settings.enRate, token))) return;
-            if (card.example.ru) {
-              if (!(await speakOnce(card.example.ru, 'ru-RU', settings.ruRate, token))) return;
+            if (!(await speakOnce('Пример:', 'ru-RU', ruRate, token))) return;
+            if (!(await speakOnce(exEn, 'en-US', enRate, token))) return;
+            if (exRu) {
+              if (!(await speakOnce(exRu, 'ru-RU', ruRate, token))) return;
             }
           }
         } else {
           // Краткий режим: перевод -> пример (EN)
           if (card.ru) {
             highlightEl(byId('secRu'));
-            if (!(await speakOnce(card.ru, 'ru-RU', settings.ruRate, token))) return;
+            if (!(await speakOnce(card.ru, 'ru-RU', ruRate, token))) return;
           }
-          if (card.example && card.example.en) {
+          if (exEn) {
             highlightEl(byId('secExample'));
-            if (!(await speakOnce(card.example.en, 'en-US', settings.enRate, token))) return;
+            if (!(await speakOnce(exEn, 'en-US', enRate, token))) return;
           }
         }
 
@@ -1708,213 +2097,37 @@
         if (token !== flowToken || !isRunning) return;
 
         if (settings.mode === 'auto') {
+          phase = 'idle';
           setStatus('paused', 'Следующее слово…');
-          setMicUI('', 'Авто-поток: переход через ' + settings.pauseBetweenCards.toFixed(1) + ' с');
-          if (!(await waitSafe(settings.pauseBetweenCards * 1000, token))) return;
+          setMicUI('', 'Авто-поток: переход через ' + settings.pauseAuto.toFixed(1) + ' с');
+          if (!(await waitSafe(settings.pauseAuto * 1000, token))) return;
           applyRating(card, 'good');
           currentCard = pickNextCard();
           playCardFlow(token);
         } else {
-          // Режим «Голос»
-          if (!(await waitSafe(220, token))) return;
-          if (settings.stopMicDuringTts && !recRunning) {
-            startRecognitionSync();
-          }
-          ignoreResultIndex = lastResultLength;
-          voiceWindowOpen = true;
+          // Режим «Голос»: ждём 400 мс после завершения TTS, чтобы iOS AVAudioSession освободил динамик
+          phase = 'waiting_command';
           setStatus('listening', 'Жду команду');
-          setMicUI('listening', '🎤 Скажите: Забыл / Помню / Легко');
-          logEvent('Voice window OPEN (idx=' + ignoreResultIndex + ')');
+          setMicUI('listening', '🎤 Включаю микрофон…');
+          if (!(await waitSafe(400, token))) return;
+          spawnFreshMic(token);
         }
       }
 
       // ============================================================
-      // ГОЛОСОВОЙ ДВИЖОК (iOS SAFARI)
-      // ============================================================
-      function normalizeRu(str) {
-        return String(str || '')
-          .toLowerCase()
-          .replace(/ё/g, 'е')
-          .replace(/[.,!?;:«»"()\-]/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
-      }
-
-      function matchVoiceCommand(transcript) {
-        const clean = normalizeRu(transcript);
-        if (!clean) return null;
-        const words = clean.split(' ');
-
-        const hasPhrase = function (arr) {
-          for (let i = 0; i < arr.length; i++) {
-            if (clean.indexOf(arr[i]) !== -1) return true;
-          }
-          return false;
-        };
-
-        const hasPrefix = function (prefixes) {
-          for (let i = 0; i < words.length; i++) {
-            for (let j = 0; j < prefixes.length; j++) {
-              if (words[i].indexOf(prefixes[j]) === 0) return true;
-            }
-          }
-          return false;
-        };
-
-        // 1. «не помню» строго ПЕРЕД «помню»
-        if (hasPhrase(['не помню', 'еще раз'])) {
-          if (clean.indexOf('не помню') !== -1) return 'again';
-          if (clean.indexOf('еще раз') !== -1) return 'repeat';
-        }
-
-        if (hasPrefix(['забыл', 'забил', 'снова', 'заново', 'один']) || words.indexOf('1') !== -1) return 'again';
-        if (hasPrefix(['легк', 'лехк', 'лигк', 'лего', 'лихо', 'изи', 'дальше', 'следующ', 'три']) || words.indexOf('3') !== -1) return 'easy';
-        if (hasPrefix(['помню', 'вспомнил', 'знаю', 'хорошо', 'норм', 'два']) || words.indexOf('2') !== -1) return 'good';
-        if (hasPrefix(['повтор', 'повтори'])) return 'repeat';
-        if (hasPrefix(['пауза', 'стоп', 'хватит'])) return 'pause';
-        if (hasPrefix(['ответ', 'покажи', 'перевод'])) return 'answer';
-
-        return null;
-      }
-
-      function handleVoiceCommand(cmd, rawText) {
-        const now = Date.now();
-        if (now - lastCommandAt < 900) return;
-        lastCommandAt = now;
-        voiceWindowOpen = false;
-
-        const labels = {
-          again: 'Забыл',
-          good: 'Помню',
-          easy: 'Легко',
-          repeat: 'Повтор',
-          pause: 'Пауза',
-          answer: 'Ответ'
-        };
-
-        logEvent('CMD: ' + cmd + ' («' + rawText + '»)');
-        setMicUI('heard-ok', '✓ Команда: «' + (labels[cmd] || cmd) + '»');
-
-        if (cmd === 'again' || cmd === 'good' || cmd === 'easy') {
-          rateAndAdvance(cmd);
-        } else if (cmd === 'repeat') {
-          repeatCurrentCard();
-        } else if (cmd === 'pause') {
-          stopTraining();
-        } else if (cmd === 'answer') {
-          revealAnswerNow();
-        }
-      }
-
-      function startRecognitionSync() {
-        if (!SpeechRec) {
-          logEvent('SpeechRecognition not supported');
-          setMicUI('', 'Микрофон не поддерживается браузером');
-          return;
-        }
-        if (recRunning) return;
-
-        try {
-          if (!recognition) {
-            recognition = new SpeechRec();
-            recognition.lang = 'ru-RU';
-            recognition.interimResults = true;
-            recognition.maxAlternatives = 5;
-            recognition.continuous = true;
-
-            recognition.onstart = function () {
-              recRunning = true;
-              lastResultLength = 0;
-              ignoreResultIndex = 0;
-              logEvent('Mic started');
-            };
-
-            recognition.onresult = function (ev) {
-              lastResultLength = ev.results.length;
-              if (!voiceWindowOpen || !isRunning || settings.mode !== 'voice') return;
-
-              let latestText = '';
-              for (let i = Math.max(ignoreResultIndex, ev.resultIndex); i < ev.results.length; i++) {
-                const res = ev.results[i];
-                for (let a = 0; a < res.length; a++) {
-                  const t = res[a].transcript || '';
-                  if (a === 0) latestText = t;
-                  const cmd = matchVoiceCommand(t);
-                  if (cmd) {
-                    handleVoiceCommand(cmd, t.trim());
-                    return;
-                  }
-                }
-              }
-
-              if (latestText.trim()) {
-                setMicUI('listening', '🎤 Слышу: «' + latestText.trim() + '»');
-              }
-            };
-
-            recognition.onerror = function (ev) {
-              const code = ev && ev.error ? ev.error : 'unknown';
-              logEvent('Mic error: ' + code);
-              recRunning = false;
-              if (code === 'not-allowed' || code === 'service-not-allowed') {
-                setMicUI('', 'Доступ к микрофону запрещён (проверьте Safari)');
-              }
-            };
-
-            recognition.onend = function () {
-              recRunning = false;
-              logEvent('Mic ended');
-              if (isRunning && settings.mode === 'voice' && (!settings.stopMicDuringTts || voiceWindowOpen)) {
-                setTimeout(function () {
-                  if (isRunning && settings.mode === 'voice' && !recRunning) {
-                    startRecognitionSync();
-                  }
-                }, 250);
-              }
-            };
-          }
-
-          recognition.start();
-        } catch (e) {
-          logEvent('Mic start exc: ' + (e.message || e));
-        }
-      }
-
-      function stopRecognition() {
-        voiceWindowOpen = false;
-        if (recognition && recRunning) {
-          try { recognition.stop(); } catch (e) {}
-        }
-        recRunning = false;
-      }
-
-      function startMicWatchdog() {
-        clearInterval(micWatchdogTimer);
-        micWatchdogTimer = setInterval(function () {
-          if (isRunning && settings.mode === 'voice' && voiceWindowOpen && !recRunning) {
-            logEvent('Mic watchdog restart');
-            startRecognitionSync();
-          }
-        }, 1800);
-      }
-
-      // ============================================================
-      // ДЕЙСТВИЯ ПОЛЬЗОВАТЕЛЯ (КНОПКИ И ГОЛОС)
+      // ДЕЙСТВИЯ ПОЛЬЗОВАТЕЛЯ (КНОПКИ ВСЕГДА РАБОТАЮТ МГНОВЕННО)
       // ============================================================
       function startTraining() {
+        stopIsolatedMicTest();
         flowToken++;
-        cancelSpeech();
+        stopMicHard();
+        cancelTTSIfNeeded();
+
         isRunning = true;
+        phase = 'speaking';
         syncModeUI();
 
         if (!currentCard) currentCard = pickNextCard();
-        if (settings.mode === 'voice') {
-          // Синхронный запуск внутри клика — обязательно для iOS Safari
-          startRecognitionSync();
-          startMicWatchdog();
-        } else {
-          stopRecognition();
-        }
         logEvent('Start training (' + settings.mode + ')');
         playCardFlow(flowToken);
       }
@@ -1922,9 +2135,9 @@
       function stopTraining() {
         flowToken++;
         isRunning = false;
-        cancelSpeech();
-        stopRecognition();
-        clearInterval(micWatchdogTimer);
+        phase = 'idle';
+        stopMicHard();
+        cancelTTSIfNeeded();
         clearHighlights();
         syncModeUI();
         setStatus('paused', 'На паузе');
@@ -1933,47 +2146,51 @@
       }
 
       function repeatCurrentCard() {
+        stopIsolatedMicTest();
         if (!currentCard) currentCard = pickNextCard();
         flowToken++;
-        cancelSpeech();
+        stopMicHard();
+        cancelTTSIfNeeded();
         isRunning = true;
+        phase = 'speaking';
         syncModeUI();
-        if (settings.mode === 'voice' && !recRunning) startRecognitionSync();
+        logEvent('Repeat card #' + currentCard.id);
         playCardFlow(flowToken);
       }
 
       function revealAnswerNow() {
+        stopIsolatedMicTest();
         if (!currentCard) return;
         flowToken++;
-        cancelSpeech();
+        stopMicHard();
+        cancelTTSIfNeeded();
         if (isRunning) {
-          speakAnswerFlow(currentCard, flowToken);
+          speakFullAnswer(currentCard, flowToken);
         } else {
           renderCard(currentCard, true);
         }
       }
 
       function rateAndAdvance(rating) {
+        stopIsolatedMicTest();
         if (!currentCard) return;
         flowToken++;
-        cancelSpeech();
-        voiceWindowOpen = false;
+        stopMicHard();
+        cancelTTSIfNeeded();
         applyRating(currentCard, rating);
         currentCard = pickNextCard();
 
         if (isRunning) {
-          if (settings.mode === 'voice' && !recRunning && !settings.stopMicDuringTts) {
-            startRecognitionSync();
-          }
           playCardFlow(flowToken);
         } else {
+          phase = 'idle';
           renderCard(currentCard, false);
           setStatus('', 'Готов к старту');
         }
       }
 
       // ============================================================
-      // УМНАЯ СИНХРОНИЗАЦИЯ И ПРИНУДИТЕЛЬНОЕ ОБНОВЛЕНИЕ
+      // УМНАЯ СИНХРОНИЗАЦИЯ С GITHUB И ПРИНУДИТЕЛЬНОЕ ОБНОВЛЕНИЕ
       // ============================================================
       function parseVer(v) {
         return String(v || '0').replace(/^v/i, '').split('.').map(Number);
@@ -1990,7 +2207,7 @@
       }
 
       async function forceUpdateApp() {
-        logEvent('Force update (localStorage kept)');
+        logEvent('Force update (localStorage preserved)');
         showToast('Обновляю программу… прогресс сохранится', 'info');
         try {
           if ('caches' in window && caches.keys) {
@@ -2017,7 +2234,7 @@
             return;
           }
 
-          // 1. Проверка версии ./index.html
+          // 1. Проверка новой версии ./index.html
           let remoteVer = null;
           let hasUpdate = false;
           try {
@@ -2029,9 +2246,9 @@
                 remoteVer = m[1];
                 if (isNewerVersion(remoteVer, APP_VERSION)) {
                   hasUpdate = true;
-                  byId('updateBannerText').textContent = 'Доступна новая версия ' + remoteVer;
+                  byId('updateBannerText').textContent = 'Доступна новая версия v' + remoteVer;
                   byId('updateBanner').classList.remove('hidden');
-                  logEvent('Remote update found: ' + remoteVer);
+                  logEvent('Sync: new version v' + remoteVer + ' found');
                 }
               }
             }
@@ -2043,9 +2260,9 @@
             logEvent('Sync: GitHub online, deck.json 404');
             if (manual) {
               showToast(
-                'Связь с GitHub есть · файл deck.json ещё не загружен, работает встроенная колода (30 слов)',
+                'Связь с GitHub есть · файл deck.json ещё не загружен (работает демо 30 слов)',
                 'info',
-                hasUpdate ? 'Обновить до ' + remoteVer : 'Обновить программу',
+                hasUpdate ? 'Обновить до v' + remoteVer : 'Обновить программу',
                 forceUpdateApp
               );
             }
@@ -2067,7 +2284,7 @@
           lsSet(LS.DECK_META, JSON.stringify(deckMeta));
           updateStatsUI();
 
-          logEvent('Loaded deck.json: ' + deck.length + ' words');
+          logEvent('Sync: loaded deck.json (' + deck.length + ' words)');
           if (manual) {
             showToast('Колода обновлена: ' + deck.length + ' слов', 'success', hasUpdate ? 'Обновить программу' : null, forceUpdateApp);
           }
@@ -2082,7 +2299,7 @@
       }
 
       // ============================================================
-      // ИНИЦИАЛИЗАЦИЯ И ПРИВЯЗКА ВСЕХ КНОПОК
+      // ЗАГРУЗКА СОСТОЯНИЯ И ПРИВЯЗКА ВСЕХ ОБРАБОТЧИКОВ
       // ============================================================
       function loadSavedState() {
         try {
@@ -2123,26 +2340,33 @@
           }
         };
         onClick('btnUnlock', tryUnlock);
-        byId('lockInput').addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') tryUnlock();
-        });
+        const lockInput = byId('lockInput');
+        if (lockInput) {
+          lockInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') tryUnlock();
+          });
+        }
 
         // Режимы
         onClick('btnModeAuto', function () {
           settings.mode = 'auto';
           saveSettings();
           if (isRunning) {
-            stopRecognition();
-            playCardFlow(++flowToken);
+            flowToken++;
+            stopMicHard();
+            cancelTTSIfNeeded();
+            playCardFlow(flowToken);
           }
         });
+
         onClick('btnModeVoice', function () {
           settings.mode = 'voice';
           saveSettings();
           if (isRunning) {
-            startRecognitionSync();
-            startMicWatchdog();
-            playCardFlow(++flowToken);
+            flowToken++;
+            stopMicHard();
+            cancelTTSIfNeeded();
+            playCardFlow(flowToken);
           }
         });
 
@@ -2157,6 +2381,22 @@
         onClick('btnBannerUpdate', forceUpdateApp);
         onClick('btnForceUpdate', forceUpdateApp);
 
+        // Тест микрофона
+        onClick('btnQuickTestMic', runIsolatedMicTest);
+        onClick('btnSettingsTestMic', runIsolatedMicTest);
+        onClick('btnCloseMicTestBanner', function () {
+          stopIsolatedMicTest();
+          byId('micTestBanner').classList.add('hidden');
+        });
+
+        // Клик по статусной плашке микрофона — разбудить микрофон вручную
+        onClick('btnMicWake', function () {
+          if (settings.mode === 'voice' && isRunning && phase === 'waiting_command') {
+            logEvent('Mic: manual tap-to-wake');
+            spawnFreshMic(flowToken);
+          }
+        });
+
         // Транспорт и карточка
         onClick('btnStartPause', function () {
           if (isRunning) stopTraining();
@@ -2164,20 +2404,13 @@
         });
         onClick('btnRepeat', repeatCurrentCard);
         onClick('btnQuickAnswer', revealAnswerNow);
-        onClick('btnMicRestart', function () {
-          if (settings.mode === 'voice') {
-            stopRecognition();
-            startRecognitionSync();
-            setMicUI('listening', '🎤 Микрофон перезапущен…');
-          }
-        });
 
         // 3 кнопки оценки
         onClick('btnRateAgain', function () { rateAndAdvance('again'); });
         onClick('btnRateGood', function () { rateAndAdvance('good'); });
         onClick('btnRateEasy', function () { rateAndAdvance('easy'); });
 
-        // Клавиатура (1/2/3/Пробел)
+        // Клавиатура
         document.addEventListener('keydown', function (e) {
           if (!byId('settingsModal').classList.contains('hidden')) return;
           if (!byId('lockScreen').classList.contains('hidden')) return;
@@ -2194,31 +2427,30 @@
         // Модалка настроек
         onClick('btnSettings', function () { byId('settingsModal').classList.remove('hidden'); });
         onClick('btnCloseSettings', function () { byId('settingsModal').classList.add('hidden'); });
-        byId('settingsModal').addEventListener('click', function (e) {
-          if (e.target === byId('settingsModal')) byId('settingsModal').classList.add('hidden');
-        });
+        const modal = byId('settingsModal');
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) modal.classList.add('hidden');
+          });
+        }
 
         // Слайдеры
-        byId('slEnRate').addEventListener('input', function (e) {
-          settings.enRate = parseFloat(e.target.value);
+        byId('slSpeechRate').addEventListener('input', function (e) {
+          settings.speechRate = parseFloat(e.target.value);
           saveSettings();
         });
-        byId('slRuRate').addEventListener('input', function (e) {
-          settings.ruRate = parseFloat(e.target.value);
+        byId('slPauseThink').addEventListener('input', function (e) {
+          settings.pauseThink = parseFloat(e.target.value);
           saveSettings();
         });
-        byId('slPauseAns').addEventListener('input', function (e) {
-          settings.pauseBeforeAnswer = parseFloat(e.target.value);
-          saveSettings();
-        });
-        byId('slPauseNext').addEventListener('input', function (e) {
-          settings.pauseBetweenCards = parseFloat(e.target.value);
+        byId('slPauseAuto').addEventListener('input', function (e) {
+          settings.pauseAuto = parseFloat(e.target.value);
           saveSettings();
         });
 
-        // Тумблер микрофона
-        onClick('btnToggleStopMicTts', function () {
-          settings.stopMicDuringTts = !settings.stopMicDuringTts;
+        // Экспериментальный тумблер
+        onClick('btnToggleKeepMic', function () {
+          settings.keepMicDuringTTS = !settings.keepMicDuringTTS;
           saveSettings();
         });
 
@@ -2271,10 +2503,16 @@
           showToast('Прогресс сброшен', 'info');
         });
 
-        // Копировать лог
+        // Лог: скопировать и очистить
         onClick('btnCopyLog', function () {
           copyTextSafe(diagLog.join('\n'));
           showToast('Лог скопирован', 'success');
+        });
+        onClick('btnClearLog', function () {
+          diagLog.length = 0;
+          const box = byId('logBox');
+          if (box) box.textContent = '';
+          logEvent('Log cleared');
         });
       }
 
@@ -2291,7 +2529,7 @@
         syncModeUI();
         currentCard = pickNextCard();
         renderCard(currentCard, false);
-        logEvent('App ' + APP_VERSION + ' ready');
+        logEvent('App v' + APP_VERSION + ' ready');
         syncWithGitHub(false);
       });
     })();
