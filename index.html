@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>English 4500 · Hands-Free</title>
+
+  <!-- Настройки PWA и полноэкранного режима для iPhone (iOS Home Screen) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="English 4500" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="favIcon" rel="icon" type="image/png" href="" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            oled: {
+              bg: '#0a0a0f',
+              card: '#14141d',
+              surface: '#1b1b27',
+              border: '#262636',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0a0a0f;
+      color: #f3f4f6;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      70% { transform: scale(1.32); opacity: 0; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    }
+    .animate-mic-active {
+      animation: micPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    .speak-section {
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      border: 1px solid transparent;
+    }
+    .speak-active {
+      background-color: rgba(99, 102, 241, 0.14) !important;
+      border-color: rgba(129, 140, 248, 0.45) !important;
+      box-shadow: 0 0 18px rgba(99, 102, 241, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col justify-between selection:bg-indigo-500/30">
+
+  <!-- ===================================================================== -->
+  <!-- ЭКРАН ВХОДА ПО ПАРОЛЮ (ACCESS GATE)                                   -->
+  <!-- ===================================================================== -->
+  <div id="accessGate" class="fixed inset-0 z-[100] bg-oled-bg flex flex-col items-center justify-center p-6">
+    <div id="accessCard" class="w-full max-w-sm bg-oled-card border border-oled-border rounded-3xl p-7 shadow-2xl space-y-6">
+      <div class="flex flex-col items-center text-center space-y-3">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-violet-600/20 border border-indigo-400/35 flex items-center justify-center text-indigo-300 shadow-lg">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold text-white tracking-tight">English 4500</h1>
+          <p class="text-xs text-slate-400 mt-1">Введите код доступа для входа в тренажёр</p>
+        </div>
+      </div>
+
+      <form id="accessForm" class="space-y-3.5" autocomplete="off">
+        <div class="relative">
+          <input
+            id="accessInput"
+            type="password"
+            placeholder="Пароль доступа"
+            class="w-full bg-oled-surface border border-oled-border focus:border-indigo-500 rounded-2xl px-4 py-3.5 pr-12 text-sm text-white placeholder-slate-500 outline-none transition"
+            required
+          />
+          <button id="btnTogglePass" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-white" title="Показать/скрыть пароль">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </div>
+
+        <p id="accessError" class="hidden text-xs text-rose-400 text-center font-medium">Неверный пароль. Попробуйте ещё раз.</p>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-bold text-sm shadow-lg transition">
+          Войти
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ                                                   -->
+  <!-- ===================================================================== -->
+  <div id="appShell" class="hidden min-h-[100dvh] flex-col justify-between">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+    <header class="w-full max-w-xl mx-auto px-4 pt-3 pb-1.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 font-extrabold text-xs shrink-0">
+          EN
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm font-bold tracking-tight text-white leading-tight truncate">English 4500</h1>
+          <p id="deckStatusBadge" class="text-[11px] text-slate-400 truncate">Колода v1 · 30 слов</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="bg-oled-card p-0.5 rounded-xl border border-oled-border flex items-center">
+          <button id="modeAutoBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition">
+            Авто-поток
+          </button>
+          <button id="modeVoiceBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition">
+            Голос
+          </button>
+        </div>
+
+        <button id="btnCheckUpdatesTop" type="button" class="p-2 rounded-xl bg-oled-card hover:bg-oled-surface border border-oled-border text-slate-300 hover:text-white transition" title="Проверить обновления колоды">
+          <svg id="syncIconTop" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+        </button>
+
+        <button id="btnOpenSettings" type="button" class="p-2 rounded-xl bg-oled-card hover:bg-oled-surface border border-oled-border text-slate-300 hover:text-white transition" title="Настройки">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c-.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- КНОПКА «ВЕСЬ КОНТЕКСТ» + МИНИ-СТАТИСТИКА -->
+    <section class="w-full max-w-xl mx-auto px-4 py-1.5 space-y-2">
+      <button id="btnFullContext" type="button" class="w-full py-2.5 px-3.5 rounded-2xl border transition flex items-center justify-between gap-3 active:scale-[0.99]">
+        <div class="flex items-center gap-2.5 min-w-0 text-left">
+          <div id="fullContextIconWrap" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold text-white leading-tight">Весь контекст</div>
+            <div id="fullContextDesc" class="text-[11px] text-slate-400 truncate">Формы, сочетания, пример и перевод</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="fullContextBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-lg">ВКЛ</span>
+          <div id="fullContextSwitch" class="w-10 h-5 rounded-full relative transition-colors">
+            <span id="fullContextKnob" class="absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"></span>
+          </div>
+        </div>
+      </button>
+
+      <div class="grid grid-cols-4 gap-1.5 text-center">
+        <div class="bg-oled-card border border-oled-border/70 rounded-xl py-1.5 px-1">
+          <div id="statToday" class="text-sm font-bold text-indigo-400 leading-tight">0</div>
+          <div class="text-[10px] text-slate-400">Сегодня</div>
+        </div>
+        <div class="bg-oled-card border border-oled-border/70 rounded-xl py-1.5 px-1">
+          <div id="statLearning" class="text-sm font-bold text-amber-400 leading-tight">0</div>
+          <div class="text-[10px] text-slate-400">В процессе</div>
+        </div>
+        <div class="bg-oled-card border border-oled-border/70 rounded-xl py-1.5 px-1">
+          <div id="statMastered" class="text-sm font-bold text-emerald-400 leading-tight">0</div>
+          <div class="text-[10px] text-slate-400">Выучено</div>
+        </div>
+        <div class="bg-oled-card border border-oled-border/70 rounded-xl py-1.5 px-1">
+          <div id="statTotal" class="text-sm font-bold text-slate-200 leading-tight">30</div>
+          <div class="text-[10px] text-slate-400">В колоде</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОСНОВНАЯ КАРТОЧКА -->
+    <main class="w-full max-w-xl mx-auto px-4 py-1.5 flex-1 flex flex-col justify-center">
+      <div class="relative bg-oled-card border border-oled-border rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between min-h-[300px] sm:min-h-[350px]">
+
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="cardRank" class="px-2 py-0.5 rounded-lg bg-white/5 text-slate-300 text-xs font-mono font-semibold">#1</span>
+            <span id="cardPos" class="px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-medium">verb</span>
+            <span id="cardCefr" class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-semibold">A1</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <div class="relative flex items-center justify-center w-5 h-5">
+              <span id="pulseRing" class="hidden absolute inset-0 rounded-full bg-indigo-400 animate-pulse-ring"></span>
+              <span id="statusDot" class="relative w-2 h-2 rounded-full bg-slate-500 transition-colors"></span>
+            </div>
+            <span id="phaseLabel" class="text-[11px] font-medium text-slate-400">Готов к старту</span>
+          </div>
+        </div>
+
+        <div class="w-full h-1 bg-oled-surface rounded-full overflow-hidden mb-3.5">
+          <div id="pauseProgressBar" class="h-full bg-indigo-500 rounded-full transition-all duration-100 ease-linear" style="width: 0%"></div>
+        </div>
+
+        <div id="cardContent" class="flex-1 flex flex-col justify-center text-center space-y-2.5">
+          <div id="secLemma" class="speak-section rounded-2xl py-2 px-3">
+            <div id="cardFrontText" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white break-words">make</div>
+            <div id="cardIpa" class="mt-1 text-xs sm:text-sm font-mono text-indigo-300/90">/meɪk/</div>
+          </div>
+
+          <div id="secForms" class="speak-section rounded-xl py-1.5 px-3 hidden">
+            <span class="text-[11px] uppercase tracking-wider text-slate-500 mr-1.5">Формы:</span>
+            <span id="cardForms" class="text-xs sm:text-sm font-medium text-slate-200">made — made</span>
+          </div>
+
+          <div id="cardBackArea" class="pt-2.5 border-t border-white/10 space-y-2.5 transition-opacity duration-300 opacity-0 pointer-events-none">
+            <div id="secTranslation" class="speak-section rounded-xl py-1.5 px-3">
+              <div id="cardTranslation" class="text-lg sm:text-2xl font-bold text-emerald-400 leading-snug">делать, создавать; заставлять</div>
+            </div>
+
+            <div id="secCollocations" class="speak-section rounded-xl py-2 px-3 bg-white/[0.03]">
+              <div id="cardCollocations" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+            </div>
+
+            <div class="space-y-1">
+              <div id="secExampleEn" class="speak-section rounded-xl py-1.5 px-3">
+                <p id="cardExampleEn" class="text-sm sm:text-base text-slate-100 font-medium leading-snug"></p>
+              </div>
+              <div id="secExampleRu" class="speak-section rounded-xl py-1 px-3">
+                <p id="cardExampleRu" class="text-xs sm:text-sm text-slate-400 leading-snug"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="voiceStatusBar" class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="micBadge" class="w-2 h-2 rounded-full bg-slate-600 shrink-0"></span>
+            <span id="voiceStatusText" class="truncate">Нажмите «Старт» для запуска аудио-сессии</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btnQuickAuto" type="button" class="hidden px-2 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 font-semibold">
+              В Авто-поток
+            </button>
+            <button id="btnRevealManual" type="button" class="text-indigo-400 hover:text-indigo-300 font-medium">
+              Ответ
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ -->
+    <footer class="w-full max-w-xl mx-auto px-4 pb-4 pt-1.5 space-y-2.5">
+      <div class="grid grid-cols-3 gap-2">
+        <button id="btnForgot" type="button" class="py-3 px-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-[0.98] border border-rose-500/30 text-rose-300 font-bold text-sm transition flex flex-col items-center justify-center">
+          <span>Забыл</span>
+          <span id="intervalForgot" class="text-[10px] font-normal text-rose-300/70 mt-0.5">1 мин · [1]</span>
+        </button>
+        <button id="btnRemember" type="button" class="py-3 px-2 rounded-2xl bg-indigo-500/20 hover:bg-indigo-500/30 active:scale-[0.98] border border-indigo-400/35 text-indigo-200 font-bold text-sm transition flex flex-col items-center justify-center">
+          <span>Помню</span>
+          <span id="intervalRemember" class="text-[10px] font-normal text-indigo-200/70 mt-0.5">1 дн · [2]</span>
+        </button>
+        <button id="btnEasy" type="button" class="py-3 px-2 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] border border-emerald-500/30 text-emerald-300 font-bold text-sm transition flex flex-col items-center justify-center">
+          <span>Легко</span>
+          <span id="intervalEasy" class="text-[10px] font-normal text-emerald-300/70 mt-0.5">4 дн · [3]</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnPlayPause" type="button" class="flex-1 py-3.5 px-5 rounded-2xl bg-white hover:bg-slate-100 active:scale-[0.99] text-oled-bg font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2">
+          <svg id="iconPlay" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+          <svg id="iconPause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+          </svg>
+          <span id="btnPlayPauseText">Старт</span>
+        </button>
+
+        <button id="btnReplayAnswer" type="button" class="py-3.5 px-4 rounded-2xl bg-oled-card hover:bg-oled-surface active:scale-[0.98] border border-oled-border text-slate-200 font-semibold text-sm transition flex items-center justify-center gap-1.5" title="Повторить ответ / контекст (R)">
+          <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span class="hidden sm:inline">Повтор</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: НАСТРОЙКИ И КОЛОДА -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-md bg-oled-card border border-oled-border rounded-t-3xl sm:rounded-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white">Настройки и колода</h2>
+        <button id="btnCloseSettings" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5">✕</button>
+      </div>
+
+      <!-- Блок обновления колоды -->
+      <div class="p-3.5 rounded-2xl bg-oled-surface border border-oled-border space-y-2.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400">Текущая колода:</span>
+          <span id="settingsDeckInfo" class="font-bold text-indigo-300">v1 · 30 слов</span>
+        </div>
+        <button id="btnCheckUpdatesModal" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+          Проверить обновления (./deck.json)
+        </button>
+      </div>
+
+      <!-- Скорость речи -->
+      <div class="space-y-2">
+        <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Скорость английской речи</label>
+        <div class="grid grid-cols-4 gap-2" id="rateSelector">
+          <button type="button" data-rate="0.75" class="rate-btn py-2 rounded-xl text-sm font-semibold border">0.75×</button>
+          <button type="button" data-rate="0.9" class="rate-btn py-2 rounded-xl text-sm font-semibold border">0.9×</button>
+          <button type="button" data-rate="1.0" class="rate-btn py-2 rounded-xl text-sm font-semibold border">1.0×</button>
+          <button type="button" data-rate="1.15" class="rate-btn py-2 rounded-xl text-sm font-semibold border">1.15×</button>
+        </div>
+      </div>
+
+      <!-- Пауза на раздумье -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="pauseSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Пауза на раздумье</label>
+          <span id="pauseValueLabel" class="text-sm font-bold text-indigo-400">3 сек</span>
+        </div>
+        <input id="pauseSlider" type="range" min="1" max="6" step="1" value="3" class="w-full accent-indigo-500 cursor-pointer" />
+      </div>
+
+      <!-- Пауза после ответа -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="postPauseSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Пауза после ответа (Авто-поток)</label>
+          <span id="postPauseValueLabel" class="text-sm font-bold text-indigo-400">2 сек</span>
+        </div>
+        <input id="postPauseSlider" type="range" min="1" max="5" step="1" value="2" class="w-full accent-indigo-500 cursor-pointer" />
+      </div>
+
+      <!-- Ручной импорт / экспорт JSON -->
+      <div class="pt-3 border-t border-white/10 space-y-2">
+        <label class="block w-full py-2.5 px-4 rounded-xl bg-oled-surface hover:bg-white/10 border border-oled-border text-slate-200 text-center text-xs font-semibold cursor-pointer transition">
+          Импортировать JSON вручную
+          <input id="fileImportJson" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button id="btnDownloadTemplate" type="button" class="w-full py-2.5 px-4 rounded-xl bg-oled-surface hover:bg-white/10 border border-oled-border text-slate-300 text-xs font-medium transition">
+          Скачать шаблон deck.json
+        </button>
+      </div>
+
+      <!-- Сброс прогресса и выход -->
+      <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-2">
+        <button id="btnAskReset" type="button" class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold transition">
+          Сбросить прогресс
+        </button>
+        <button id="btnLogout" type="button" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-semibold transition">
+          Выйти (заблокировать)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ПОДТВЕРЖДЕНИЕ СБРОСА -->
+  <div id="confirmResetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-oled-card border border-oled-border rounded-3xl p-6 space-y-4 shadow-2xl">
+      <h3 class="text-base font-bold text-white">Сбросить весь прогресс?</h3>
+      <p class="text-xs sm:text-sm text-slate-400">
+        Все интервалы FSRS и статистика за сегодня будут обнулены. Сама колода слов останется.
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button id="btnCancelReset" type="button" class="py-2.5 rounded-xl bg-oled-surface hover:bg-white/10 text-slate-200 text-sm font-semibold">Отмена</button>
+        <button id="btnConfirmReset" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST-УВЕДОМЛЕНИЯ -->
+  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[110] pointer-events-none space-y-2 w-[90%] max-w-sm"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 0. ПАРОЛЬ ДОСТУПА (ACCESS GATE)
+     *    Чтобы поменять пароль, просто измените текст в кавычках ниже
+     *    и сохраните файл index.html на GitHub.
+     * =========================================================================
+     */
+    const ACCESS_PASSWORD = "english2026";
+
+    /**
+     * =========================================================================
+     * 1. ГЕНЕРАЦИЯ ИКОНКИ ДЛЯ IPHONE (180x180 PNG ЧЕРЕЗ CANVAS)
+     * =========================================================================
+     */
+    (function generateAppIcon() {
+      try {
+        const size = 180;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Тёмно-индиговый градиентный фон
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#1e1b4b');
+        grad.addColorStop(0.55, '#0f1021');
+        grad.addColorStop(1, '#090910');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Мягкое свечение в центре
+        const rad = ctx.createRadialGradient(90, 74, 10, 90, 74, 85);
+        rad.addColorStop(0, 'rgba(99, 102, 241, 0.35)');
+        rad.addColorStop(1, 'rgba(99, 102, 241, 0)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Крупный логотип "EN"
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 66px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('EN', 90, 74);
+
+        // Звуковая волна снизу
+        const bars = [14, 26, 38, 22, 34, 24, 14];
+        const barWidth = 8;
+        const gap = 8;
+        const totalW = bars.length * barWidth + (bars.length - 1) * gap;
+        let x = (size - totalW) / 2;
+        const baseY = 132;
+
+        bars.forEach((h, i) => {
+          ctx.fillStyle = i % 2 === 0 ? '#818cf8' : '#34d399';
+          const y = baseY - h / 2;
+          ctx.beginPath();
+          ctx.roundRect(x, y, barWidth, h, 4);
+          ctx.fill();
+          x += barWidth + gap;
+        });
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const appleLink = document.getElementById('appleTouchIcon');
+        const favLink = document.getElementById('favIcon');
+        if (appleLink) appleLink.href = dataUrl;
+        if (favLink) favLink.href = dataUrl;
+      } catch (e) {
+        console.warn('Не удалось сгенерировать иконку:', e);
+      }
+    })();
+
+    /**
+     * =========================================================================
+     * 2. ВСТРОЕННАЯ СТАРТОВАЯ ЧАСТОТНАЯ КОЛОДА (30 СЛОВ, GENERAL AMERICAN)
+     * =========================================================================
+     */
+    const DEFAULT_DECK = [
+      { card_id: "en_0001", rank: 1, lemma: "be", pos: "verb", ipa: "/biː/", cefr: "A1", forms: "was, were — been", translation: "быть, являться, находиться", collocations: "be about to — собираться сделать; be used to — привыкнуть к; be over — закончиться", example_en: "The movie will be over in about ten minutes.", example_ru: "Фильм закончится примерно через десять минут." },
+      { card_id: "en_0002", rank: 2, lemma: "make", pos: "verb", ipa: "/meɪk/", cefr: "A1", forms: "made — made", translation: "делать, создавать; заставлять", collocations: "make a decision — принять решение; make sure — убедиться; make up — придумать, помириться", example_en: "Please make sure the door is locked before you leave.", example_ru: "Пожалуйста, убедись, что дверь заперта, перед тем как уйти." },
+      { card_id: "en_0003", rank: 3, lemma: "have", pos: "verb", ipa: "/hæv/", cefr: "A1", forms: "had — had", translation: "иметь, обладать; приходиться", collocations: "have to — быть должным; have a look — взглянуть; have fun — веселиться", example_en: "We have to leave early to catch the morning train.", example_ru: "Нам нужно выехать рано, чтобы успеть на утренний поезд." },
+      { card_id: "en_0004", rank: 4, lemma: "do", pos: "verb", ipa: "/duː/", cefr: "A1", forms: "did — done", translation: "делать, выполнять", collocations: "do your best — сделать всё возможное; do without — обходиться без; do a favor — оказать услугу", example_en: "Could you do me a quick favor and hold this?", example_ru: "Можешь оказать мне небольшую услугу и подержать это?" },
+      { card_id: "en_0005", rank: 5, lemma: "say", pos: "verb", ipa: "/seɪ/", cefr: "A1", forms: "said — said", translation: "говорить, сказать", collocations: "needless to say — само собой разумеется; say hello — передать привет; that is to say — то есть", example_en: "Did he say when he would be back from the trip?", example_ru: "Он сказал, когда вернётся из поездки?" },
+      { card_id: "en_0006", rank: 6, lemma: "go", pos: "verb", ipa: "/ɡoʊ/", cefr: "A1", forms: "went — gone", translation: "идти, ехать; уходить", collocations: "go on — продолжать; go through — пережить, пройти через; go out — выходить в свет", example_en: "Let's go out for coffee after work today.", example_ru: "Давай сходим выпить кофе сегодня после работы." },
+      { card_id: "en_0007", rank: 7, lemma: "get", pos: "verb", ipa: "/ɡɛt/", cefr: "A1", forms: "got — gotten", translation: "получать; становиться; добираться", collocations: "get up — вставать; get along — ладить; get over — преодолеть, оправиться", example_en: "I usually get home around seven in the evening.", example_ru: "Обычно я добираюсь домой около семи вечера." },
+      { card_id: "en_0008", rank: 8, lemma: "know", pos: "verb", ipa: "/noʊ/", cefr: "A1", forms: "knew — known", translation: "знать; быть знакомым", collocations: "let me know — дай мне знать; as far as I know — насколько я знаю; get to know — узнать поближе", example_en: "Let me know as soon as you arrive at the station.", example_ru: "Дай мне знать, как только приедешь на вокзал." },
+      { card_id: "en_0009", rank: 9, lemma: "think", pos: "verb", ipa: "/θɪŋk/", cefr: "A1", forms: "thought — thought", translation: "думать, считать, полагать", collocations: "think over — обдумать; think twice — подумать дважды; think up — выдумать", example_en: "I need a couple of days to think it over.", example_ru: "Мне нужна пара дней, чтобы всё это обдумать." },
+      { card_id: "en_0010", rank: 10, lemma: "take", pos: "verb", ipa: "/teɪk/", cefr: "A1", forms: "took — taken", translation: "брать; занимать (время)", collocations: "take off — взлетать, снимать одежду; take care of — заботиться о; take part — участвовать", example_en: "It takes about twenty minutes to walk to the park.", example_ru: "Прогулка до парка занимает около двадцати минут." },
+      { card_id: "en_0011", rank: 11, lemma: "see", pos: "verb", ipa: "/siː/", cefr: "A1", forms: "saw — seen", translation: "видеть; понимать; встречаться", collocations: "see off — провожать; see through — видеть насквозь; I see — понятно", example_en: "We went to the airport to see our friends off.", example_ru: "Мы поехали в аэропорт, чтобы проводить друзей." },
+      { card_id: "en_0012", rank: 12, lemma: "come", pos: "verb", ipa: "/kʌm/", cefr: "A1", forms: "came — come", translation: "приходить, приезжать", collocations: "come up with — придумать; come across — случайно наткнуться; come back — возвращаться", example_en: "She came up with a brilliant idea for the project.", example_ru: "Она придумала блестящую идею для проекта." },
+      { card_id: "en_0013", rank: 13, lemma: "give", pos: "verb", ipa: "/ɡɪv/", cefr: "A1", forms: "gave — given", translation: "давать; дарить", collocations: "give up — сдаваться, бросать; give in — уступать; give away — отдавать даром", example_en: "Don't give up just because the first try failed.", example_ru: "Не сдавайся только потому, что первая попытка не удалась." },
+      { card_id: "en_0014", rank: 14, lemma: "find", pos: "verb", ipa: "/faɪnd/", cefr: "A1", forms: "found — found", translation: "находить; обнаруживать", collocations: "find out — выяснить, узнать; find a way — найти способ", example_en: "I will find out what time the store opens tomorrow.", example_ru: "Я выясню, во сколько завтра открывается магазин." },
+      { card_id: "en_0015", rank: 15, lemma: "tell", pos: "verb", ipa: "/tɛl/", cefr: "A1", forms: "told — told", translation: "рассказывать; говорить (кому-то); различать", collocations: "tell apart — различать; tell the truth — говорить правду; tell off — отчитать", example_en: "The twins look so similar that I can't tell them apart.", example_ru: "Близнецы так похожи, что я не могу их различить." },
+      { card_id: "en_0016", rank: 16, lemma: "keep", pos: "verb", ipa: "/kiːp/", cefr: "A2", forms: "kept — kept", translation: "держать, хранить; продолжать", collocations: "keep going — продолжать идти; keep up with — не отставать от; keep in touch — оставаться на связи", example_en: "Keep practicing every day and you will see real progress.", example_ru: "Продолжай практиковаться каждый день, и ты увидишь реальный прогресс." },
+      { card_id: "en_0017", rank: 17, lemma: "leave", pos: "verb", ipa: "/liːv/", cefr: "A1", forms: "left — left", translation: "уходить, уезжать; оставлять", collocations: "leave out — пропустить, исключить; leave behind — оставить позади; leave a message — оставить сообщение", example_en: "The train leaves in ten minutes, so let's hurry.", example_ru: "Поезд отправляется через десять минут, так что поторопимся." },
+      { card_id: "en_0018", rank: 18, lemma: "feel", pos: "verb", ipa: "/fiːl/", cefr: "A1", forms: "felt — felt", translation: "чувствовать; ощущаться", collocations: "feel like — хотеться; feel free — не стесняться; feel up to — быть в состоянии", example_en: "I feel much better after a short walk outside.", example_ru: "Я чувствую себя намного лучше после короткой прогулки." },
+      { card_id: "en_0019", rank: 19, lemma: "put", pos: "verb", ipa: "/pʊt/", cefr: "A1", forms: "put — put", translation: "класть, ставить, помещать", collocations: "put off — откладывать; put on — надевать; put up with — мириться с", example_en: "We had to put off the meeting until next Tuesday.", example_ru: "Нам пришлось отложить встречу до следующего вторника." },
+      { card_id: "en_0020", rank: 20, lemma: "bring", pos: "verb", ipa: "/brɪŋ/", cefr: "A1", forms: "brought — brought", translation: "приносить, приводить", collocations: "bring up — поднимать тему, воспитывать; bring back — вернуть; bring about — вызывать, приводить к", example_en: "Don't forget to bring an umbrella, it might rain.", example_ru: "Не забудь взять зонт, может пойти дождь." },
+      { card_id: "en_0021", rank: 21, lemma: "begin", pos: "verb", ipa: "/bɪˈɡɪn/", cefr: "A1", forms: "began — begun", translation: "начинать, начинаться", collocations: "to begin with — начнём с того, что; begin again — начать сначала", example_en: "The concert is scheduled to begin at eight sharp.", example_ru: "Начало концерта запланировано ровно на восемь." },
+      { card_id: "en_0022", rank: 22, lemma: "hold", pos: "verb", ipa: "/hoʊld/", cefr: "A2", forms: "held — held", translation: "держать; проводить (мероприятие)", collocations: "hold on — подожди, держись; hold back — сдерживать; hold a meeting — проводить встречу", example_en: "Could you hold this bag for a second while I find my keys?", example_ru: "Не мог бы ты подержать эту сумку секунду, пока я найду ключи?" },
+      { card_id: "en_0023", rank: 23, lemma: "write", pos: "verb", ipa: "/raɪt/", cefr: "A1", forms: "wrote — written", translation: "писать, записывать", collocations: "write down — записать; write back — написать в ответ", example_en: "Please write down the address so we don't forget it.", example_ru: "Пожалуйста, запиши адрес, чтобы мы его не забыли." },
+      { card_id: "en_0024", rank: 24, lemma: "stand", pos: "verb", ipa: "/stænd/", cefr: "A1", forms: "stood — stood", translation: "стоять; выносить, терпеть", collocations: "stand out — выделяться; stand for — означать; can't stand — терпеть не могу", example_en: "Her bright red coat really made her stand out in the crowd.", example_ru: "Её ярко-красное пальто действительно выделяло её в толпе." },
+      { card_id: "en_0025", rank: 25, lemma: "hear", pos: "verb", ipa: "/hɪr/", cefr: "A1", forms: "heard — heard", translation: "слышать; узнавать новости", collocations: "hear from — получить весточку от; hear of — слышать о", example_en: "It was great to finally hear from you after all these months.", example_ru: "Было здорово наконец получить от тебя весточку спустя столько месяцев." },
+      { card_id: "en_0026", rank: 26, lemma: "let", pos: "verb", ipa: "/lɛt/", cefr: "A2", forms: "let — let", translation: "позволять, разрешать; пускать", collocations: "let down — подвести; let in — впустить; let go — отпустить", example_en: "I promised to help him, so I can't let him down.", example_ru: "Я пообещал ему помочь, поэтому не могу его подвести." },
+      { card_id: "en_0027", rank: 27, lemma: "mean", pos: "verb", ipa: "/miːn/", cefr: "A1", forms: "meant — meant", translation: "значить, иметь в виду; намереваться", collocations: "I mean — я имею в виду; be meant to — предназначаться для", example_en: "I didn't mean to interrupt your conversation.", example_ru: "Я не хотел прерывать ваш разговор." },
+      { card_id: "en_0028", rank: 28, lemma: "set", pos: "verb", ipa: "/sɛt/", cefr: "A2", forms: "set — set", translation: "устанавливать, задавать; ставить", collocations: "set up — настроить, основать; set off — отправиться в путь; set a goal — поставить цель", example_en: "We set off at sunrise to avoid the heavy traffic.", example_ru: "Мы отправились в путь на рассвете, чтобы избежать пробок." },
+      { card_id: "en_0029", rank: 29, lemma: "meet", pos: "verb", ipa: "/miːt/", cefr: "A1", forms: "met — met", translation: "встречать, знакомиться; соответствовать", collocations: "meet up — встретиться; meet expectations — оправдать ожидания", example_en: "Let's meet up near the main entrance at six.", example_ru: "Давай встретимся у главного входа в шесть." },
+      { card_id: "en_0030", rank: 30, lemma: "run", pos: "verb", ipa: "/rʌn/", cefr: "A1", forms: "ran — run", translation: "бегать; управлять; работать (о механизме)", collocations: "run out of — исчерпать, закончиться; run into — случайно встретить; run a business — вести бизнес", example_en: "We ran out of milk, so I need to stop by the store.", example_ru: "У нас закончилось молоко, так что мне нужно зайти в магазин." }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. ХРАНИЛИЩЕ, АВТООБНОВЛЕНИЕ ./deck.json И СОСТОЯНИЕ
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      AUTH: 'en4500_auth_token_v1',
+      DECK: 'en4500_deck_cache_v1',
+      DECK_META: 'en4500_deck_meta_v1',
+      PROGRESS: 'en4500_fsrs_progress_v1',
+      SETTINGS: 'en4500_settings_v1',
+      STATS: 'en4500_stats_v1'
+    };
+
+    const appState = {
+      deck: [],
+      deckMeta: { version: 1, source: 'встроенная' },
+      progress: {},
+      settings: {
+        rate: 1.0,
+        pauseSec: 3,
+        postPauseSec: 2,
+        fullContext: true,
+        mode: 'auto'
+      },
+      stats: {
+        date: new Date().toISOString().slice(0, 10),
+        todayCount: 0
+      },
+      runtime: {
+        isRunning: false,
+        currentCard: null,
+        phase: 'idle',
+        cycleToken: 0,
+        activeTimers: [],
+        pauseIntervalId: null,
+        voiceEn: null,
+        voiceRu: null,
+        recognition: null,
+        recognitionSupported: false,
+        isListening: false,
+        wakeLock: null
+      }
+    };
+
+    function normalizeCards(rawCards) {
+      return rawCards
+        .filter(i => i && i.lemma && i.translation)
+        .map((i, idx) => ({
+          card_id: String(i.card_id || `en_${String(idx + 1).padStart(4, '0')}`),
+          rank: Number(i.rank) || (idx + 1),
+          lemma: String(i.lemma).trim(),
+          pos: String(i.pos || 'word').trim(),
+          ipa: String(i.ipa || '').trim(),
+          cefr: String(i.cefr || 'A1').trim(),
+          forms: String(i.forms || '').trim(),
+          translation: String(i.translation).trim(),
+          collocations: String(i.collocations || '').trim(),
+          example_en: String(i.example_en || '').trim(),
+          example_ru: String(i.example_ru || '').trim()
+        }));
+    }
+
+    function loadLocalState() {
+      try {
+        const savedDeck = localStorage.getItem(STORAGE_KEYS.DECK);
+        const savedMeta = localStorage.getItem(STORAGE_KEYS.DECK_META);
+        if (savedDeck) {
+          const parsed = JSON.parse(savedDeck);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            appState.deck = parsed;
+            appState.deckMeta = savedMeta ? JSON.parse(savedMeta) : { version: 1, source: 'кэш' };
+          }
+        }
+        if (!appState.deck.length) {
+          appState.deck = [...DEFAULT_DECK];
+          appState.deckMeta = { version: 1, source: 'встроенная' };
+        }
+
+        const savedProgress = localStorage.getItem(STORAGE_KEYS.PROGRESS);
+        appState.progress = savedProgress ? JSON.parse(savedProgress) : {};
+
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (savedSettings) {
+          appState.settings = { ...appState.settings, ...JSON.parse(savedSettings) };
+        }
+
+        const today = new Date().toISOString().slice(0, 10);
+        const savedStats = localStorage.getItem(STORAGE_KEYS.STATS);
+        if (savedStats) {
+          const parsed = JSON.parse(savedStats);
+          appState.stats = parsed.date === today ? parsed : { date: today, todayCount: 0 };
+        }
+      } catch (e) {
+        console.error('Ошибка чтения localStorage:', e);
+        appState.deck = [...DEFAULT_DECK];
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(appState.progress));
+        localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(appState.stats));
+      } catch (e) {}
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appState.settings));
+      } catch (e) {}
+    }
+
+    function saveDeckCache(cards, meta) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.DECK, JSON.stringify(cards));
+        localStorage.setItem(STORAGE_KEYS.DECK_META, JSON.stringify(meta));
+      } catch (e) {
+        showToast('Колода велика для кэша браузера', 'warn');
+      }
+    }
+
+    /**
+     * Автоматическая проверка и загрузка ./deck.json с сохранением прогресса FSRS
+     */
+    async function syncRemoteDeck(manualTrigger = false) {
+      const syncIcon = document.getElementById('syncIconTop');
+      if (syncIcon) syncIcon.classList.add('animate-spin');
+
+      try {
+        const res = await fetch(`./deck.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const rawCards = Array.isArray(data) ? data : (Array.isArray(data.cards) ? data.cards : null);
+        if (!rawCards || rawCards.length === 0) throw new Error('Пустой deck.json');
+
+        const remoteVersion = !Array.isArray(data) && data.version ? data.version : 1;
+        const normalized = normalizeCards(rawCards);
+        if (!normalized.length) throw new Error('Нет валидных карточек');
+
+        const prevCount = appState.deck.length;
+        const prevVersion = appState.deckMeta.version;
+
+        appState.deck = normalized;
+        appState.deckMeta = { version: remoteVersion, source: 'deck.json' };
+        saveDeckCache(normalized, appState.deckMeta);
+        updateStatsUI();
+
+        // Если текущая карточка обновилась — обновим её отображение без сброса FSRS
+        if (appState.runtime.currentCard) {
+          const updated = appState.deck.find(c => c.card_id === appState.runtime.currentCard.card_id);
+          if (updated) {
+            appState.runtime.currentCard = updated;
+            if (!appState.runtime.isRunning) renderCard(updated, false);
+          }
+        }
+
+        if (manualTrigger || remoteVersion !== prevVersion || normalized.length !== prevCount) {
+          showToast(`Колода обновлена: v${remoteVersion} · ${normalized.length} слов`, 'success');
+        }
+      } catch (err) {
+        if (manualTrigger) {
+          showToast('Нет сети или файл deck.json не найден (работаем офлайн)', 'info');
+        }
+      } finally {
+        if (syncIcon) syncIcon.classList.remove('animate-spin');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 4. ЭКРАН ВХОДА ПО ПАРОЛЮ (ACCESS GATE)
+     * =========================================================================
+     */
+    function checkAccessGate() {
+      const savedToken = localStorage.getItem(STORAGE_KEYS.AUTH);
+      if (savedToken === ACCESS_PASSWORD) {
+        unlockApp();
+      } else {
+        document.getElementById('accessGate').classList.remove('hidden');
+        document.getElementById('appShell').classList.add('hidden');
+      }
+    }
+
+    function unlockApp() {
+      document.getElementById('accessGate').classList.add('hidden');
+      const shell = document.getElementById('appShell');
+      shell.classList.remove('hidden');
+      shell.classList.add('flex');
+      syncRemoteDeck(false);
+    }
+
+    function lockApp() {
+      pauseSession();
+      localStorage.removeItem(STORAGE_KEYS.AUTH);
+      closeModal('settingsModal');
+      document.getElementById('accessInput').value = '';
+      document.getElementById('accessError').classList.add('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('flex');
+      document.getElementById('accessGate').classList.remove('hidden');
+    }
+
+    /**
+     * =========================================================================
+     * 5. SCREEN WAKE LOCK API (ЭКРАН НЕ ГАСНЕТ В ДОРОГЕ)
+     * =========================================================================
+     */
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      try {
+        if (!appState.runtime.wakeLock) {
+          appState.runtime.wakeLock = await navigator.wakeLock.request('screen');
+          appState.runtime.wakeLock.addEventListener('release', () => {
+            appState.runtime.wakeLock = null;
+          });
+        }
+      } catch (e) {}
+    }
+
+    async function releaseWakeLock() {
+      try {
+        if (appState.runtime.wakeLock) {
+          await appState.runtime.wakeLock.release();
+          appState.runtime.wakeLock = null;
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && appState.runtime.isRunning) {
+        requestWakeLock();
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 6. УПРОЩЁННЫЙ АЛГОРИТМ FSRS (3 КНОПКИ)
+     * =========================================================================
+     */
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    function getCardState(cardId) {
+      return appState.progress[cardId] || {
+        stability: 0, difficulty: 5.0, intervalDays: 0, reps: 0, lapses: 0, due: 0
+      };
+    }
+
+    function computeNextFSRS(prev, rating) {
+      const now = Date.now();
+      let { stability, difficulty, reps, lapses } = prev;
+
+      if (rating === 1) {
+        lapses += 1;
+        difficulty = Math.min(10, difficulty + 1.2);
+        stability = Math.max(0.2, stability * 0.35);
+        return { stability, difficulty, intervalDays: 0, reps, lapses, due: now + 60 * 1000 };
+      }
+
+      if (reps === 0) {
+        stability = rating === 3 ? 4.0 : 1.0;
+        if (rating === 3) difficulty = Math.max(1, difficulty - 0.8);
+        reps = 1;
+      } else {
+        const factor = rating === 3 ? 2.6 : 1.9;
+        const diffMod = Math.max(1.15, factor - (difficulty - 5) * 0.08);
+        stability = Math.min(365, Math.max(1, stability * diffMod));
+        difficulty = Math.max(1, difficulty - (rating === 3 ? 0.5 : 0.1));
+        reps += 1;
+      }
+
+      const intervalDays = Math.round(stability);
+      return { stability, difficulty, intervalDays, reps, lapses, due: now + intervalDays * DAY_MS };
+    }
+
+    function formatIntervalLabel(days, isForgot = false) {
+      if (isForgot) return '1 мин';
+      if (days < 1) return '< 1 дн';
+      if (days === 1) return '1 дн';
+      if (days < 30) return `${days} дн`;
+      return `${Math.round(days / 30)} мес`;
+    }
+
+    function pickNextCard(excludeCardId = null) {
+      const now = Date.now();
+      const dueCards = [];
+      const newCards = [];
+
+      for (const card of appState.deck) {
+        const st = appState.progress[card.card_id];
+        if (!st) newCards.push(card);
+        else if (st.due <= now) dueCards.push({ card, due: st.due });
+      }
+
+      if (dueCards.length > 0) {
+        dueCards.sort((a, b) => a.due - b.due);
+        return (dueCards.find(i => i.card.card_id !== excludeCardId) || dueCards[0]).card;
+      }
+
+      if (newCards.length > 0) {
+        newCards.sort((a, b) => (a.rank || 99999) - (b.rank || 99999));
+        return newCards.find(c => c.card_id !== excludeCardId) || newCards[0];
+      }
+
+      const sortedAll = [...appState.deck].sort((a, b) => getCardState(a.card_id).due - getCardState(b.card_id).due);
+      return sortedAll.find(c => c.card_id !== excludeCardId) || sortedAll[0];
+    }
+
+    /**
+     * =========================================================================
+     * 7. ОЧЕРЕДЬ TTS (en-US / ru-RU) И ГОЛОСОВОЕ УПРАВЛЕНИЕ
+     * =========================================================================
+     */
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const load = () => {
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices.length) return;
+        appState.runtime.voiceEn =
+          voices.find(v => v.lang === 'en-US' && /Samantha|Ava|Allison|Google US English|Natural/i.test(v.name)) ||
+          voices.find(v => v.lang === 'en-US') ||
+          voices.find(v => v.lang.startsWith('en')) || null;
+        appState.runtime.voiceRu =
+          voices.find(v => v.lang === 'ru-RU' && /Milena|Yuri|Google|Natural/i.test(v.name)) ||
+          voices.find(v => v.lang === 'ru-RU') ||
+          voices.find(v => v.lang.startsWith('ru')) || null;
+      };
+      load();
+      window.speechSynthesis.onvoiceschanged = load;
+    }
+
+    function sleepSafe(ms, token) {
+      return new Promise((resolve) => {
+        if (token !== appState.runtime.cycleToken) return resolve(false);
+        const id = setTimeout(() => resolve(token === appState.runtime.cycleToken), ms);
+        appState.runtime.activeTimers.push(id);
+      });
+    }
+
+    function speakText(text, lang, rate, token) {
+      return new Promise((resolve) => {
+        if (token !== appState.runtime.cycleToken) return resolve(false);
+        const cleanText = String(text || '').trim();
+        if (!('speechSynthesis' in window) || !cleanText) {
+          return sleepSafe(400, token).then(resolve);
+        }
+
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = lang;
+          utter.rate = rate;
+          if (lang === 'en-US' && appState.runtime.voiceEn) utter.voice = appState.runtime.voiceEn;
+          if (lang === 'ru-RU' && appState.runtime.voiceRu) utter.voice = appState.runtime.voiceRu;
+
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            resolve(token === appState.runtime.cycleToken);
+          };
+
+          utter.onend = finish;
+          utter.onerror = finish;
+
+          const guardId = setTimeout(finish, Math.max(3500, cleanText.length * 145));
+          appState.runtime.activeTimers.push(guardId);
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    function buildFormsSpeech(lemma, formsStr) {
+      if (!formsStr) return '';
+      const parts = formsStr.split(/[—–\-;]+/).map(s => s.trim()).filter(Boolean);
+      return [lemma, ...parts].join(', ');
+    }
+
+    function parseCollocations(collocationsStr) {
+      if (!collocationsStr) return [];
+      return collocationsStr
+        .split(';')
+        .map(item => item.trim())
+        .filter(Boolean)
+        .map(item => {
+          const parts = item.split(/\s*[—–]\s*|\s+-\s+/);
+          return { en: (parts[0] || '').trim(), ru: (parts[1] || '').trim() };
+        })
+        .filter(pair => pair.en);
+    }
+
+    function initSpeechRecognition() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        appState.runtime.recognitionSupported = false;
+        if (appState.settings.mode === 'voice') {
+          appState.settings.mode = 'auto';
+          saveSettings();
+        }
+        return;
+      }
+
+      appState.runtime.recognitionSupported = true;
+      const rec = new SR();
+      rec.lang = 'ru-RU';
+      rec.continuous = false;
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
+
+      rec.onstart = () => {
+        appState.runtime.isListening = true;
+        updateVoiceUI('Слушаю: «Забыл», «Помню», «Легко», «Повтори», «Пауза»', true, false);
+      };
+
+      rec.onresult = (event) => {
+        appState.runtime.isListening = false;
+        const transcripts = [];
+        for (let i = 0; i < event.results[0].length; i++) {
+          transcripts.push(event.results[0][i].transcript.toLowerCase().trim());
+        }
+        handleVoiceCommand(transcripts.join(' '));
+      };
+
+      rec.onerror = (event) => {
+        appState.runtime.isListening = false;
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          updateVoiceUI('Нет доступа к микрофону', false, true);
+        } else if (event.error === 'no-speech') {
+          if (appState.runtime.isRunning && appState.settings.mode === 'voice' && appState.runtime.phase === 'listening') {
+            setTimeout(() => {
+              if (appState.runtime.isRunning && appState.runtime.phase === 'listening') startListening();
+            }, 350);
+          }
+        } else if (event.error !== 'aborted') {
+          updateVoiceUI('Микрофон недоступен', false, true);
+        }
+      };
+
+      rec.onend = () => { appState.runtime.isListening = false; };
+      appState.runtime.recognition = rec;
+    }
+
+    function startListening() {
+      if (!appState.runtime.recognitionSupported || !appState.runtime.recognition) {
+        updateVoiceUI('Микрофон не поддерживается браузером', false, true);
+        return;
+      }
+      try { appState.runtime.recognition.start(); } catch (e) {}
+    }
+
+    function stopListening() {
+      if (appState.runtime.recognition && appState.runtime.isListening) {
+        try { appState.runtime.recognition.abort(); } catch (e) {}
+      }
+      appState.runtime.isListening = false;
+    }
+
+    function handleVoiceCommand(text) {
+      updateVoiceUI(`Распознано: «${text}»`, false, false);
+      if (/весь контекст|полный контекст/.test(text)) {
+        toggleFullContext();
+        replayAnswerAudio();
+      } else if (/забыл|не помню|сложно|плохо|снова|один/.test(text)) {
+        rateCurrentCard(1);
+      } else if (/легко|просто|изи|три/.test(text)) {
+        rateCurrentCard(3);
+      } else if (/помню|знаю|да|хорошо|два|дальше|следующ/.test(text)) {
+        rateCurrentCard(2);
+      } else if (/повтор|контекст|ещё раз|еще раз/.test(text)) {
+        replayAnswerAudio();
+      } else if (/пауза|стоп|хватит|останови/.test(text)) {
+        pauseSession();
+      } else {
+        updateVoiceUI(`Не понял «${text}». Скажите: Забыл / Помню / Легко`, false, false);
+        setTimeout(() => {
+          if (appState.runtime.isRunning && appState.runtime.phase === 'listening') startListening();
+        }, 700);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. ЦИКЛ ОЗВУЧКИ КАРТОЧКИ (КРАТКО vs ВЕСЬ КОНТЕКСТ)
+     * =========================================================================
+     */
+    function clearHighlights() {
+      ['secLemma', 'secForms', 'secTranslation', 'secCollocations', 'secExampleEn', 'secExampleRu'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('speak-active');
+      });
+    }
+
+    function highlightSection(id) {
+      clearHighlights();
+      const el = document.getElementById(id);
+      if (el) el.classList.add('speak-active');
+    }
+
+    function cancelActiveCycle() {
+      appState.runtime.cycleToken += 1;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopListening();
+      clearInterval(appState.runtime.pauseIntervalId);
+      appState.runtime.activeTimers.forEach(id => clearTimeout(id));
+      appState.runtime.activeTimers = [];
+      clearHighlights();
+      setPauseBar(0);
+    }
+
+    function waitWithProgress(seconds, token) {
+      return new Promise((resolve) => {
+        const totalMs = seconds * 1000;
+        const start = Date.now();
+        setPauseBar(0);
+
+        appState.runtime.pauseIntervalId = setInterval(() => {
+          if (token !== appState.runtime.cycleToken) {
+            clearInterval(appState.runtime.pauseIntervalId);
+            return;
+          }
+          const elapsed = Date.now() - start;
+          setPauseBar(Math.min(100, (elapsed / totalMs) * 100));
+          const left = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
+          setPhase('thinking', `Вспомните… ${left} с`);
+        }, 60);
+
+        const id = setTimeout(() => {
+          clearInterval(appState.runtime.pauseIntervalId);
+          setPauseBar(100);
+          resolve(token === appState.runtime.cycleToken);
+        }, totalMs);
+        appState.runtime.activeTimers.push(id);
+      });
+    }
+
+    async function speakAnswerPhase(card, token) {
+      const enRate = appState.settings.rate;
+      const ruRate = Math.min(1.15, Math.max(0.95, enRate + 0.05));
+      revealCardBack(true);
+
+      if (!appState.settings.fullContext) {
+        highlightSection('secTranslation');
+        setPhase('speaking', 'Перевод (RU)');
+        if (!(await speakText(card.translation, 'ru-RU', ruRate, token))) return false;
+
+        if (card.example_en) {
+          if (!(await sleepSafe(350, token))) return false;
+          highlightSection('secExampleEn');
+          setPhase('speaking', 'Пример (EN)');
+          if (!(await speakText(card.example_en, 'en-US', enRate, token))) return false;
+        }
+        clearHighlights();
+        return true;
+      }
+
+      // РЕЖИМ «ВЕСЬ КОНТЕКСТ»
+      if (card.forms && card.forms.trim()) {
+        highlightSection('secForms');
+        setPhase('speaking', 'Формы глагола');
+        if (!(await speakText('Формы:', 'ru-RU', ruRate, token))) return false;
+        if (!(await sleepSafe(280, token))) return false;
+        if (!(await speakText(buildFormsSpeech(card.lemma, card.forms), 'en-US', enRate, token))) return false;
+        if (!(await sleepSafe(400, token))) return false;
+      }
+
+      highlightSection('secTranslation');
+      setPhase('speaking', 'Перевод (RU)');
+      if (!(await speakText(card.translation, 'ru-RU', ruRate, token))) return false;
+      if (!(await sleepSafe(400, token))) return false;
+
+      const pairs = parseCollocations(card.collocations);
+      if (pairs.length > 0) {
+        highlightSection('secCollocations');
+        setPhase('speaking', 'Сочетания и фразовые');
+        if (!(await speakText('Сочетания:', 'ru-RU', ruRate, token))) return false;
+        if (!(await sleepSafe(300, token))) return false;
+
+        for (let i = 0; i < pairs.length; i++) {
+          if (!(await speakText(pairs[i].en, 'en-US', enRate, token))) return false;
+          if (pairs[i].ru) {
+            if (!(await sleepSafe(280, token))) return false;
+            if (!(await speakText(pairs[i].ru, 'ru-RU', ruRate, token))) return false;
+          }
+          if (i < pairs.length - 1 && !(await sleepSafe(380, token))) return false;
+        }
+        if (!(await sleepSafe(420, token))) return false;
+      }
+
+      if (card.example_en) {
+        highlightSection('secExampleEn');
+        setPhase('speaking', 'Пример (EN)');
+        if (!(await speakText('Пример:', 'ru-RU', ruRate, token))) return false;
+        if (!(await sleepSafe(280, token))) return false;
+        if (!(await speakText(card.example_en, 'en-US', enRate, token))) return false;
+        if (!(await sleepSafe(380, token))) return false;
+      }
+
+      if (card.example_ru) {
+        highlightSection('secExampleRu');
+        setPhase('speaking', 'Перевод примера (RU)');
+        if (!(await speakText(card.example_ru, 'ru-RU', ruRate, token))) return false;
+      }
+
+      clearHighlights();
+      return true;
+    }
+
+    async function finishCardAfterAnswer(token) {
+      if (token !== appState.runtime.cycleToken || !appState.runtime.isRunning) return;
+
+      if (appState.settings.mode === 'auto') {
+        const waitSec = appState.settings.postPauseSec;
+        setPhase('waiting', `Дальше через ${waitSec} с…`);
+        updateVoiceUI(`Авто-поток: переход через ${waitSec} с`, false, false);
+        const ok = await sleepSafe(waitSec * 1000, token);
+        if (!ok || !appState.runtime.isRunning) return;
+        rateCurrentCard(2, true);
+      } else {
+        setPhase('listening', 'Жду команду…');
+        if (appState.runtime.recognitionSupported) startListening();
+        else updateVoiceUI('Микрофон недоступен — нажмите кнопку или перейдите в Авто-поток', false, true);
+      }
+    }
+
+    async function runCardCycle(card) {
+      cancelActiveCycle();
+      const token = appState.runtime.cycleToken;
+      appState.runtime.currentCard = card;
+      renderCard(card, false);
+
+      highlightSection('secLemma');
+      setPhase('speaking', 'Слово (EN)');
+      if (!(await speakText(card.lemma, 'en-US', appState.settings.rate, token)) || !appState.runtime.isRunning) return;
+      clearHighlights();
+
+      if (!(await waitWithProgress(appState.settings.pauseSec, token)) || !appState.runtime.isRunning) return;
+      if (!(await speakAnswerPhase(card, token)) || !appState.runtime.isRunning) return;
+      await finishCardAfterAnswer(token);
+    }
+
+    async function replayAnswerAudio() {
+      const card = appState.runtime.currentCard;
+      if (!card) return;
+      cancelActiveCycle();
+      const token = appState.runtime.cycleToken;
+      const wasRunning = appState.runtime.isRunning;
+
+      if (!(await speakAnswerPhase(card, token))) return;
+      if (wasRunning) await finishCardAfterAnswer(token);
+      else setPhase('idle', 'Готов');
+    }
+
+    function startSession() {
+      appState.runtime.isRunning = true;
+      updatePlayPauseButton();
+      requestWakeLock();
+      runCardCycle(appState.runtime.currentCard || pickNextCard());
+    }
+
+    function pauseSession() {
+      appState.runtime.isRunning = false;
+      cancelActiveCycle();
+      releaseWakeLock();
+      setPhase('idle', 'Пауза');
+      updateVoiceUI('Сессия на паузе. Нажмите «Старт»', false, false);
+      updatePlayPauseButton();
+    }
+
+    function togglePlayPause() {
+      if (appState.runtime.isRunning) pauseSession();
+      else startSession();
+    }
+
+    function toggleFullContext() {
+      appState.settings.fullContext = !appState.settings.fullContext;
+      saveSettings();
+      updateFullContextUI();
+      showToast(
+        appState.settings.fullContext
+          ? 'Весь контекст ВКЛ — формы, сочетания и перевод примера'
+          : 'Весь контекст ВЫКЛ — краткий режим',
+        'info'
+      );
+    }
+
+    function rateCurrentCard(rating, silent = false) {
+      const card = appState.runtime.currentCard;
+      if (!card) return;
+
+      const next = computeNextFSRS(getCardState(card.card_id), rating);
+      appState.progress[card.card_id] = next;
+
+      const today = new Date().toISOString().slice(0, 10);
+      if (appState.stats.date !== today) appState.stats = { date: today, todayCount: 0 };
+      appState.stats.todayCount += 1;
+      saveProgress();
+      updateStatsUI();
+
+      if (!silent) {
+        const labels = {
+          1: 'Забыл · вернётся через 1 мин',
+          2: `Помню · через ${formatIntervalLabel(next.intervalDays)}`,
+          3: `Легко · через ${formatIntervalLabel(next.intervalDays)}`
+        };
+        showToast(labels[rating], rating === 1 ? 'warn' : 'success');
+      }
+
+      const nextCard = pickNextCard(card.card_id);
+      if (appState.runtime.isRunning) {
+        runCardCycle(nextCard);
+      } else {
+        cancelActiveCycle();
+        appState.runtime.currentCard = nextCard;
+        renderCard(nextCard, false);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 9. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА (UI)
+     * =========================================================================
+     */
+    function renderCard(card, showBack) {
+      if (!card) return;
+      document.getElementById('cardRank').textContent = `#${card.rank || '—'}`;
+      document.getElementById('cardPos').textContent = card.pos || 'word';
+      document.getElementById('cardCefr').textContent = card.cefr || 'A1';
+      document.getElementById('cardFrontText').textContent = card.lemma;
+      document.getElementById('cardIpa').textContent = card.ipa || '';
+
+      const secForms = document.getElementById('secForms');
+      if (card.forms && card.forms.trim()) {
+        document.getElementById('cardForms').textContent = card.forms;
+        secForms.classList.remove('hidden');
+      } else {
+        secForms.classList.add('hidden');
+      }
+
+      document.getElementById('cardTranslation').textContent = card.translation;
+
+      const secColl = document.getElementById('secCollocations');
+      if (card.collocations && card.collocations.trim()) {
+        document.getElementById('cardCollocations').textContent = card.collocations;
+        secColl.classList.remove('hidden');
+      } else {
+        secColl.classList.add('hidden');
+      }
+
+      document.getElementById('cardExampleEn').textContent = card.example_en || '';
+      document.getElementById('cardExampleRu').textContent = card.example_ru || '';
+
+      revealCardBack(showBack);
+
+      const st = getCardState(card.card_id);
+      document.getElementById('intervalForgot').textContent = '1 мин · [1]';
+      document.getElementById('intervalRemember').textContent = `${formatIntervalLabel(computeNextFSRS(st, 2).intervalDays)} · [2]`;
+      document.getElementById('intervalEasy').textContent = `${formatIntervalLabel(computeNextFSRS(st, 3).intervalDays)} · [3]`;
+    }
+
+    function revealCardBack(show) {
+      const back = document.getElementById('cardBackArea');
+      back.classList.toggle('opacity-0', !show);
+      back.classList.toggle('pointer-events-none', !show);
+      back.classList.toggle('opacity-100', show);
+    }
+
+    function setPhase(phase, label) {
+      appState.runtime.phase = phase;
+      document.getElementById('phaseLabel').textContent = label;
+      const dot = document.getElementById('statusDot');
+      const ring = document.getElementById('pulseRing');
+
+      dot.className = 'relative w-2 h-2 rounded-full transition-colors';
+      ring.classList.add('hidden');
+
+      if (phase === 'speaking') {
+        dot.classList.add('bg-indigo-400');
+        ring.className = 'absolute inset-0 rounded-full bg-indigo-400 animate-pulse-ring';
+      } else if (phase === 'thinking') {
+        dot.classList.add('bg-amber-400');
+      } else if (phase === 'listening') {
+        dot.classList.add('bg-emerald-400');
+        ring.className = 'absolute inset-0 rounded-full bg-emerald-400 animate-pulse-ring';
+      } else {
+        dot.classList.add('bg-slate-500');
+      }
+    }
+
+    function setPauseBar(percent) {
+      document.getElementById('pauseProgressBar').style.width = `${percent}%`;
+    }
+
+    function updateVoiceUI(message, isActiveMic, showQuickAutoBtn = false) {
+      document.getElementById('voiceStatusText').textContent = message;
+      document.getElementById('micBadge').className = isActiveMic
+        ? 'w-2 h-2 rounded-full bg-emerald-400 animate-mic-active shrink-0'
+        : 'w-2 h-2 rounded-full bg-slate-600 shrink-0';
+      document.getElementById('btnQuickAuto').classList.toggle('hidden', !showQuickAutoBtn);
+    }
+
+    function updatePlayPauseButton() {
+      const isRun = appState.runtime.isRunning;
+      document.getElementById('iconPlay').classList.toggle('hidden', isRun);
+      document.getElementById('iconPause').classList.toggle('hidden', !isRun);
+      document.getElementById('btnPlayPauseText').textContent = isRun ? 'Пауза' : 'Старт';
+    }
+
+    function updateFullContextUI() {
+      const on = appState.settings.fullContext;
+      document.getElementById('btnFullContext').className = on
+        ? 'w-full py-2.5 px-3.5 rounded-2xl border border-indigo-500/45 bg-indigo-500/12 transition flex items-center justify-between gap-3 active:scale-[0.99]'
+        : 'w-full py-2.5 px-3.5 rounded-2xl border border-oled-border bg-oled-card transition flex items-center justify-between gap-3 active:scale-[0.99]';
+      document.getElementById('fullContextIconWrap').className = on
+        ? 'w-8 h-8 rounded-xl bg-indigo-500/25 text-indigo-300 flex items-center justify-center shrink-0 transition'
+        : 'w-8 h-8 rounded-xl bg-white/5 text-slate-400 flex items-center justify-center shrink-0 transition';
+      const badge = document.getElementById('fullContextBadge');
+      badge.textContent = on ? 'ВКЛ' : 'ВЫКЛ';
+      badge.className = on
+        ? 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-indigo-500/25 text-indigo-200'
+        : 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/5 text-slate-400';
+      document.getElementById('fullContextSwitch').className = `w-10 h-5 rounded-full relative transition-colors ${on ? 'bg-indigo-500' : 'bg-slate-700'}`;
+      document.getElementById('fullContextKnob').style.transform = on ? 'translateX(22px)' : 'translateX(2px)';
+      document.getElementById('fullContextDesc').textContent = on
+        ? 'Формы, сочетания, пример и перевод (режим «вслепую»)'
+        : 'Кратко: только слово, перевод и пример EN';
+    }
+
+    function updateModeUI() {
+      const isAuto = appState.settings.mode === 'auto';
+      document.getElementById('modeAutoBtn').className = isAuto
+        ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-indigo-600 text-white'
+        : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white';
+      document.getElementById('modeVoiceBtn').className = !isAuto
+        ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-indigo-600 text-white'
+        : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white';
+    }
+
+    function updateStatsUI() {
+      let learning = 0, mastered = 0;
+      for (const card of appState.deck) {
+        const st = appState.progress[card.card_id];
+        if (st) {
+          if (st.intervalDays >= 21) mastered += 1;
+          else learning += 1;
+        }
+      }
+      document.getElementById('statToday').textContent = appState.stats.todayCount;
+      document.getElementById('statLearning').textContent = learning;
+      document.getElementById('statMastered').textContent = mastered;
+      document.getElementById('statTotal').textContent = appState.deck.length;
+
+      const label = `Колода v${appState.deckMeta.version} · ${appState.deck.length} слов`;
+      document.getElementById('deckStatusBadge').textContent = label;
+      document.getElementById('settingsDeckInfo').textContent = `v${appState.deckMeta.version} · ${appState.deck.length} слов (${appState.deckMeta.source})`;
+    }
+
+    function syncSettingsModalUI() {
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        const active = parseFloat(btn.dataset.rate) === appState.settings.rate;
+        btn.className = active
+          ? 'rate-btn py-2 rounded-xl text-sm font-semibold border border-indigo-500 bg-indigo-500/20 text-white'
+          : 'rate-btn py-2 rounded-xl text-sm font-semibold border border-oled-border bg-oled-surface text-slate-300';
+      });
+      document.getElementById('pauseSlider').value = appState.settings.pauseSec;
+      document.getElementById('pauseValueLabel').textContent = `${appState.settings.pauseSec} сек`;
+      document.getElementById('postPauseSlider').value = appState.settings.postPauseSec;
+      document.getElementById('postPauseValueLabel').textContent = `${appState.settings.postPauseSec} сек`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-oled-surface border-white/15 text-slate-100',
+        success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200',
+        warn: 'bg-amber-950/95 border-amber-500/40 text-amber-200',
+        error: 'bg-rose-950/95 border-rose-500/40 text-rose-200'
+      };
+      el.className = `px-4 py-2.5 rounded-2xl border text-xs font-medium text-center shadow-xl transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    /**
+     * =========================================================================
+     * 10. ИМПОРТ / ЭКСПОРТ И СОБЫТИЯ
+     * =========================================================================
+     */
+    function handleJsonImport(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const rawCards = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : null);
+          if (!rawCards || !rawCards.length) throw new Error('Ожидается массив карточек или { version, cards }');
+          const valid = normalizeCards(rawCards);
+          if (!valid.length) throw new Error('Нужны поля lemma и translation');
+          const version = !Array.isArray(parsed) && parsed.version ? parsed.version : 1;
+
+          pauseSession();
+          appState.deck = valid;
+          appState.deckMeta = { version, source: 'импорт' };
+          saveDeckCache(valid, appState.deckMeta);
+          appState.runtime.currentCard = pickNextCard();
+          renderCard(appState.runtime.currentCard, false);
+          updateStatsUI();
+          closeModal('settingsModal');
+          showToast(`Импортировано слов: ${valid.length}`, 'success');
+        } catch (err) {
+          showToast(`Ошибка импорта: ${err.message}`, 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadTemplateJson() {
+      const payload = { version: 1, cards: DEFAULT_DECK };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'deck.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Файл deck.json скачан', 'success');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function bindEvents() {
+      // Экран пароля
+      document.getElementById('accessForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('accessInput').value.trim();
+        if (val === ACCESS_PASSWORD) {
+          localStorage.setItem(STORAGE_KEYS.AUTH, ACCESS_PASSWORD);
+          document.getElementById('accessError').classList.add('hidden');
+          unlockApp();
+        } else {
+          const err = document.getElementById('accessError');
+          const card = document.getElementById('accessCard');
+          err.classList.remove('hidden');
+          card.classList.remove('animate-shake');
+          void card.offsetWidth;
+          card.classList.add('animate-shake');
+        }
+      });
+
+      document.getElementById('btnTogglePass').addEventListener('click', () => {
+        const inp = document.getElementById('accessInput');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      // Основные кнопки
+      document.getElementById('btnFullContext').addEventListener('click', toggleFullContext);
+      document.getElementById('btnPlayPause').addEventListener('click', togglePlayPause);
+      document.getElementById('btnReplayAnswer').addEventListener('click', replayAnswerAudio);
+      document.getElementById('btnRevealManual').addEventListener('click', () => revealCardBack(true));
+      document.getElementById('btnForgot').addEventListener('click', () => rateCurrentCard(1));
+      document.getElementById('btnRemember').addEventListener('click', () => rateCurrentCard(2));
+      document.getElementById('btnEasy').addEventListener('click', () => rateCurrentCard(3));
+
+      document.getElementById('btnCheckUpdatesTop').addEventListener('click', () => syncRemoteDeck(true));
+      document.getElementById('btnCheckUpdatesModal').addEventListener('click', () => syncRemoteDeck(true));
+
+      const switchToAuto = () => {
+        appState.settings.mode = 'auto';
+        saveSettings();
+        updateModeUI();
+        updateVoiceUI('Режим «Авто-поток» активен', false, false);
+        if (appState.runtime.isRunning) runCardCycle(appState.runtime.currentCard);
+      };
+
+      document.getElementById('modeAutoBtn').addEventListener('click', switchToAuto);
+      document.getElementById('btnQuickAuto').addEventListener('click', switchToAuto);
+      document.getElementById('modeVoiceBtn').addEventListener('click', () => {
+        appState.settings.mode = 'voice';
+        saveSettings();
+        updateModeUI();
+        if (appState.runtime.isRunning) runCardCycle(appState.runtime.currentCard);
+      });
+
+      // Настройки
+      document.getElementById('btnOpenSettings').addEventListener('click', () => {
+        syncSettingsModalUI();
+        openModal('settingsModal');
+      });
+      document.getElementById('btnCloseSettings').addEventListener('click', () => closeModal('settingsModal'));
+      document.getElementById('settingsModal').addEventListener('click', (e) => {
+        if (e.target.id === 'settingsModal') closeModal('settingsModal');
+      });
+
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.settings.rate = parseFloat(btn.dataset.rate);
+          saveSettings();
+          syncSettingsModalUI();
+        });
+      });
+
+      document.getElementById('pauseSlider').addEventListener('input', (e) => {
+        appState.settings.pauseSec = parseInt(e.target.value, 10);
+        document.getElementById('pauseValueLabel').textContent = `${appState.settings.pauseSec} сек`;
+        saveSettings();
+      });
+
+      document.getElementById('postPauseSlider').addEventListener('input', (e) => {
+        appState.settings.postPauseSec = parseInt(e.target.value, 10);
+        document.getElementById('postPauseValueLabel').textContent = `${appState.settings.postPauseSec} сек`;
+        saveSettings();
+      });
+
+      document.getElementById('fileImportJson').addEventListener('change', (e) => {
+        handleJsonImport(e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('btnDownloadTemplate').addEventListener('click', downloadTemplateJson);
+      document.getElementById('btnLogout').addEventListener('click', lockApp);
+
+      // Сброс
+      document.getElementById('btnAskReset').addEventListener('click', () => {
+        closeModal('settingsModal');
+        openModal('confirmResetModal');
+      });
+      document.getElementById('btnCancelReset').addEventListener('click', () => closeModal('confirmResetModal'));
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        pauseSession();
+        appState.progress = {};
+        appState.stats = { date: new Date().toISOString().slice(0, 10), todayCount: 0 };
+        saveProgress();
+        appState.runtime.currentCard = pickNextCard();
+        renderCard(appState.runtime.currentCard, false);
+        updateStatsUI();
+        closeModal('confirmResetModal');
+        showToast('Прогресс сброшен', 'info');
+      });
+
+      // Горячие клавиши
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (!document.getElementById('accessGate').classList.contains('hidden')) return;
+        if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
+        else if (e.key === '1') rateCurrentCard(1);
+        else if (e.key === '2') rateCurrentCard(2);
+        else if (e.key === '3') rateCurrentCard(3);
+        else if (e.key.toLowerCase() === 'r' || e.key.toLowerCase() === 'к') replayAnswerAudio();
+      });
+    }
+
+    function initApp() {
+      loadLocalState();
+      initVoices();
+      initSpeechRecognition();
+      bindEvents();
+      updateFullContextUI();
+      updateModeUI();
+      updateStatsUI();
+      appState.runtime.currentCard = pickNextCard();
+      renderCard(appState.runtime.currentCard, false);
+      checkAccessGate();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
