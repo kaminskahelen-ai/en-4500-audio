@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>English 4500 · Hands-Free v4.9</title>
+  <title>English 4500 · Hands-Free v5.0</title>
 
   <!-- Настройки PWA и полноэкранного режима для iPhone (iOS Home Screen) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1011,7 +1011,7 @@
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
       <div class="lock-logo">EN</div>
-      <div class="lock-title">English 4500 <span class="ver-badge">v4.9</span></div>
+      <div class="lock-title">English 4500 <span class="ver-badge">v5.0</span></div>
       <div class="lock-sub">Аудио-тренажёр Hands-Free · введите пароль</div>
       <input id="lockInput" class="lock-input" type="password" placeholder="Пароль" autocomplete="current-password" />
       <div id="lockError" class="lock-error"></div>
@@ -1028,7 +1028,7 @@
         <div class="brand-info">
           <div class="brand-title-row">
             <span class="brand-name">English 4500</span>
-            <span id="appVersionBadge" class="ver-badge">v4.9</span>
+            <span id="appVersionBadge" class="ver-badge">v5.0</span>
           </div>
           <button id="deckSubtitle" type="button" class="brand-sub" title="Сменить колоду">Демо v1 · 30 слов</button>
         </div>
@@ -1042,7 +1042,7 @@
 
         <button id="btnSync" type="button" class="icon-btn" title="Проверить обновления и deck.json">
           <svg id="syncIcon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v5.09" />
           </svg>
         </button>
 
@@ -1177,14 +1177,14 @@
           <span class="rate-title">Знаю</span>
           <span id="subEasy" class="rate-sub">4 дн</span>
         </button>
-        <div class="rate-words">легко<br>один раз</div>
+        <div class="rate-words">легко, один</div>
       </div>
       <div class="rate-col good">
         <button id="btnRateGood" type="button" class="rate-btn good">
           <span class="rate-title">Помню</span>
           <span id="subGood" class="rate-sub">1 дн</span>
         </button>
-        <div class="rate-words">трудно, почти<br>два</div>
+        <div class="rate-words">трудно, почти, два</div>
       </div>
       <div class="rate-col again">
         <button id="btnRateAgain" type="button" class="rate-btn again">
@@ -1200,7 +1200,7 @@
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">Настройки · v4.9</div>
+        <div class="modal-title">Настройки · v5.0</div>
         <button id="btnCloseSettings" type="button" class="close-btn">✕</button>
       </div>
 
@@ -1209,7 +1209,7 @@
           <div class="btn-force-title">Принудительно обновить программу</div>
           <div class="btn-force-sub">Очистит кэш · Прогресс и пароль сохранятся</div>
         </div>
-        <span class="ver-badge">v4.9</span>
+        <span class="ver-badge">v5.0</span>
       </button>
 
       <!-- КОЛОДЫ -->
@@ -1279,7 +1279,7 @@
     (function () {
       'use strict';
 
-      const APP_VERSION = '4.9';
+      const APP_VERSION = '5.0';
       const ACCESS_PASSWORD = 'english2026';
 
       const LS = {
@@ -1750,13 +1750,13 @@
         // 2. ПОМНЮ, ТРУДНО, ПОЧТИ, 2 -> 1 день. Раньше «знаю»: «почти знаю» — это «почти»
         if (hasSub(['помню', 'вспомнил', 'не легко', 'нелегко']) ||
             (short && !hasSub(['не трудно', 'нетрудно']) &&
-              (hasSub(['почти', 'с трудом', 'хорошо', 'норм', 'good']) || hasToken(['трудно', 'да', 'ок', '2', 'два', 'второе'])))) {
+              (hasSub(['почти', 'с трудом']) || hasToken(['трудно', 'good', '2', 'два', 'второе'])))) {
           return 'good';
         }
         // 3. ЗНАЮ, ЛЕГКО, ОДИН (РАЗ) -> 4 дня
         if (hasToken(['легко', 'лехко', 'лигко', 'легка', 'easy']) ||
-            (short && (hasSub(['знаю', 'нетрудно', 'не трудно', 'лего', 'лихо', 'дальше', 'следующ', 'next']) ||
-              hasToken(['изи', '1', 'один', 'раз', 'первое'])))) {
+            (short && (hasSub(['знаю', 'нетрудно', 'не трудно']) ||
+              hasToken(['лего', 'лихо', '1', 'один', 'раз', 'первое'])))) {
           return 'easy';
         }
         // 4. repeat (Повтор)
@@ -2515,6 +2515,7 @@
           };
           lsSet(LS.DECK, JSON.stringify(list));
           lsSet(LS.DECK_META, JSON.stringify(mainMeta));
+          await syncSharedDecks();
           if (activeDeckId !== 'main') {
             logEvent('Sync: общая колода обновлена (' + list.length + '), выбрана своя');
             renderDeckList();
@@ -2582,6 +2583,37 @@
       // ============================================================
       // СВОИ КОЛОДЫ: ЗАГРУЗКА, ПЕРЕКЛЮЧЕНИЕ, УДАЛЕНИЕ
       // ============================================================
+      // Дополнительные общие колоды: файл decks.json на сайте
+      // [{ "file": "deck-b2c1.json", "name": "…" }]. Хранятся как свои, но без кнопки «Удалить».
+      async function syncSharedDecks() {
+        try {
+          const res = await fetch('./decks.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) return;
+          const listed = await res.json();
+          if (!Array.isArray(listed)) return;
+          for (let i = 0; i < listed.length; i++) {
+            const file = String(listed[i] && listed[i].file || '');
+            if (!/^[\w.-]+\.json$/.test(file) || file === 'deck.json') continue;
+            const r = await fetch('./' + file + '?t=' + Date.now(), { cache: 'no-store' });
+            if (!r.ok) continue;
+            const data = await r.json();
+            const cards = Array.isArray(data) ? data : data.cards;
+            if (!Array.isArray(cards) || !cards.length) continue;
+            const id = 'gh_' + file.replace(/\.json$/, '');
+            try { localStorage.setItem(LS.DECK_DATA + id, JSON.stringify(cards)); } catch (e) { continue; }
+            const info = { id: id, name: String(listed[i].name || data.name || file), count: cards.length, shared: true };
+            const at = myDecks.findIndex(function (x) { return x.id === id; });
+            if (at >= 0) myDecks[at] = info; else myDecks.push(info);
+            if (activeDeckId === id) { deck = cards; deckMeta = { name: info.name, version: '1' }; updateStatsUI(); }
+          }
+          lsSet(LS.DECK_LIST, JSON.stringify(myDecks));
+          renderDeckList();
+          logEvent('Sync: общих колод в списке ' + listed.length);
+        } catch (e) {
+          logEvent('Sync decks.json: ' + (e.message || e));
+        }
+      }
+
       function readDeck(key) {
         try {
           const d = JSON.parse(lsGet(key, 'null'));
@@ -2647,7 +2679,7 @@
           name.textContent = (d.id === activeDeckId ? '✓ ' : '') + d.name;
           const info = document.createElement('div');
           info.className = 'deck-info';
-          info.textContent = 'Слов: ' + d.count + ' · начато: ' + seen + (d.id === 'main' ? ' · общая' : '');
+          info.textContent = 'Слов: ' + d.count + ' · начато: ' + seen + (d.id === 'main' || d.shared ? ' · общая' : '');
           pick.appendChild(name);
           pick.appendChild(info);
           pick.addEventListener('click', function () {
@@ -2656,7 +2688,7 @@
           });
           row.appendChild(pick);
 
-          if (d.id !== 'main') {
+          if (d.id !== 'main' && !d.shared) {
             const del = document.createElement('button');
             del.type = 'button';
             del.className = 'deck-del';
