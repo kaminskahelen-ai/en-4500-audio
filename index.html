@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>English 4500 · Hands-Free v4.8</title>
+  <title>English 4500 · Hands-Free v4.9</title>
 
   <!-- Настройки PWA и полноэкранного режима для iPhone (iOS Home Screen) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -904,6 +904,25 @@
       gap: 8px;
     }
 
+    .brand-info { min-width: 0; }
+    button.brand-sub { display: block; max-width: 100%; text-align: left; padding: 2px 0; }
+    .deck-list { display: flex; flex-direction: column; gap: 6px; }
+    .deck-item { display: flex; gap: 6px; }
+    .deck-pick {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .deck-pick.active { border-color: var(--indigo-border); background: var(--indigo-soft); }
+    .deck-name { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    .deck-info { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .deck-del { padding: 0 12px; border-radius: 11px; border: 1px solid var(--border); font-size: 12px; color: #fda4af; }
+    .deck-hint { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
     .btn-sec {
       padding: 9px 11px;
       border-radius: 11px;
@@ -992,7 +1011,7 @@
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
       <div class="lock-logo">EN</div>
-      <div class="lock-title">English 4500 <span class="ver-badge">v4.8</span></div>
+      <div class="lock-title">English 4500 <span class="ver-badge">v4.9</span></div>
       <div class="lock-sub">Аудио-тренажёр Hands-Free · введите пароль</div>
       <input id="lockInput" class="lock-input" type="password" placeholder="Пароль" autocomplete="current-password" />
       <div id="lockError" class="lock-error"></div>
@@ -1009,9 +1028,9 @@
         <div class="brand-info">
           <div class="brand-title-row">
             <span class="brand-name">English 4500</span>
-            <span id="appVersionBadge" class="ver-badge">v4.8</span>
+            <span id="appVersionBadge" class="ver-badge">v4.9</span>
           </div>
-          <div id="deckSubtitle" class="brand-sub">Демо v1 · 30 слов</div>
+          <button id="deckSubtitle" type="button" class="brand-sub" title="Сменить колоду">Демо v1 · 30 слов</button>
         </div>
       </div>
 
@@ -1181,7 +1200,7 @@
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">Настройки · v4.8</div>
+        <div class="modal-title">Настройки · v4.9</div>
         <button id="btnCloseSettings" type="button" class="close-btn">✕</button>
       </div>
 
@@ -1190,8 +1209,17 @@
           <div class="btn-force-title">Принудительно обновить программу</div>
           <div class="btn-force-sub">Очистит кэш · Прогресс и пароль сохранятся</div>
         </div>
-        <span class="ver-badge">v4.8</span>
+        <span class="ver-badge">v4.9</span>
       </button>
+
+      <!-- КОЛОДЫ -->
+      <div class="setting-group">
+        <div class="setting-row"><span>Колоды</span></div>
+        <div id="deckList" class="deck-list"></div>
+        <button id="btnAddDeck" type="button" class="btn-sec">+ Загрузить свою колоду (CSV или JSON)</button>
+        <input id="deckFile" type="file" accept=".csv,.tsv,.txt,.json,text/csv,text/plain,application/json" class="hidden" />
+        <div class="deck-hint">У каждой колоды свой прогресс. Свои колоды хранятся только на этом телефоне.</div>
+      </div>
 
       <!-- ИЗОЛИРОВАННЫЙ ТЕСТ МИКРОФОНА -->
       <div class="setting-group">
@@ -1230,7 +1258,7 @@
           <button id="btnExportProgress" type="button" class="btn-sec">Экспорт (копировать)</button>
           <button id="btnImportProgress" type="button" class="btn-sec">Импорт JSON</button>
         </div>
-        <button id="btnResetProgress" type="button" class="btn-danger">Сбросить прогресс</button>
+        <button id="btnResetProgress" type="button" class="btn-danger">Сбросить прогресс этой колоды</button>
       </div>
 
       <!-- ДИАГНОСТИЧЕСКИЙ ЛОГ -->
@@ -1251,7 +1279,7 @@
     (function () {
       'use strict';
 
-      const APP_VERSION = '4.8';
+      const APP_VERSION = '4.9';
       const ACCESS_PASSWORD = 'english2026';
 
       const LS = {
@@ -1259,7 +1287,10 @@
         SETTINGS: 'en4500_settings_v43',
         PROGRESS: 'en4500_fsrs_progress',
         DECK: 'en4500_custom_deck',
-        DECK_META: 'en4500_deck_meta'
+        DECK_META: 'en4500_deck_meta',
+        DECK_LIST: 'en4500_my_decks',     // [{ id, name, count }] — колоды, загруженные на этот телефон
+        DECK_DATA: 'en4500_my_deck_',     // + id: карточки своей колоды
+        ACTIVE: 'en4500_active_deck'      // 'main' или id своей колоды
       };
 
       // ВСТРОЕННАЯ ДЕМО-КОЛОДА: 30 ВЫСОКОЧАСТОТНЫХ АНГЛИЙСКИХ ГЛАГОЛОВ
@@ -1331,6 +1362,8 @@
       let ttsDropStreak = 0;
       let wakeLock = null;
       let resumeOnShow = false;
+      let activeDeckId = 'main';    // 'main' — общая колода с сайта
+      let myDecks = [];
       const snoozed = {};           // id карточки -> до какого времени не показывать
 
       let testRec = null;
@@ -1550,7 +1583,7 @@
         byId('statLearning').textContent = learning;
         byId('statGraduated').textContent = graduated;
         byId('statTotal').textContent = deck.length;
-        byId('deckSubtitle').textContent = deckMeta.name + ' · ' + deck.length + ' слов';
+        byId('deckSubtitle').textContent = '▾ ' + deckMeta.name + ' · ' + deck.length;
       }
 
       function setStatus(dotClass, label) {
@@ -2476,14 +2509,22 @@
           const list = Array.isArray(data) ? data : (Array.isArray(data.cards) ? data.cards : null);
           if (!list || !list.length) throw new Error('Пустой deck.json');
 
-          deck = list;
-          deckMeta = {
+          const mainMeta = {
             name: (!Array.isArray(data) && data.name) ? data.name : 'deck.json',
             version: (!Array.isArray(data) && data.version) ? data.version : '1'
           };
-          lsSet(LS.DECK, JSON.stringify(deck));
-          lsSet(LS.DECK_META, JSON.stringify(deckMeta));
+          lsSet(LS.DECK, JSON.stringify(list));
+          lsSet(LS.DECK_META, JSON.stringify(mainMeta));
+          if (activeDeckId !== 'main') {
+            logEvent('Sync: общая колода обновлена (' + list.length + '), выбрана своя');
+            renderDeckList();
+            if (manual) showToast('Общая колода обновлена: ' + list.length + ' слов', 'success', hasUpdate ? 'Обновить программу' : null, forceUpdateApp);
+            return;
+          }
+          deck = list;
+          deckMeta = mainMeta;
           updateStatsUI();
+          renderDeckList();
           // Новая колода видна сразу: карточка из старой не остаётся на экране
           const same = currentCard && deck.find(function (c) { return c.id === currentCard.id; });
           if (same) {
@@ -2529,6 +2570,239 @@
             if (m && m.name) deckMeta = m;
           }
         } catch (e) {}
+
+        try {
+          const l = JSON.parse(lsGet(LS.DECK_LIST, 'null'));
+          if (Array.isArray(l)) myDecks = l;
+        } catch (e) {}
+        const want = lsGet(LS.ACTIVE, 'main');
+        if (want !== 'main' && !useMyDeck(want)) lsSet(LS.ACTIVE, 'main');
+      }
+
+      // ============================================================
+      // СВОИ КОЛОДЫ: ЗАГРУЗКА, ПЕРЕКЛЮЧЕНИЕ, УДАЛЕНИЕ
+      // ============================================================
+      function readDeck(key) {
+        try {
+          const d = JSON.parse(lsGet(key, 'null'));
+          return Array.isArray(d) && d.length ? d : null;
+        } catch (e) { return null; }
+      }
+
+      function useMyDeck(id) {
+        const info = myDecks.find(function (d) { return d.id === id; });
+        const cards = info && readDeck(LS.DECK_DATA + id);
+        if (!cards) return false;
+        activeDeckId = id;
+        deck = cards;
+        deckMeta = { name: info.name, version: '1' };
+        return true;
+      }
+
+      function switchDeck(id) {
+        if (isRunning) stopTraining();
+        if (id === 'main') {
+          activeDeckId = 'main';
+          deck = readDeck(LS.DECK) || DEMO_DECK;
+          deckMeta = { name: 'Демо v1', version: '1' };
+          try {
+            const m = JSON.parse(lsGet(LS.DECK_META, 'null'));
+            if (m && m.name && deck !== DEMO_DECK) deckMeta = m;
+          } catch (e) {}
+        } else if (!useMyDeck(id)) {
+          showToast('Не удалось открыть колоду. Загрузите файл ещё раз', 'error');
+          return;
+        }
+        lsSet(LS.ACTIVE, activeDeckId);
+        logEvent('Колода: ' + deckMeta.name + ' (' + deck.length + ')');
+        updateStatsUI();
+        currentCard = pickNextCard();
+        renderCard(currentCard, false);
+        renderDeckList();
+      }
+
+      function renderDeckList() {
+        const box = byId('deckList');
+        if (!box) return;
+        box.textContent = '';
+        let mainName = 'Демо v1';
+        const mainCards = readDeck(LS.DECK) || DEMO_DECK;
+        try {
+          const m = JSON.parse(lsGet(LS.DECK_META, 'null'));
+          if (m && m.name) mainName = m.name;
+        } catch (e) {}
+        const rows = [{ id: 'main', name: mainName, count: mainCards.length }].concat(myDecks);
+
+        rows.forEach(function (d) {
+          const cards = d.id === 'main' ? mainCards : (readDeck(LS.DECK_DATA + d.id) || []);
+          const seen = cards.filter(function (c) { return progressMap[c.id] && progressMap[c.id].reps > 0; }).length;
+          const row = document.createElement('div');
+          row.className = 'deck-item';
+
+          const pick = document.createElement('button');
+          pick.type = 'button';
+          pick.className = 'deck-pick' + (d.id === activeDeckId ? ' active' : '');
+          const name = document.createElement('div');
+          name.className = 'deck-name';
+          name.textContent = (d.id === activeDeckId ? '✓ ' : '') + d.name;
+          const info = document.createElement('div');
+          info.className = 'deck-info';
+          info.textContent = 'Слов: ' + d.count + ' · начато: ' + seen + (d.id === 'main' ? ' · общая' : '');
+          pick.appendChild(name);
+          pick.appendChild(info);
+          pick.addEventListener('click', function () {
+            if (d.id !== activeDeckId) switchDeck(d.id);
+            byId('settingsModal').classList.add('hidden');
+          });
+          row.appendChild(pick);
+
+          if (d.id !== 'main') {
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'deck-del';
+            del.textContent = 'Удалить';
+            let armed = false;
+            del.addEventListener('click', function () {
+              if (!armed) {
+                armed = true;
+                del.textContent = 'Точно?';
+                setTimeout(function () { armed = false; del.textContent = 'Удалить'; }, 3500);
+                return;
+              }
+              // Прогресс остаётся: если загрузить ту же колоду снова, он вернётся
+              myDecks = myDecks.filter(function (x) { return x.id !== d.id; });
+              lsSet(LS.DECK_LIST, JSON.stringify(myDecks));
+              try { localStorage.removeItem(LS.DECK_DATA + d.id); } catch (e) {}
+              if (activeDeckId === d.id) switchDeck('main');
+              else renderDeckList();
+            });
+            row.appendChild(del);
+          }
+          box.appendChild(row);
+        });
+      }
+
+      // Таблица -> строки. Понимает кавычки и разделители: таб, «;», «,»
+      function parseTable(text) {
+        const first = text.split(/\r?\n/).find(function (l) { return l.trim(); }) || '';
+        const bare = first.replace(/"[^"]*"/g, '');
+        const sep = bare.indexOf('\t') !== -1 ? '\t' : (bare.indexOf(';') !== -1 ? ';' : ',');
+        const rows = [];
+        let row = [], cell = '', quoted = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (quoted) {
+            if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+            else if (ch === '"') quoted = false;
+            else cell += ch;
+          } else if (ch === '"' && !cell.trim()) { quoted = true; cell = ''; }
+          else if (ch === sep) { row.push(cell); cell = ''; }
+          else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && text[i + 1] === '\n') i++;
+            row.push(cell); rows.push(row); row = []; cell = '';
+          } else cell += ch;
+        }
+        if (cell || row.length) { row.push(cell); rows.push(row); }
+        return rows.filter(function (r) { return r.some(function (c) { return c.trim(); }); });
+      }
+
+      const DECK_COLS = {
+        word: ['word', 'lemma', 'english', 'en', 'front', 'слово', 'английский'],
+        ru: ['ru', 'translation', 'russian', 'back', 'перевод', 'русский'],
+        example: ['example', 'example_en', 'sentence', 'пример'],
+        exampleRu: ['exampleru', 'example_ru', 'example_translation', 'перевод примера'],
+        cefr: ['cefr', 'level', 'уровень'],
+        pos: ['pos', 'part_of_speech', 'часть речи'],
+        ipa: ['ipa', 'transcription', 'транскрипция']
+      };
+
+      function parseDeckFile(text, fileName) {
+        const clean = function (v) {
+          if (Array.isArray(v)) v = v.join(', ');
+          return String(v === undefined || v === null || typeof v === 'object' ? '' : v).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+        };
+        const colOf = function (title) {
+          const t = clean(title).toLowerCase();
+          return Object.keys(DECK_COLS).find(function (k) { return k.toLowerCase() === t || DECK_COLS[k].indexOf(t) !== -1; });
+        };
+        text = text.replace(/^\uFEFF/, '');
+        let name = clean(fileName.replace(/\.[^.]+$/, '').replace(/_/g, ' ')) || 'Моя колода';
+        let items = [];
+
+        if (/^\s*[\[{]/.test(text)) {
+          const data = JSON.parse(text);
+          const list = Array.isArray(data) ? data : data.cards;
+          if (!Array.isArray(list)) throw new Error('в файле нет списка cards');
+          if (!Array.isArray(data) && clean(data.name)) name = clean(data.name);
+          items = list.filter(function (o) { return o && typeof o === 'object'; }).map(function (o) {
+            const it = {};
+            Object.keys(o).forEach(function (k) { const c = colOf(k); if (c && !it[c]) it[c] = o[k]; });
+            it.forms = Array.isArray(o.forms) ? o.forms.map(clean).filter(Boolean) : [];
+            it.collocations = (Array.isArray(o.collocations) ? o.collocations : []).map(function (c) {
+              return { en: clean(c && c.en), ru: clean(c && c.ru) };
+            }).filter(function (c) { return c.en && c.ru; });
+            return it;
+          });
+        } else {
+          const rows = parseTable(text);
+          let cols = (rows[0] || []).map(colOf);
+          if (cols.indexOf('word') !== -1 && cols.indexOf('ru') !== -1) rows.shift();
+          else cols = ['word', 'ru', 'example', 'exampleRu', 'cefr'];
+          items = rows.map(function (r) {
+            const it = {};
+            cols.forEach(function (c, i) { if (c) it[c] = r[i]; });
+            return it;
+          });
+        }
+
+        // Одинаковое имя -> тот же id: обновлённый файл сохраняет прогресс
+        let h = 5381;
+        const key = name.toLowerCase();
+        for (let i = 0; i < key.length; i++) h = ((h * 33) ^ key.charCodeAt(i)) >>> 0;
+        const id = 'my' + h.toString(36);
+
+        const cards = [], used = {};
+        let skipped = 0;
+        items.forEach(function (it) {
+          const word = clean(it.word), ru = clean(it.ru), pos = clean(it.pos);
+          const cid = id + ':' + word.toLowerCase() + ':' + pos.toLowerCase();
+          if (!word || !ru || used[cid]) { skipped++; return; }
+          used[cid] = true;
+          cards.push({
+            id: cid, rank: cards.length + 1, word: word, ipa: clean(it.ipa), pos: pos || 'word',
+            cefr: clean(it.cefr) || '—', forms: it.forms || [], ru: ru,
+            collocations: it.collocations || [], example: clean(it.example), exampleRu: clean(it.exampleRu)
+          });
+        });
+        return { id: id, name: name, cards: cards, skipped: skipped };
+      }
+
+      async function importDeckFile(file) {
+        try {
+          const buf = await file.arrayBuffer();
+          const head = new Uint8Array(buf.slice(0, 2));
+          if (head[0] === 0x50 && head[1] === 0x4B) throw new Error('это файл Excel. Сохраните таблицу как CSV');
+          let text;
+          if ((head[0] === 0xFF && head[1] === 0xFE)) text = new TextDecoder('utf-16le').decode(buf);
+          else {
+            try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+            catch (e) { text = new TextDecoder('windows-1251').decode(buf); }
+          }
+          const d = parseDeckFile(text, file.name || '');
+          if (!d.cards.length) throw new Error('нет ни одной строки со словом и переводом');
+          try { localStorage.setItem(LS.DECK_DATA + d.id, JSON.stringify(d.cards)); }
+          catch (e) { throw new Error('на телефоне не хватило места для колоды. Удалите ненужную или разделите файл'); }
+          const info = { id: d.id, name: d.name, count: d.cards.length };
+          const at = myDecks.findIndex(function (x) { return x.id === d.id; });
+          if (at >= 0) myDecks[at] = info; else myDecks.push(info);
+          lsSet(LS.DECK_LIST, JSON.stringify(myDecks));
+          switchDeck(d.id);
+          byId('settingsModal').classList.add('hidden');
+          showToast('Загружено слов: ' + d.cards.length + (d.skipped ? ' · пропущено строк: ' + d.skipped : ''), 'success');
+        } catch (err) {
+          logEvent('Колода не загружена: ' + (err.message || err));
+          showToast('Колода не загружена: ' + (err instanceof SyntaxError ? 'файл JSON повреждён' : (err.message || 'ошибка файла')), 'error');
+        }
       }
 
       function saveSettings() {
@@ -2628,9 +2902,9 @@
         document.addEventListener('keydown', function (e) {
           if (!byId('settingsModal').classList.contains('hidden')) return;
           if (!byId('lockScreen').classList.contains('hidden')) return;
-          if (e.key === '1') rateAndAdvance('again');
+          if (e.key === '1') rateAndAdvance('easy');
           else if (e.key === '2') rateAndAdvance('good');
-          else if (e.key === '3') rateAndAdvance('easy');
+          else if (e.key === '3') rateAndAdvance('again');
           else if (e.key === ' ') {
             e.preventDefault();
             if (isRunning) stopTraining();
@@ -2639,7 +2913,18 @@
         });
 
         // Модалка настроек
-        onClick('btnSettings', function () { byId('settingsModal').classList.remove('hidden'); });
+        const openSettings = function () {
+          renderDeckList();
+          byId('settingsModal').classList.remove('hidden');
+        };
+        onClick('btnSettings', openSettings);
+        onClick('deckSubtitle', openSettings);
+        onClick('btnAddDeck', function () { byId('deckFile').click(); });
+        byId('deckFile').addEventListener('change', function (e) {
+          const f = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (f) importDeckFile(f);
+        });
         onClick('btnCloseSettings', function () { byId('settingsModal').classList.add('hidden'); });
         const modal = byId('settingsModal');
         if (modal) {
@@ -2697,14 +2982,14 @@
             btn.textContent = 'Нажмите ещё раз для подтверждения';
             setTimeout(function () {
               resetArmed = false;
-              btn.textContent = 'Сбросить прогресс';
+              btn.textContent = 'Сбросить прогресс этой колоды';
             }, 3500);
             return;
           }
           resetArmed = false;
-          btn.textContent = 'Сбросить прогресс';
-          progressMap = {};
-          lsSet(LS.PROGRESS, '{}');
+          btn.textContent = 'Сбросить прогресс этой колоды';
+          deck.forEach(function (c) { delete progressMap[c.id]; });
+          lsSet(LS.PROGRESS, JSON.stringify(progressMap));
           updateStatsUI();
           currentCard = pickNextCard();
           renderCard(currentCard, false);
