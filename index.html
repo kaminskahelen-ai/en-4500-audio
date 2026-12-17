@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>English 4500 · Hands-Free v4.7</title>
+  <title>English 4500 · Hands-Free v4.8</title>
 
   <!-- Настройки PWA и полноэкранного режима для iPhone (iOS Home Screen) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -753,6 +753,18 @@
 
     .rate-title { font-size: 15px; font-weight: 800; }
     .rate-sub { font-size: 11px; opacity: 0.85; font-weight: 600; }
+    .rate-btn { width: 100%; }
+    /* Что ещё можно сказать голосом */
+    .rate-words {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+    .rate-col.easy .rate-words { color: #6ee7b7; }
+    .rate-col.good .rate-words { color: #c7d2fe; }
+    .rate-col.again .rate-words { color: #fda4af; }
 
     /* МОДАЛЬНОЕ ОКНО НАСТРОЕК */
     .modal-backdrop {
@@ -980,7 +992,7 @@
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
       <div class="lock-logo">EN</div>
-      <div class="lock-title">English 4500 <span class="ver-badge">v4.7</span></div>
+      <div class="lock-title">English 4500 <span class="ver-badge">v4.8</span></div>
       <div class="lock-sub">Аудио-тренажёр Hands-Free · введите пароль</div>
       <input id="lockInput" class="lock-input" type="password" placeholder="Пароль" autocomplete="current-password" />
       <div id="lockError" class="lock-error"></div>
@@ -997,7 +1009,7 @@
         <div class="brand-info">
           <div class="brand-title-row">
             <span class="brand-name">English 4500</span>
-            <span id="appVersionBadge" class="ver-badge">v4.7</span>
+            <span id="appVersionBadge" class="ver-badge">v4.8</span>
           </div>
           <div id="deckSubtitle" class="brand-sub">Демо v1 · 30 слов</div>
         </div>
@@ -1141,18 +1153,27 @@
 
     <!-- 3 КНОПКИ ОЦЕНКИ -->
     <div class="rating-row">
-      <button id="btnRateAgain" type="button" class="rate-btn again">
-        <span class="rate-title">3 · Забыла</span>
-        <span id="subAgain" class="rate-sub">1 мин</span>
-      </button>
-      <button id="btnRateGood" type="button" class="rate-btn good">
-        <span class="rate-title">2 · Помню</span>
-        <span id="subGood" class="rate-sub">1 дн</span>
-      </button>
-      <button id="btnRateEasy" type="button" class="rate-btn easy">
-        <span class="rate-title">1 · Знаю</span>
-        <span id="subEasy" class="rate-sub">4 дн</span>
-      </button>
+      <div class="rate-col easy">
+        <button id="btnRateEasy" type="button" class="rate-btn easy">
+          <span class="rate-title">Знаю</span>
+          <span id="subEasy" class="rate-sub">4 дн</span>
+        </button>
+        <div class="rate-words">легко<br>один раз</div>
+      </div>
+      <div class="rate-col good">
+        <button id="btnRateGood" type="button" class="rate-btn good">
+          <span class="rate-title">Помню</span>
+          <span id="subGood" class="rate-sub">1 дн</span>
+        </button>
+        <div class="rate-words">трудно, почти<br>два</div>
+      </div>
+      <div class="rate-col again">
+        <button id="btnRateAgain" type="button" class="rate-btn again">
+          <span class="rate-title">Забыла</span>
+          <span id="subAgain" class="rate-sub">1 мин</span>
+        </button>
+        <div class="rate-words">три</div>
+      </div>
     </div>
   </main>
 
@@ -1160,7 +1181,7 @@
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">Настройки · v4.7</div>
+        <div class="modal-title">Настройки · v4.8</div>
         <button id="btnCloseSettings" type="button" class="close-btn">✕</button>
       </div>
 
@@ -1169,7 +1190,7 @@
           <div class="btn-force-title">Принудительно обновить программу</div>
           <div class="btn-force-sub">Очистит кэш · Прогресс и пароль сохранятся</div>
         </div>
-        <span class="ver-badge">v4.7</span>
+        <span class="ver-badge">v4.8</span>
       </button>
 
       <!-- ИЗОЛИРОВАННЫЙ ТЕСТ МИКРОФОНА -->
@@ -1230,7 +1251,7 @@
     (function () {
       'use strict';
 
-      const APP_VERSION = '4.7';
+      const APP_VERSION = '4.8';
       const ACCESS_PASSWORD = 'english2026';
 
       const LS = {
