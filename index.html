@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>English 4500 · Hands-Free v4.6</title>
+  <title>English 4500 · Hands-Free v4.7</title>
 
   <!-- Настройки PWA и полноэкранного режима для iPhone (iOS Home Screen) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -980,7 +980,7 @@
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
       <div class="lock-logo">EN</div>
-      <div class="lock-title">English 4500 <span class="ver-badge">v4.6</span></div>
+      <div class="lock-title">English 4500 <span class="ver-badge">v4.7</span></div>
       <div class="lock-sub">Аудио-тренажёр Hands-Free · введите пароль</div>
       <input id="lockInput" class="lock-input" type="password" placeholder="Пароль" autocomplete="current-password" />
       <div id="lockError" class="lock-error"></div>
@@ -997,7 +997,7 @@
         <div class="brand-info">
           <div class="brand-title-row">
             <span class="brand-name">English 4500</span>
-            <span id="appVersionBadge" class="ver-badge">v4.6</span>
+            <span id="appVersionBadge" class="ver-badge">v4.7</span>
           </div>
           <div id="deckSubtitle" class="brand-sub">Демо v1 · 30 слов</div>
         </div>
@@ -1032,7 +1032,7 @@
 
     <!-- БАННЕР ИЗОЛИРОВАННОГО ТЕСТА МИКРОФОНА -->
     <div id="micTestBanner" class="mic-test-banner hidden">
-      <div id="micTestBannerText">Слушаю... скажите «Легко»</div>
+      <div id="micTestBannerText">Слушаю... скажите «Знаю»</div>
       <button id="btnCloseMicTestBanner" type="button" class="mic-test-close">✕</button>
     </div>
 
@@ -1142,15 +1142,15 @@
     <!-- 3 КНОПКИ ОЦЕНКИ -->
     <div class="rating-row">
       <button id="btnRateAgain" type="button" class="rate-btn again">
-        <span class="rate-title">Забыл</span>
+        <span class="rate-title">3 · Забыла</span>
         <span id="subAgain" class="rate-sub">1 мин</span>
       </button>
       <button id="btnRateGood" type="button" class="rate-btn good">
-        <span class="rate-title">Помню</span>
+        <span class="rate-title">2 · Помню</span>
         <span id="subGood" class="rate-sub">1 дн</span>
       </button>
       <button id="btnRateEasy" type="button" class="rate-btn easy">
-        <span class="rate-title">Легко</span>
+        <span class="rate-title">1 · Знаю</span>
         <span id="subEasy" class="rate-sub">4 дн</span>
       </button>
     </div>
@@ -1160,7 +1160,7 @@
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">Настройки · v4.6</div>
+        <div class="modal-title">Настройки · v4.7</div>
         <button id="btnCloseSettings" type="button" class="close-btn">✕</button>
       </div>
 
@@ -1169,13 +1169,13 @@
           <div class="btn-force-title">Принудительно обновить программу</div>
           <div class="btn-force-sub">Очистит кэш · Прогресс и пароль сохранятся</div>
         </div>
-        <span class="ver-badge">v4.6</span>
+        <span class="ver-badge">v4.7</span>
       </button>
 
       <!-- ИЗОЛИРОВАННЫЙ ТЕСТ МИКРОФОНА -->
       <div class="setting-group">
         <button id="btnSettingsTestMic" type="button" class="btn-mic-test-big">🎤 Тест микрофона (без диктора)</button>
-        <div id="settingsTestOutput" class="test-output-box">Нажмите кнопку выше и скажите «Легко» (проверка чистого микрофона без TTS).</div>
+        <div id="settingsTestOutput" class="test-output-box">Нажмите кнопку выше и скажите «Знаю» (проверка чистого микрофона без TTS).</div>
       </div>
 
       <!-- СЛАЙДЕРЫ -->
@@ -1230,7 +1230,7 @@
     (function () {
       'use strict';
 
-      const APP_VERSION = '4.6';
+      const APP_VERSION = '4.7';
       const ACCESS_PASSWORD = 'english2026';
 
       const LS = {
@@ -1680,22 +1680,30 @@
           return false;
         };
 
-        // Обычные слова («знаю», «хорошо», «дальше», числа) — команда, только если
-        // сказаны отдельно. Иначе перевод вслух засчитался бы как оценка.
-        const short = tokens.length <= 2;
+        // Обычные слова и числа — команда, только если сказаны отдельно (повторы
+        // «знаю, знаю» считаются за одно). Иначе перевод вслух засчитался бы как оценка.
+        const uniq = tokens.filter(function (t, i) { return tokens.indexOf(t) === i; });
+        const short = uniq.length <= 2;
 
-        // Числа — только отдельным словом, иначе «смотри» превращается в «три»
-        // 1. again (Забыл) — строго перед easy и good!
-        if (hasSub(['не помню', 'непомню', 'не знаю', 'незнаю', 'не легко', 'нелегко', 'забыл', 'forgot']) || (short && hasToken(['снова', 'again', '1', 'один']))) {
+        // 0. «Ещё раз» — это повтор, а не «один раз»
+        if (hasSub(['еще раз', 'еще один раз'])) return 'repeat';
+
+        // 1. ЗАБЫЛА, 3 -> 1 минута. Строго первой: «не знаю» содержит «знаю»
+        if (hasSub(['не помню', 'непомню', 'не знаю', 'незнаю', 'забыл', 'forgot']) ||
+            (short && hasToken(['снова', 'again', '3', 'три', 'третье']))) {
           return 'again';
         }
-        // 2. easy (Легко)
-        if (hasSub(['легк', 'лехк', 'лигк', 'easy']) || (short && (hasSub(['лего', 'лихо', 'дальше', 'следующ', 'next']) || hasToken(['изи', '3', 'три'])))) {
-          return 'easy';
-        }
-        // 3. good (Помню)
-        if (hasSub(['помню', 'вспомнил']) || (short && (hasSub(['знаю', 'хорошо', 'норм', 'good']) || hasToken(['да', 'ок', '2', 'два'])))) {
+        // 2. ПОМНЮ, ТРУДНО, ПОЧТИ, 2 -> 1 день. Раньше «знаю»: «почти знаю» — это «почти»
+        if (hasSub(['помню', 'вспомнил', 'не легко', 'нелегко']) ||
+            (short && !hasSub(['не трудно', 'нетрудно']) &&
+              (hasSub(['почти', 'с трудом', 'хорошо', 'норм', 'good']) || hasToken(['трудно', 'да', 'ок', '2', 'два', 'второе'])))) {
           return 'good';
+        }
+        // 3. ЗНАЮ, ЛЕГКО, ОДИН (РАЗ) -> 4 дня
+        if (hasToken(['легко', 'лехко', 'лигко', 'легка', 'easy']) ||
+            (short && (hasSub(['знаю', 'нетрудно', 'не трудно', 'лего', 'лихо', 'дальше', 'следующ', 'next']) ||
+              hasToken(['изи', '1', 'один', 'раз', 'первое'])))) {
+          return 'easy';
         }
         // 4. repeat (Повтор)
         if (hasSub(['повтор', 'прочитай', 'еще раз', 'repeat'])) {
@@ -1710,7 +1718,7 @@
       }
 
       const CMD_LABELS = {
-        again: 'Забыл', good: 'Помню', easy: 'Легко',
+        again: 'Забыла', good: 'Помню', easy: 'Знаю',
         repeat: 'Повтор', pause: 'Пауза', resume: 'Старт'
       };
 
@@ -1859,7 +1867,7 @@
           setMicUI('listening', '🎤 Включаю микрофон…');
           if (!(await waitSafe(400, token))) return;
 
-          const r = await listenOnce(matchVoiceCommand, '🎤 Слушаю: Забыл / Помню / Легко');
+          const r = await listenOnce(matchVoiceCommand, '🎤 Слушаю: Знаю / Помню / Забыла');
           if (token !== flowToken || !isRunning) return;
 
           if (r.reason === 'cmd') {
@@ -2007,7 +2015,7 @@
         }
 
         testHeardAny = false;
-        setTestUI('🎤 Слушаю... скажите «Легко»', '');
+        setTestUI('🎤 Слушаю... скажите «Знаю»', '');
 
         try {
           const rec = new SpeechRec();
