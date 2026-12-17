@@ -1,0 +1,6637 @@
+{
+ "name": "Частотные B1+",
+ "version": "1",
+ "source": "Уровни: The CEFR-J Wordlist Version 1.5, compiled by Yukio Tono, Tokyo University of Foreign Studies. Частотность: wordfreq (Robyn Speer), CC BY-SA 4.0, леммы сведены.",
+ "cards": [
+  {
+   "id": "en_including_prep",
+   "rank": 1,
+   "word": "including",
+   "ipa": "/ɪnˈkluːdɪŋ/",
+   "pos": "prep",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "включая, в том числе",
+   "collocations": [
+    {
+     "en": "including tax",
+     "ru": "включая налог"
+    },
+    {
+     "en": "including weekends",
+     "ru": "включая выходные"
+    }
+   ],
+   "example": "Everyone came, including my neighbors.",
+   "exampleRu": "Пришли все, включая моих соседей."
+  },
+  {
+   "id": "en_term_n",
+   "rank": 2,
+   "word": "term",
+   "ipa": "/tɝːm/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "срок; термин; условие",
+   "collocations": [
+    {
+     "en": "in terms of",
+     "ru": "с точки зрения"
+    },
+    {
+     "en": "long term",
+     "ru": "долгосрочный"
+    }
+   ],
+   "example": "In the long term, this will save us money.",
+   "exampleRu": "В долгосрочной перспективе это сэкономит нам деньги."
+  },
+  {
+   "id": "en_means_n",
+   "rank": 3,
+   "word": "means",
+   "ipa": "/miːnz/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "средство, способ",
+   "collocations": [
+    {
+     "en": "by means of",
+     "ru": "посредством"
+    },
+    {
+     "en": "by all means",
+     "ru": "конечно, обязательно"
+    }
+   ],
+   "example": "The bicycle is my main means of transport.",
+   "exampleRu": "Велосипед — моё основное средство передвижения."
+  },
+  {
+   "id": "en_community_n",
+   "rank": 4,
+   "word": "community",
+   "ipa": "/kəˈmjuːnəti/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "сообщество, община",
+   "collocations": [
+    {
+     "en": "local community",
+     "ru": "местное сообщество"
+    },
+    {
+     "en": "sense of community",
+     "ru": "чувство общности"
+    }
+   ],
+   "example": "The local community saved the old library.",
+   "exampleRu": "Местные жители спасли старую библиотеку."
+  },
+  {
+   "id": "en_able_adj",
+   "rank": 5,
+   "word": "able",
+   "ipa": "/ˈeɪbəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "способный, в состоянии",
+   "collocations": [
+    {
+     "en": "be able to",
+     "ru": "мочь, быть в состоянии"
+    },
+    {
+     "en": "less able",
+     "ru": "менее способный"
+    }
+   ],
+   "example": "I was finally able to sleep.",
+   "exampleRu": "Я наконец-то смогла уснуть."
+  },
+  {
+   "id": "en_process_n",
+   "rank": 6,
+   "word": "process",
+   "ipa": "/ˈprɑːses/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "процесс",
+   "collocations": [
+    {
+     "en": "in the process of",
+     "ru": "в процессе"
+    },
+    {
+     "en": "learning process",
+     "ru": "процесс обучения"
+    }
+   ],
+   "example": "We are in the process of moving.",
+   "exampleRu": "Мы сейчас в процессе переезда."
+  },
+  {
+   "id": "en_require_v",
+   "rank": 7,
+   "word": "require",
+   "ipa": "/rɪˈkwaɪɚ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "требовать, нуждаться",
+   "collocations": [
+    {
+     "en": "require attention",
+     "ru": "требовать внимания"
+    },
+    {
+     "en": "as required",
+     "ru": "как требуется"
+    }
+   ],
+   "example": "This job requires a lot of patience.",
+   "exampleRu": "Эта работа требует большого терпения."
+  },
+  {
+   "id": "en_development_n",
+   "rank": 8,
+   "word": "development",
+   "ipa": "/dɪˈveləpmənt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "развитие, разработка",
+   "collocations": [
+    {
+     "en": "career development",
+     "ru": "развитие карьеры"
+    },
+    {
+     "en": "under development",
+     "ru": "в разработке"
+    }
+   ],
+   "example": "The app is still under development.",
+   "exampleRu": "Приложение всё ещё в разработке."
+  },
+  {
+   "id": "en_charge_n",
+   "rank": 9,
+   "word": "charge",
+   "ipa": "/tʃɑːrdʒ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "плата; ответственность",
+   "collocations": [
+    {
+     "en": "in charge of",
+     "ru": "ответственный за"
+    },
+    {
+     "en": "free of charge",
+     "ru": "бесплатно"
+    }
+   ],
+   "example": "Who is in charge of this project?",
+   "exampleRu": "Кто отвечает за этот проект?"
+  },
+  {
+   "id": "en_whether_conj",
+   "rank": 10,
+   "word": "whether",
+   "ipa": "/ˈweðɚ/",
+   "pos": "conj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "ли, независимо от того",
+   "collocations": [
+    {
+     "en": "whether or not",
+     "ru": "так или иначе, ли"
+    },
+    {
+     "en": "decide whether",
+     "ru": "решить, стоит ли"
+    }
+   ],
+   "example": "I don't know whether he will come.",
+   "exampleRu": "Не уверена, придёт ли он."
+  },
+  {
+   "id": "en_policy_n",
+   "rank": 11,
+   "word": "policy",
+   "ipa": "/ˈpɑːləsi/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "политика, правила",
+   "collocations": [
+    {
+     "en": "return policy",
+     "ru": "правила возврата"
+    },
+    {
+     "en": "company policy",
+     "ru": "правила компании"
+    }
+   ],
+   "example": "The store has a strict return policy.",
+   "exampleRu": "В магазине строгие правила возврата."
+  },
+  {
+   "id": "en_former_adj",
+   "rank": 12,
+   "word": "former",
+   "ipa": "/ˈfɔːrmɚ/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "бывший, прежний",
+   "collocations": [
+    {
+     "en": "former boss",
+     "ru": "бывший начальник"
+    },
+    {
+     "en": "the former",
+     "ru": "первый из двух"
+    }
+   ],
+   "example": "My former boss opened a bakery.",
+   "exampleRu": "Мой бывший начальник открыл пекарню."
+  },
+  {
+   "id": "en_current_adj",
+   "rank": 13,
+   "word": "current",
+   "ipa": "/ˈkɝːənt/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "текущий, нынешний",
+   "collocations": [
+    {
+     "en": "current situation",
+     "ru": "текущая ситуация"
+    },
+    {
+     "en": "current price",
+     "ru": "текущая цена"
+    }
+   ],
+   "example": "I am happy in my current job.",
+   "exampleRu": "Мне нравится моя нынешняя работа."
+  },
+  {
+   "id": "en_available_adj",
+   "rank": 14,
+   "word": "available",
+   "ipa": "/əˈveɪləbəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "доступный, свободный",
+   "collocations": [
+    {
+     "en": "readily available",
+     "ru": "легкодоступный"
+    },
+    {
+     "en": "make available",
+     "ru": "сделать доступным"
+    }
+   ],
+   "example": "Is this dress available in a smaller size?",
+   "exampleRu": "Есть ли это платье меньшего размера?"
+  },
+  {
+   "id": "en_relationship_n",
+   "rank": 15,
+   "word": "relationship",
+   "ipa": "/rɪˈleɪʃənʃɪp/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "отношения, связь",
+   "collocations": [
+    {
+     "en": "close relationship",
+     "ru": "близкие отношения"
+    },
+    {
+     "en": "build a relationship",
+     "ru": "строить отношения"
+    }
+   ],
+   "example": "Trust is the basis of any relationship.",
+   "exampleRu": "Доверие — основа любых отношений."
+  },
+  {
+   "id": "en_tax_n",
+   "rank": 16,
+   "word": "tax",
+   "ipa": "/tæks/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "налог",
+   "collocations": [
+    {
+     "en": "income tax",
+     "ru": "подоходный налог"
+    },
+    {
+     "en": "tax return",
+     "ru": "налоговая декларация"
+    }
+   ],
+   "example": "The price does not include tax.",
+   "exampleRu": "Цена указана без налога."
+  },
+  {
+   "id": "en_rest_n",
+   "rank": 17,
+   "word": "rest",
+   "ipa": "/rest/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "остаток; отдых",
+   "collocations": [
+    {
+     "en": "the rest of",
+     "ru": "остальная часть"
+    },
+    {
+     "en": "get some rest",
+     "ru": "отдохнуть"
+    }
+   ],
+   "example": "I spent the rest of the day reading.",
+   "exampleRu": "Остаток дня я провела за чтением."
+  },
+  {
+   "id": "en_department_n",
+   "rank": 18,
+   "word": "department",
+   "ipa": "/dɪˈpɑːrtmənt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "отдел, министерство",
+   "collocations": [
+    {
+     "en": "sales department",
+     "ru": "отдел продаж"
+    },
+    {
+     "en": "department store",
+     "ru": "универмаг"
+    }
+   ],
+   "example": "She works in the marketing department.",
+   "exampleRu": "Она работает в отделе маркетинга."
+  },
+  {
+   "id": "en_fund_n",
+   "rank": 19,
+   "word": "fund",
+   "ipa": "/fʌnd/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "фонд, средства",
+   "collocations": [
+    {
+     "en": "raise funds",
+     "ru": "собирать средства"
+    },
+    {
+     "en": "pension fund",
+     "ru": "пенсионный фонд"
+    }
+   ],
+   "example": "They raised funds for a new school.",
+   "exampleRu": "Они собрали средства на новую школу."
+  },
+  {
+   "id": "en_race_n",
+   "rank": 20,
+   "word": "race",
+   "ipa": "/reɪs/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "гонка; раса",
+   "collocations": [
+    {
+     "en": "human race",
+     "ru": "человечество"
+    },
+    {
+     "en": "race against time",
+     "ru": "гонка со временем"
+    }
+   ],
+   "example": "He won the race by two seconds.",
+   "exampleRu": "Он выиграл гонку с отрывом в две секунды."
+  },
+  {
+   "id": "en_security_n",
+   "rank": 21,
+   "word": "security",
+   "ipa": "/sɪˈkjʊrəti/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "безопасность, охрана",
+   "collocations": [
+    {
+     "en": "security guard",
+     "ru": "охранник"
+    },
+    {
+     "en": "social security",
+     "ru": "социальное обеспечение"
+    }
+   ],
+   "example": "Security at the airport was very strict.",
+   "exampleRu": "Охрана в аэропорту была очень строгой."
+  },
+  {
+   "id": "en_decision_n",
+   "rank": 22,
+   "word": "decision",
+   "ipa": "/dɪˈsɪʒən/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "решение",
+   "collocations": [
+    {
+     "en": "make a decision",
+     "ru": "принять решение"
+    },
+    {
+     "en": "final decision",
+     "ru": "окончательное решение"
+    }
+   ],
+   "example": "It was the hardest decision of my life.",
+   "exampleRu": "Это было самое трудное решение в моей жизни."
+  },
+  {
+   "id": "en_property_n",
+   "rank": 23,
+   "word": "property",
+   "ipa": "/ˈprɑːpɚti/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "собственность, имущество; свойство",
+   "collocations": [
+    {
+     "en": "private property",
+     "ru": "частная собственность"
+    },
+    {
+     "en": "property tax",
+     "ru": "налог на имущество"
+    }
+   ],
+   "example": "This land is private property.",
+   "exampleRu": "Эта земля — частная собственность."
+  },
+  {
+   "id": "en_amount_n",
+   "rank": 24,
+   "word": "amount",
+   "ipa": "/əˈmaʊnt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "количество, сумма",
+   "collocations": [
+    {
+     "en": "large amount of",
+     "ru": "большое количество"
+    },
+    {
+     "en": "amount to",
+     "ru": "составлять, сводиться к"
+    }
+   ],
+   "example": "Add a small amount of salt.",
+   "exampleRu": "Добавьте небольшое количество соли."
+  },
+  {
+   "id": "en_individual_adj",
+   "rank": 25,
+   "word": "individual",
+   "ipa": "/ˌɪndəˈvɪdʒuəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "отдельный, индивидуальный",
+   "collocations": [
+    {
+     "en": "individual approach",
+     "ru": "индивидуальный подход"
+    },
+    {
+     "en": "individual needs",
+     "ru": "личные потребности"
+    }
+   ],
+   "example": "Each individual case is different.",
+   "exampleRu": "Каждый отдельный случай уникален."
+  },
+  {
+   "id": "en_beat_v",
+   "rank": 26,
+   "word": "beat",
+   "ipa": "/biːt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [
+    "beat",
+    "beaten"
+   ],
+   "ru": "побеждать, бить",
+   "collocations": [
+    {
+     "en": "beat the record",
+     "ru": "побить рекорд"
+    },
+    {
+     "en": "beat up",
+     "ru": "избить"
+    }
+   ],
+   "example": "Nobody can beat her at chess.",
+   "exampleRu": "Никто не может обыграть её в шахматы."
+  },
+  {
+   "id": "en_loss_n",
+   "rank": 27,
+   "word": "loss",
+   "ipa": "/lɔːs/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "потеря, убыток",
+   "collocations": [
+    {
+     "en": "weight loss",
+     "ru": "потеря веса"
+    },
+    {
+     "en": "at a loss",
+     "ru": "в растерянности"
+    }
+   ],
+   "example": "The company reported a huge loss.",
+   "exampleRu": "Компания сообщила об огромных убытках."
+  },
+  {
+   "id": "en_worth_adj",
+   "rank": 28,
+   "word": "worth",
+   "ipa": "/wɝːθ/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "стоящий",
+   "collocations": [
+    {
+     "en": "be worth it",
+     "ru": "стоить того"
+    },
+    {
+     "en": "worth reading",
+     "ru": "стоит прочитать"
+    }
+   ],
+   "example": "The museum is definitely worth a visit.",
+   "exampleRu": "Этот музей определённо стоит посетить."
+  },
+  {
+   "id": "en_benefit_n",
+   "rank": 29,
+   "word": "benefit",
+   "ipa": "/ˈbenəfɪt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "выгода, польза, пособие",
+   "collocations": [
+    {
+     "en": "benefit from",
+     "ru": "получать пользу от"
+    },
+    {
+     "en": "for the benefit of",
+     "ru": "на благо"
+    }
+   ],
+   "example": "Walking has many health benefits.",
+   "exampleRu": "Ходьба очень полезна для здоровья."
+  },
+  {
+   "id": "en_protect_v",
+   "rank": 30,
+   "word": "protect",
+   "ipa": "/prəˈtekt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "защищать",
+   "collocations": [
+    {
+     "en": "protect from",
+     "ru": "защищать от"
+    },
+    {
+     "en": "protect the environment",
+     "ru": "защищать окружающую среду"
+    }
+   ],
+   "example": "Sunscreen protects your skin from burning.",
+   "exampleRu": "Солнцезащитный крем защищает кожу от ожогов."
+  },
+  {
+   "id": "en_chief_adj",
+   "rank": 31,
+   "word": "chief",
+   "ipa": "/tʃiːf/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "главный",
+   "collocations": [
+    {
+     "en": "chief reason",
+     "ru": "главная причина"
+    },
+    {
+     "en": "chief editor",
+     "ru": "главный редактор"
+    }
+   ],
+   "example": "Money was not the chief reason.",
+   "exampleRu": "Деньги не были главной причиной."
+  },
+  {
+   "id": "en_risk_n",
+   "rank": 32,
+   "word": "risk",
+   "ipa": "/rɪsk/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "риск",
+   "collocations": [
+    {
+     "en": "take a risk",
+     "ru": "рискнуть"
+    },
+    {
+     "en": "at risk",
+     "ru": "под угрозой"
+    }
+   ],
+   "example": "Sometimes you have to take a risk.",
+   "exampleRu": "Иногда приходится рисковать."
+  },
+  {
+   "id": "en_treat_v",
+   "rank": 33,
+   "word": "treat",
+   "ipa": "/triːt/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "обращаться, лечить; угощать",
+   "collocations": [
+    {
+     "en": "treat with respect",
+     "ru": "относиться с уважением"
+    },
+    {
+     "en": "treat to",
+     "ru": "угощать"
+    }
+   ],
+   "example": "They treat me like family.",
+   "exampleRu": "Они относятся ко мне как к родной."
+  },
+  {
+   "id": "en_contain_v",
+   "rank": 34,
+   "word": "contain",
+   "ipa": "/kənˈteɪn/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "содержать",
+   "collocations": [
+    {
+     "en": "contain sugar",
+     "ru": "содержать сахар"
+    },
+    {
+     "en": "contain information",
+     "ru": "содержать информацию"
+    }
+   ],
+   "example": "This cake contains nuts.",
+   "exampleRu": "В этом торте есть орехи."
+  },
+  {
+   "id": "en_approach_n",
+   "rank": 35,
+   "word": "approach",
+   "ipa": "/əˈproʊtʃ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "подход, приближение",
+   "collocations": [
+    {
+     "en": "approach to",
+     "ru": "подход к"
+    },
+    {
+     "en": "new approach",
+     "ru": "новый подход"
+    }
+   ],
+   "example": "We need a different approach to this problem.",
+   "exampleRu": "К этой проблеме нужен другой подход."
+  },
+  {
+   "id": "en_various_adj",
+   "rank": 36,
+   "word": "various",
+   "ipa": "/ˈveriəs/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "различный, разнообразный",
+   "collocations": [
+    {
+     "en": "various reasons",
+     "ru": "разные причины"
+    },
+    {
+     "en": "various kinds",
+     "ru": "различные виды"
+    }
+   ],
+   "example": "I left for various personal reasons.",
+   "exampleRu": "Я ушла по разным личным причинам."
+  },
+  {
+   "id": "en_reduce_v",
+   "rank": 37,
+   "word": "reduce",
+   "ipa": "/rɪˈduːs/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "сокращать, уменьшать",
+   "collocations": [
+    {
+     "en": "reduce costs",
+     "ru": "сократить расходы"
+    },
+    {
+     "en": "reduce stress",
+     "ru": "снизить стресс"
+    }
+   ],
+   "example": "We must reduce our costs.",
+   "exampleRu": "Мы должны сократить расходы."
+  },
+  {
+   "id": "en_council_n",
+   "rank": 38,
+   "word": "council",
+   "ipa": "/ˈkaʊnsəl/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "совет (орган)",
+   "collocations": [
+    {
+     "en": "city council",
+     "ru": "городской совет"
+    },
+    {
+     "en": "council meeting",
+     "ru": "заседание совета"
+    }
+   ],
+   "example": "The city council closed the old bridge.",
+   "exampleRu": "Городской совет закрыл старый мост."
+  },
+  {
+   "id": "en_gain_v",
+   "rank": 39,
+   "word": "gain",
+   "ipa": "/ɡeɪn/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "получать, приобретать",
+   "collocations": [
+    {
+     "en": "gain weight",
+     "ru": "набирать вес"
+    },
+    {
+     "en": "gain experience",
+     "ru": "набираться опыта"
+    }
+   ],
+   "example": "He gained a lot of experience abroad.",
+   "exampleRu": "За границей он набрался опыта."
+  },
+  {
+   "id": "en_involved_adj",
+   "rank": 40,
+   "word": "involved",
+   "ipa": "/ɪnˈvɑːlvd/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "вовлечённый, причастный",
+   "collocations": [
+    {
+     "en": "get involved",
+     "ru": "ввязаться, участвовать"
+    },
+    {
+     "en": "people involved",
+     "ru": "причастные люди"
+    }
+   ],
+   "example": "I don't want to get involved.",
+   "exampleRu": "Не хочу в это ввязываться."
+  },
+  {
+   "id": "en_announce_v",
+   "rank": 41,
+   "word": "announce",
+   "ipa": "/əˈnaʊns/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "объявлять",
+   "collocations": [
+    {
+     "en": "announce plans",
+     "ru": "объявить о планах"
+    },
+    {
+     "en": "announce the winner",
+     "ru": "объявить победителя"
+    }
+   ],
+   "example": "They announced their wedding last night.",
+   "exampleRu": "Вчера вечером они объявили о свадьбе."
+  },
+  {
+   "id": "en_access_n",
+   "rank": 42,
+   "word": "access",
+   "ipa": "/ˈækses/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "доступ",
+   "collocations": [
+    {
+     "en": "have access to",
+     "ru": "иметь доступ к"
+    },
+    {
+     "en": "easy access",
+     "ru": "лёгкий доступ"
+    }
+   ],
+   "example": "Do you have access to the internet?",
+   "exampleRu": "У вас есть доступ к интернету?"
+  },
+  {
+   "id": "en_entire_adj",
+   "rank": 43,
+   "word": "entire",
+   "ipa": "/ɪnˈtaɪɚ/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "весь, целый",
+   "collocations": [
+    {
+     "en": "entire day",
+     "ru": "целый день"
+    },
+    {
+     "en": "entire family",
+     "ru": "вся семья"
+    }
+   ],
+   "example": "She read the entire book in one day.",
+   "exampleRu": "Она прочитала всю книгу за один день."
+  },
+  {
+   "id": "en_campaign_n",
+   "rank": 44,
+   "word": "campaign",
+   "ipa": "/kæmˈpeɪn/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "кампания",
+   "collocations": [
+    {
+     "en": "election campaign",
+     "ru": "предвыборная кампания"
+    },
+    {
+     "en": "advertising campaign",
+     "ru": "рекламная кампания"
+    }
+   ],
+   "example": "The advertising campaign was a success.",
+   "exampleRu": "Рекламная кампания прошла успешно."
+  },
+  {
+   "id": "en_measure_v",
+   "rank": 45,
+   "word": "measure",
+   "ipa": "/ˈmeʒɚ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "измерять",
+   "collocations": [
+    {
+     "en": "measure up",
+     "ru": "соответствовать"
+    },
+    {
+     "en": "measure time",
+     "ru": "измерять время"
+    }
+   ],
+   "example": "Measure the window before you buy curtains.",
+   "exampleRu": "Измерьте окно, прежде чем покупать шторы."
+  },
+  {
+   "id": "en_legal_adj",
+   "rank": 46,
+   "word": "legal",
+   "ipa": "/ˈliːɡəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "законный, юридический",
+   "collocations": [
+    {
+     "en": "legal advice",
+     "ru": "юридическая консультация"
+    },
+    {
+     "en": "take legal action",
+     "ru": "подать в суд"
+    }
+   ],
+   "example": "You should get legal advice first.",
+   "exampleRu": "Сначала вам стоит получить юридическую консультацию."
+  },
+  {
+   "id": "en_suppose_v",
+   "rank": 47,
+   "word": "suppose",
+   "ipa": "/səˈpoʊz/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "полагать, предполагать",
+   "collocations": [
+    {
+     "en": "be supposed to",
+     "ru": "быть должным"
+    },
+    {
+     "en": "I suppose so",
+     "ru": "полагаю, что так"
+    }
+   ],
+   "example": "You are supposed to be at work.",
+   "exampleRu": "Ты вообще-то должен быть на работе."
+  },
+  {
+   "id": "en_supply_n",
+   "rank": 48,
+   "word": "supply",
+   "ipa": "/səˈplaɪ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "запас, поставка",
+   "collocations": [
+    {
+     "en": "supply and demand",
+     "ru": "спрос и предложение"
+    },
+    {
+     "en": "water supply",
+     "ru": "водоснабжение"
+    }
+   ],
+   "example": "Our water supply is running low.",
+   "exampleRu": "Наши запасы воды заканчиваются."
+  },
+  {
+   "id": "en_associate_v",
+   "rank": 49,
+   "word": "associate",
+   "ipa": "/əˈsoʊsiˌeɪt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "связывать, ассоциировать",
+   "collocations": [
+    {
+     "en": "associate with",
+     "ru": "ассоциировать с"
+    },
+    {
+     "en": "be associated with",
+     "ru": "быть связанным с"
+    }
+   ],
+   "example": "I associate this smell with summer.",
+   "exampleRu": "Этот запах у меня ассоциируется с летом."
+  },
+  {
+   "id": "en_rise_v",
+   "rank": 50,
+   "word": "rise",
+   "ipa": "/raɪz/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [
+    "rose",
+    "risen"
+   ],
+   "ru": "подниматься, расти",
+   "collocations": [
+    {
+     "en": "rise up",
+     "ru": "восставать"
+    },
+    {
+     "en": "rise early",
+     "ru": "рано вставать"
+    }
+   ],
+   "example": "Prices rise every single year.",
+   "exampleRu": "Цены растут каждый год."
+  },
+  {
+   "id": "en_application_n",
+   "rank": 51,
+   "word": "application",
+   "ipa": "/ˌæpləˈkeɪʃən/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "заявление, заявка; приложение",
+   "collocations": [
+    {
+     "en": "job application",
+     "ru": "заявление о приёме на работу"
+    },
+    {
+     "en": "application form",
+     "ru": "бланк заявления"
+    }
+   ],
+   "example": "I sent my application last week.",
+   "exampleRu": "Я отправила заявление на прошлой неделе."
+  },
+  {
+   "id": "en_huge_adj",
+   "rank": 52,
+   "word": "huge",
+   "ipa": "/hjuːdʒ/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "огромный",
+   "collocations": [
+    {
+     "en": "huge success",
+     "ru": "огромный успех"
+    },
+    {
+     "en": "huge difference",
+     "ru": "огромная разница"
+    }
+   ],
+   "example": "They live in a huge old house.",
+   "exampleRu": "Они живут в огромном старом доме."
+  },
+  {
+   "id": "en_pain_n",
+   "rank": 53,
+   "word": "pain",
+   "ipa": "/peɪn/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "боль",
+   "collocations": [
+    {
+     "en": "back pain",
+     "ru": "боль в спине"
+    },
+    {
+     "en": "pain in the neck",
+     "ru": "надоедливый человек"
+    }
+   ],
+   "example": "I woke up with a pain in my back.",
+   "exampleRu": "Я проснулась с болью в спине."
+  },
+  {
+   "id": "en_treatment_n",
+   "rank": 54,
+   "word": "treatment",
+   "ipa": "/ˈtriːtmənt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "лечение, обращение",
+   "collocations": [
+    {
+     "en": "medical treatment",
+     "ru": "медицинское лечение"
+    },
+    {
+     "en": "special treatment",
+     "ru": "особое отношение"
+    }
+   ],
+   "example": "The treatment lasted three months.",
+   "exampleRu": "Лечение длилось три месяца."
+  },
+  {
+   "id": "en_prove_v",
+   "rank": 55,
+   "word": "prove",
+   "ipa": "/pruːv/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "доказывать, оказаться",
+   "collocations": [
+    {
+     "en": "prove wrong",
+     "ru": "опровергнуть"
+    },
+    {
+     "en": "prove to be",
+     "ru": "оказаться"
+    }
+   ],
+   "example": "Can you prove that it is yours?",
+   "exampleRu": "Вы можете доказать, что это ваше?"
+  },
+  {
+   "id": "en_launch_v",
+   "rank": 56,
+   "word": "launch",
+   "ipa": "/lɔːntʃ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "запускать",
+   "collocations": [
+    {
+     "en": "launch a product",
+     "ru": "выпустить продукт"
+    },
+    {
+     "en": "launch a website",
+     "ru": "запустить сайт"
+    }
+   ],
+   "example": "We will launch the website in spring.",
+   "exampleRu": "Мы запустим сайт весной."
+  },
+  {
+   "id": "en_battle_n",
+   "rank": 57,
+   "word": "battle",
+   "ipa": "/ˈbætəl/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "битва, борьба",
+   "collocations": [
+    {
+     "en": "battle against",
+     "ru": "борьба против"
+    },
+    {
+     "en": "win a battle",
+     "ru": "выиграть битву"
+    }
+   ],
+   "example": "She won her battle with the illness.",
+   "exampleRu": "Она победила в борьбе с болезнью."
+  },
+  {
+   "id": "en_affect_v",
+   "rank": 58,
+   "word": "affect",
+   "ipa": "/əˈfekt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "влиять, затрагивать",
+   "collocations": [
+    {
+     "en": "affect health",
+     "ru": "влиять на здоровье"
+    },
+    {
+     "en": "badly affected",
+     "ru": "сильно пострадавший"
+    }
+   ],
+   "example": "Lack of sleep affects your memory.",
+   "exampleRu": "Недостаток сна влияет на память."
+  },
+  {
+   "id": "en_demand_n",
+   "rank": 59,
+   "word": "demand",
+   "ipa": "/dɪˈmænd/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "спрос, требование",
+   "collocations": [
+    {
+     "en": "in demand",
+     "ru": "пользующийся спросом"
+    },
+    {
+     "en": "meet demand",
+     "ru": "удовлетворять спрос"
+    }
+   ],
+   "example": "Good nurses are always in demand.",
+   "exampleRu": "Хорошие медсёстры всегда востребованы."
+  },
+  {
+   "id": "en_growth_n",
+   "rank": 60,
+   "word": "growth",
+   "ipa": "/ɡroʊθ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "рост",
+   "collocations": [
+    {
+     "en": "economic growth",
+     "ru": "экономический рост"
+    },
+    {
+     "en": "personal growth",
+     "ru": "личностный рост"
+    }
+   ],
+   "example": "Plants need light for healthy growth.",
+   "exampleRu": "Для здорового роста растениям нужен свет."
+  },
+  {
+   "id": "en_authority_n",
+   "rank": 61,
+   "word": "authority",
+   "ipa": "/əˈθɔːrəti/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "власть, полномочия",
+   "collocations": [
+    {
+     "en": "local authorities",
+     "ru": "местные власти"
+    },
+    {
+     "en": "have the authority to",
+     "ru": "иметь полномочия"
+    }
+   ],
+   "example": "He has no authority to decide this.",
+   "exampleRu": "У него нет полномочий это решать."
+  },
+  {
+   "id": "en_grant_v",
+   "rank": 62,
+   "word": "grant",
+   "ipa": "/ɡrænt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "предоставлять, удовлетворять (просьбу)",
+   "collocations": [
+    {
+     "en": "take for granted",
+     "ru": "принимать как должное"
+    },
+    {
+     "en": "grant permission",
+     "ru": "дать разрешение"
+    }
+   ],
+   "example": "Don't take your health for granted.",
+   "exampleRu": "Не принимай здоровье как должное."
+  },
+  {
+   "id": "en_resource_n",
+   "rank": 63,
+   "word": "resource",
+   "ipa": "/ˈriːsɔːrs/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "ресурс",
+   "collocations": [
+    {
+     "en": "natural resources",
+     "ru": "природные ресурсы"
+    },
+    {
+     "en": "human resources",
+     "ru": "отдел кадров"
+    }
+   ],
+   "example": "Water is our most valuable resource.",
+   "exampleRu": "Вода — наш самый ценный ресурс."
+  },
+  {
+   "id": "en_purchase_n",
+   "rank": 64,
+   "word": "purchase",
+   "ipa": "/ˈpɝːtʃəs/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "покупка",
+   "collocations": [
+    {
+     "en": "make a purchase",
+     "ru": "совершить покупку"
+    },
+    {
+     "en": "proof of purchase",
+     "ru": "подтверждение покупки"
+    }
+   ],
+   "example": "Keep the receipt as proof of purchase.",
+   "exampleRu": "Сохраните чек как подтверждение покупки."
+  },
+  {
+   "id": "en_via_prep",
+   "rank": 65,
+   "word": "via",
+   "ipa": "/ˈvaɪə/",
+   "pos": "prep",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "через, посредством",
+   "collocations": [
+    {
+     "en": "via email",
+     "ru": "по электронной почте"
+    },
+    {
+     "en": "travel via",
+     "ru": "ехать через"
+    }
+   ],
+   "example": "We flew to Tokyo via Helsinki.",
+   "exampleRu": "Мы летели в Токио через Хельсинки."
+  },
+  {
+   "id": "en_limited_adj",
+   "rank": 66,
+   "word": "limited",
+   "ipa": "/ˈlɪmətəd/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "ограниченный",
+   "collocations": [
+    {
+     "en": "limited time",
+     "ru": "ограниченное время"
+    },
+    {
+     "en": "limited edition",
+     "ru": "ограниченный тираж"
+    }
+   ],
+   "example": "This offer is for a limited time only.",
+   "exampleRu": "Это предложение действует ограниченное время."
+  },
+  {
+   "id": "en_disease_n",
+   "rank": 67,
+   "word": "disease",
+   "ipa": "/dɪˈziːz/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "болезнь, заболевание",
+   "collocations": [
+    {
+     "en": "heart disease",
+     "ru": "болезнь сердца"
+    },
+    {
+     "en": "spread disease",
+     "ru": "распространять болезнь"
+    }
+   ],
+   "example": "Doctors finally found the cause of the disease.",
+   "exampleRu": "Врачи наконец нашли причину болезни."
+  },
+  {
+   "id": "en_particular_adj",
+   "rank": 68,
+   "word": "particular",
+   "ipa": "/pɚˈtɪkjəlɚ/",
+   "pos": "adj",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "особый, конкретный",
+   "collocations": [
+    {
+     "en": "in particular",
+     "ru": "в частности"
+    },
+    {
+     "en": "particular about",
+     "ru": "разборчивый в"
+    }
+   ],
+   "example": "Are you looking for anything in particular?",
+   "exampleRu": "Вы ищете что-то конкретное?"
+  },
+  {
+   "id": "en_damage_n",
+   "rank": 69,
+   "word": "damage",
+   "ipa": "/ˈdæmədʒ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "ущерб, повреждение",
+   "collocations": [
+    {
+     "en": "cause damage",
+     "ru": "причинить ущерб"
+    },
+    {
+     "en": "water damage",
+     "ru": "повреждение от воды"
+    }
+   ],
+   "example": "The storm caused serious damage.",
+   "exampleRu": "Буря нанесла серьёзный ущерб."
+  },
+  {
+   "id": "en_previous_adj",
+   "rank": 70,
+   "word": "previous",
+   "ipa": "/ˈpriːviəs/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "предыдущий",
+   "collocations": [
+    {
+     "en": "previous experience",
+     "ru": "предыдущий опыт"
+    },
+    {
+     "en": "the previous day",
+     "ru": "накануне"
+    }
+   ],
+   "example": "No previous experience is required.",
+   "exampleRu": "Предыдущий опыт не требуется."
+  },
+  {
+   "id": "en_despite_prep",
+   "rank": 71,
+   "word": "despite",
+   "ipa": "/dɪˈspaɪt/",
+   "pos": "prep",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "несмотря на",
+   "collocations": [
+    {
+     "en": "despite the fact that",
+     "ru": "несмотря на то, что"
+    },
+    {
+     "en": "despite everything",
+     "ru": "несмотря ни на что"
+    }
+   ],
+   "example": "We went out despite the rain.",
+   "exampleRu": "Мы вышли, несмотря на дождь."
+  },
+  {
+   "id": "en_completely_adv",
+   "rank": 72,
+   "word": "completely",
+   "ipa": "/kəmˈpliːtli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "полностью, совершенно",
+   "collocations": [
+    {
+     "en": "completely different",
+     "ru": "совершенно другой"
+    },
+    {
+     "en": "completely forget",
+     "ru": "совсем забыть"
+    }
+   ],
+   "example": "Your new haircut looks completely different.",
+   "exampleRu": "Твоя новая стрижка выглядит совершенно иначе."
+  },
+  {
+   "id": "en_vehicle_n",
+   "rank": 73,
+   "word": "vehicle",
+   "ipa": "/ˈviːhɪkəl/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "транспортное средство",
+   "collocations": [
+    {
+     "en": "motor vehicle",
+     "ru": "автотранспорт"
+    },
+    {
+     "en": "electric vehicle",
+     "ru": "электромобиль"
+    }
+   ],
+   "example": "No vehicles are allowed in the park.",
+   "exampleRu": "Въезд транспорта в парк запрещён."
+  },
+  {
+   "id": "en_occur_v",
+   "rank": 74,
+   "word": "occur",
+   "ipa": "/əˈkɝː/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "происходить, случаться",
+   "collocations": [
+    {
+     "en": "occur to",
+     "ru": "приходить в голову"
+    },
+    {
+     "en": "occur frequently",
+     "ru": "часто случаться"
+    }
+   ],
+   "example": "The accident occurred late at night.",
+   "exampleRu": "Авария произошла поздно ночью."
+  },
+  {
+   "id": "en_income_n",
+   "rank": 75,
+   "word": "income",
+   "ipa": "/ˈɪnkʌm/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "доход",
+   "collocations": [
+    {
+     "en": "annual income",
+     "ru": "годовой доход"
+    },
+    {
+     "en": "source of income",
+     "ru": "источник дохода"
+    }
+   ],
+   "example": "Half of my income goes to rent.",
+   "exampleRu": "Половина моего дохода уходит на аренду."
+  },
+  {
+   "id": "en_throughout_prep",
+   "rank": 76,
+   "word": "throughout",
+   "ipa": "/θruːˈaʊt/",
+   "pos": "prep",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "на протяжении; повсюду в",
+   "collocations": [
+    {
+     "en": "throughout the year",
+     "ru": "в течение всего года"
+    },
+    {
+     "en": "throughout the world",
+     "ru": "по всему миру"
+    }
+   ],
+   "example": "It rained throughout the night.",
+   "exampleRu": "Дождь шёл всю ночь."
+  },
+  {
+   "id": "en_deliver_v",
+   "rank": 77,
+   "word": "deliver",
+   "ipa": "/dɪˈlɪvɚ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "доставлять",
+   "collocations": [
+    {
+     "en": "deliver a package",
+     "ru": "доставить посылку"
+    },
+    {
+     "en": "deliver a speech",
+     "ru": "произнести речь"
+    }
+   ],
+   "example": "They deliver fresh bread every morning.",
+   "exampleRu": "Каждое утро они доставляют свежий хлеб."
+  },
+  {
+   "id": "en_maintain_v",
+   "rank": 78,
+   "word": "maintain",
+   "ipa": "/meɪnˈteɪn/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "поддерживать, сохранять",
+   "collocations": [
+    {
+     "en": "maintain contact",
+     "ru": "поддерживать связь"
+    },
+    {
+     "en": "maintain balance",
+     "ru": "сохранять равновесие"
+    }
+   ],
+   "example": "It is expensive to maintain an old house.",
+   "exampleRu": "Содержать старый дом дорого."
+  },
+  {
+   "id": "en_unless_conj",
+   "rank": 79,
+   "word": "unless",
+   "ipa": "/ənˈles/",
+   "pos": "conj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "если не",
+   "collocations": [
+    {
+     "en": "unless otherwise stated",
+     "ru": "если не указано иное"
+    },
+    {
+     "en": "not unless",
+     "ru": "только если"
+    }
+   ],
+   "example": "You will be late unless you hurry.",
+   "exampleRu": "Ты опоздаешь, если не поторопишься."
+  },
+  {
+   "id": "en_immediately_adv",
+   "rank": 80,
+   "word": "immediately",
+   "ipa": "/ɪˈmiːdiətli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "немедленно, сразу",
+   "collocations": [
+    {
+     "en": "immediately after",
+     "ru": "сразу после"
+    },
+    {
+     "en": "reply immediately",
+     "ru": "немедленно ответить"
+    }
+   ],
+   "example": "Call me immediately if something happens.",
+   "exampleRu": "Немедленно позвони мне, если что-то случится."
+  },
+  {
+   "id": "en_identify_v",
+   "rank": 81,
+   "word": "identify",
+   "ipa": "/aɪˈdentəˌfaɪ/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "определять, опознавать",
+   "collocations": [
+    {
+     "en": "identify the problem",
+     "ru": "выявить проблему"
+    },
+    {
+     "en": "identify with",
+     "ru": "отождествлять себя с"
+    }
+   ],
+   "example": "The police identified the driver.",
+   "exampleRu": "Полиция установила личность водителя."
+  },
+  {
+   "id": "en_waste_v",
+   "rank": 82,
+   "word": "waste",
+   "ipa": "/weɪst/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "тратить впустую",
+   "collocations": [
+    {
+     "en": "waste time",
+     "ru": "тратить время зря"
+    },
+    {
+     "en": "waste money",
+     "ru": "выбрасывать деньги"
+    }
+   ],
+   "example": "Stop wasting time and start working.",
+   "exampleRu": "Хватит терять время, начинай работать."
+  },
+  {
+   "id": "en_trial_n",
+   "rank": 83,
+   "word": "trial",
+   "ipa": "/ˈtraɪəl/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "суд; испытание",
+   "collocations": [
+    {
+     "en": "on trial",
+     "ru": "под судом"
+    },
+    {
+     "en": "trial and error",
+     "ru": "метод проб и ошибок"
+    }
+   ],
+   "example": "I learned to sew by trial and error.",
+   "exampleRu": "Я научилась шить методом проб и ошибок."
+  },
+  {
+   "id": "en_safety_n",
+   "rank": 84,
+   "word": "safety",
+   "ipa": "/ˈseɪfti/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "безопасность",
+   "collocations": [
+    {
+     "en": "safety first",
+     "ru": "безопасность прежде всего"
+    },
+    {
+     "en": "road safety",
+     "ru": "безопасность на дорогах"
+    }
+   ],
+   "example": "Wear a helmet for your own safety.",
+   "exampleRu": "Носите шлем ради собственной безопасности."
+  },
+  {
+   "id": "en_transfer_v",
+   "rank": 85,
+   "word": "transfer",
+   "ipa": "/trænsˈfɝː/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "переводить, переносить",
+   "collocations": [
+    {
+     "en": "transfer money",
+     "ru": "перевести деньги"
+    },
+    {
+     "en": "transfer to",
+     "ru": "перевести в"
+    }
+   ],
+   "example": "I transferred the money this morning.",
+   "exampleRu": "Сегодня утром я перевела деньги."
+  },
+  {
+   "id": "en_particularly_adv",
+   "rank": 86,
+   "word": "particularly",
+   "ipa": "/pɚˈtɪkjəlɚli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "особенно",
+   "collocations": [
+    {
+     "en": "particularly important",
+     "ru": "особенно важный"
+    },
+    {
+     "en": "not particularly",
+     "ru": "не особенно"
+    }
+   ],
+   "example": "I am not particularly hungry.",
+   "exampleRu": "Я не особенно голодна."
+  },
+  {
+   "id": "en_weapon_n",
+   "rank": 87,
+   "word": "weapon",
+   "ipa": "/ˈwepən/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "оружие",
+   "collocations": [
+    {
+     "en": "carry a weapon",
+     "ru": "носить оружие"
+    },
+    {
+     "en": "secret weapon",
+     "ru": "секретное оружие"
+    }
+   ],
+   "example": "A smile is her secret weapon.",
+   "exampleRu": "Улыбка — её секретное оружие."
+  },
+  {
+   "id": "en_defense_n",
+   "rank": 88,
+   "word": "defense",
+   "ipa": "/dɪˈfens/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "оборона, защита",
+   "collocations": [
+    {
+     "en": "self-defense",
+     "ru": "самооборона"
+    },
+    {
+     "en": "in defense of",
+     "ru": "в защиту"
+    }
+   ],
+   "example": "He acted in self-defense.",
+   "exampleRu": "Он действовал в целях самообороны."
+  },
+  {
+   "id": "en_agreement_n",
+   "rank": 89,
+   "word": "agreement",
+   "ipa": "/əˈɡriːmənt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "соглашение, согласие",
+   "collocations": [
+    {
+     "en": "reach an agreement",
+     "ru": "прийти к соглашению"
+    },
+    {
+     "en": "in agreement",
+     "ru": "в согласии"
+    }
+   ],
+   "example": "We finally reached an agreement.",
+   "exampleRu": "Мы наконец пришли к соглашению."
+  },
+  {
+   "id": "en_attend_v",
+   "rank": 90,
+   "word": "attend",
+   "ipa": "/əˈtend/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "посещать, присутствовать",
+   "collocations": [
+    {
+     "en": "attend a meeting",
+     "ru": "присутствовать на собрании"
+    },
+    {
+     "en": "attend to",
+     "ru": "заниматься чем-то"
+    }
+   ],
+   "example": "Over a hundred guests attended the wedding.",
+   "exampleRu": "На свадьбе присутствовало больше ста гостей."
+  },
+  {
+   "id": "en_majority_n",
+   "rank": 91,
+   "word": "majority",
+   "ipa": "/məˈdʒɔːrəti/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "большинство",
+   "collocations": [
+    {
+     "en": "the vast majority",
+     "ru": "подавляющее большинство"
+    },
+    {
+     "en": "in the majority",
+     "ru": "в большинстве"
+    }
+   ],
+   "example": "The majority of people agreed with her.",
+   "exampleRu": "Большинство людей с ней согласились."
+  },
+  {
+   "id": "en_investment_n",
+   "rank": 92,
+   "word": "investment",
+   "ipa": "/ɪnˈvestmənt/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "инвестиция, вложение",
+   "collocations": [
+    {
+     "en": "long-term investment",
+     "ru": "долгосрочная инвестиция"
+    },
+    {
+     "en": "investment in",
+     "ru": "вложение в"
+    }
+   ],
+   "example": "Education is the best investment.",
+   "exampleRu": "Образование — лучшее вложение."
+  },
+  {
+   "id": "en_arrest_v",
+   "rank": 93,
+   "word": "arrest",
+   "ipa": "/əˈrest/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "арестовывать",
+   "collocations": [
+    {
+     "en": "arrest for",
+     "ru": "арестовать за"
+    },
+    {
+     "en": "be arrested",
+     "ru": "быть арестованным"
+    }
+   ],
+   "example": "He was arrested for stealing a car.",
+   "exampleRu": "Его арестовали за угон машины."
+  },
+  {
+   "id": "en_annual_adj",
+   "rank": 94,
+   "word": "annual",
+   "ipa": "/ˈænjuːəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "ежегодный, годовой",
+   "collocations": [
+    {
+     "en": "annual report",
+     "ru": "годовой отчёт"
+    },
+    {
+     "en": "annual leave",
+     "ru": "ежегодный отпуск"
+    }
+   ],
+   "example": "The annual festival attracts many tourists.",
+   "exampleRu": "Ежегодный фестиваль привлекает много туристов."
+  },
+  {
+   "id": "en_insurance_n",
+   "rank": 95,
+   "word": "insurance",
+   "ipa": "/ɪnˈʃʊrəns/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "страхование, страховка",
+   "collocations": [
+    {
+     "en": "health insurance",
+     "ru": "медицинская страховка"
+    },
+    {
+     "en": "insurance company",
+     "ru": "страховая компания"
+    }
+   ],
+   "example": "Does your insurance cover dental care?",
+   "exampleRu": "Твоя страховка покрывает стоматологию?"
+  },
+  {
+   "id": "en_firm_adj",
+   "rank": 96,
+   "word": "firm",
+   "ipa": "/fɝːm/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "твёрдый, крепкий",
+   "collocations": [
+    {
+     "en": "firm decision",
+     "ru": "твёрдое решение"
+    },
+    {
+     "en": "firm grip",
+     "ru": "крепкая хватка"
+    }
+   ],
+   "example": "I prefer a firm mattress.",
+   "exampleRu": "Я предпочитаю жёсткий матрас."
+  },
+  {
+   "id": "en_extend_v",
+   "rank": 97,
+   "word": "extend",
+   "ipa": "/ɪkˈstend/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "продлевать, расширять",
+   "collocations": [
+    {
+     "en": "extend the deadline",
+     "ru": "продлить срок"
+    },
+    {
+     "en": "extend a visa",
+     "ru": "продлить визу"
+    }
+   ],
+   "example": "Could you extend the deadline until Friday?",
+   "exampleRu": "Не могли бы вы продлить срок до пятницы?"
+  },
+  {
+   "id": "en_conduct_v",
+   "rank": 98,
+   "word": "conduct",
+   "ipa": "/kənˈdʌkt/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "проводить; вести себя",
+   "collocations": [
+    {
+     "en": "conduct a survey",
+     "ru": "провести опрос"
+    },
+    {
+     "en": "conduct research",
+     "ru": "проводить исследование"
+    }
+   ],
+   "example": "They conducted a survey among customers.",
+   "exampleRu": "Они провели опрос среди клиентов."
+  },
+  {
+   "id": "en_device_n",
+   "rank": 99,
+   "word": "device",
+   "ipa": "/dɪˈvaɪs/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "устройство, прибор",
+   "collocations": [
+    {
+     "en": "mobile device",
+     "ru": "мобильное устройство"
+    },
+    {
+     "en": "medical device",
+     "ru": "медицинский прибор"
+    }
+   ],
+   "example": "This device measures air quality.",
+   "exampleRu": "Этот прибор измеряет качество воздуха."
+  },
+  {
+   "id": "en_struggle_v",
+   "rank": 100,
+   "word": "struggle",
+   "ipa": "/ˈstrʌɡəl/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "бороться, с трудом справляться",
+   "collocations": [
+    {
+     "en": "struggle with",
+     "ru": "с трудом справляться с"
+    },
+    {
+     "en": "struggle for",
+     "ru": "бороться за"
+    }
+   ],
+   "example": "Many families struggle to pay the rent.",
+   "exampleRu": "Многим семьям трудно платить за аренду."
+  },
+  {
+   "id": "en_assume_v",
+   "rank": 101,
+   "word": "assume",
+   "ipa": "/əˈsuːm/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "предполагать, считать само собой разумеющимся",
+   "collocations": [
+    {
+     "en": "assume responsibility",
+     "ru": "взять на себя ответственность"
+    },
+    {
+     "en": "let's assume",
+     "ru": "предположим"
+    }
+   ],
+   "example": "I assumed you already had a ticket.",
+   "exampleRu": "Я думала, что билет у тебя уже есть."
+  },
+  {
+   "id": "en_environment_n",
+   "rank": 102,
+   "word": "environment",
+   "ipa": "/ɪnˈvaɪrənmənt/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "окружающая среда, обстановка",
+   "collocations": [
+    {
+     "en": "protect the environment",
+     "ru": "защищать окружающую среду"
+    },
+    {
+     "en": "work environment",
+     "ru": "рабочая обстановка"
+    }
+   ],
+   "example": "Children need a safe environment.",
+   "exampleRu": "Детям нужна безопасная обстановка."
+  },
+  {
+   "id": "en_confirm_v",
+   "rank": 103,
+   "word": "confirm",
+   "ipa": "/kənˈfɝːm/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "подтверждать",
+   "collocations": [
+    {
+     "en": "confirm a booking",
+     "ru": "подтвердить бронь"
+    },
+    {
+     "en": "confirm by email",
+     "ru": "подтвердить по почте"
+    }
+   ],
+   "example": "Please confirm your appointment by phone.",
+   "exampleRu": "Пожалуйста, подтвердите запись по телефону."
+  },
+  {
+   "id": "en_loan_n",
+   "rank": 104,
+   "word": "loan",
+   "ipa": "/loʊn/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "заём, кредит",
+   "collocations": [
+    {
+     "en": "take out a loan",
+     "ru": "взять кредит"
+    },
+    {
+     "en": "bank loan",
+     "ru": "банковский кредит"
+    }
+   ],
+   "example": "We took out a loan to buy a house.",
+   "exampleRu": "Мы взяли кредит на покупку дома."
+  },
+  {
+   "id": "en_injury_n",
+   "rank": 105,
+   "word": "injury",
+   "ipa": "/ˈɪndʒəri/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "травма, повреждение",
+   "collocations": [
+    {
+     "en": "serious injury",
+     "ru": "серьёзная травма"
+    },
+    {
+     "en": "knee injury",
+     "ru": "травма колена"
+    }
+   ],
+   "example": "A knee injury ended his career.",
+   "exampleRu": "Травма колена положила конец его карьере."
+  },
+  {
+   "id": "en_aid_n",
+   "rank": 106,
+   "word": "aid",
+   "ipa": "/eɪd/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "помощь",
+   "collocations": [
+    {
+     "en": "first aid",
+     "ru": "первая помощь"
+    },
+    {
+     "en": "hearing aid",
+     "ru": "слуховой аппарат"
+    }
+   ],
+   "example": "Everyone should learn basic first aid.",
+   "exampleRu": "Каждому стоит освоить основы первой помощи."
+  },
+  {
+   "id": "en_stick_v",
+   "rank": 107,
+   "word": "stick",
+   "ipa": "/stɪk/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [
+    "stuck",
+    "stuck"
+   ],
+   "ru": "прилипать, застревать; придерживаться",
+   "collocations": [
+    {
+     "en": "stick to",
+     "ru": "придерживаться"
+    },
+    {
+     "en": "stick out",
+     "ru": "выделяться, торчать"
+    }
+   ],
+   "example": "Let's stick to the original plan.",
+   "exampleRu": "Давай придерживаться первоначального плана."
+  },
+  {
+   "id": "en_surface_n",
+   "rank": 108,
+   "word": "surface",
+   "ipa": "/ˈsɝːfəs/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "поверхность",
+   "collocations": [
+    {
+     "en": "on the surface",
+     "ru": "на первый взгляд"
+    },
+    {
+     "en": "flat surface",
+     "ru": "ровная поверхность"
+    }
+   ],
+   "example": "Clean the surface with a soft cloth.",
+   "exampleRu": "Протрите поверхность мягкой тканью."
+  },
+  {
+   "id": "en_thus_adv",
+   "rank": 109,
+   "word": "thus",
+   "ipa": "/ðʌs/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "таким образом, следовательно",
+   "collocations": [
+    {
+     "en": "thus far",
+     "ru": "до сих пор"
+    },
+    {
+     "en": "and thus",
+     "ru": "и таким образом"
+    }
+   ],
+   "example": "He sold his car, thus saving money.",
+   "exampleRu": "Он продал машину и таким образом сэкономил."
+  },
+  {
+   "id": "en_basis_n",
+   "rank": 110,
+   "word": "basis",
+   "ipa": "/ˈbeɪsəs/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "основа",
+   "collocations": [
+    {
+     "en": "on a daily basis",
+     "ru": "ежедневно"
+    },
+    {
+     "en": "on the basis of",
+     "ru": "на основании"
+    }
+   ],
+   "example": "I walk there on a daily basis.",
+   "exampleRu": "Я хожу туда ежедневно."
+  },
+  {
+   "id": "en_refuse_v",
+   "rank": 111,
+   "word": "refuse",
+   "ipa": "/rɪˈfjuːz/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "отказываться",
+   "collocations": [
+    {
+     "en": "refuse to",
+     "ru": "отказываться"
+    },
+    {
+     "en": "refuse an offer",
+     "ru": "отклонить предложение"
+    }
+   ],
+   "example": "She refused to answer the question.",
+   "exampleRu": "Она отказалась отвечать на вопрос."
+  },
+  {
+   "id": "en_overall_adv",
+   "rank": 112,
+   "word": "overall",
+   "ipa": "/ˌoʊvɚˈɔːl/",
+   "pos": "adv",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "в целом",
+   "collocations": [
+    {
+     "en": "overall impression",
+     "ru": "общее впечатление"
+    },
+    {
+     "en": "overall cost",
+     "ru": "общая стоимость"
+    }
+   ],
+   "example": "Overall, it was a good year.",
+   "exampleRu": "В целом это был удачный год."
+  },
+  {
+   "id": "en_appeal_v",
+   "rank": 113,
+   "word": "appeal",
+   "ipa": "/əˈpiːl/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "нравиться, привлекать; обжаловать",
+   "collocations": [
+    {
+     "en": "appeal to",
+     "ru": "привлекать, нравиться"
+    },
+    {
+     "en": "appeal a decision",
+     "ru": "обжаловать решение"
+    }
+   ],
+   "example": "The idea doesn't appeal to me.",
+   "exampleRu": "Меня эта идея не привлекает."
+  },
+  {
+   "id": "en_bet_v",
+   "rank": 114,
+   "word": "bet",
+   "ipa": "/bet/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [
+    "bet",
+    "bet"
+   ],
+   "ru": "держать пари, ставить",
+   "collocations": [
+    {
+     "en": "I bet",
+     "ru": "уверена, спорим"
+    },
+    {
+     "en": "you bet",
+     "ru": "ещё бы"
+    }
+   ],
+   "example": "I bet he will be late again.",
+   "exampleRu": "Спорим, он опять опоздает."
+  },
+  {
+   "id": "en_deserve_v",
+   "rank": 115,
+   "word": "deserve",
+   "ipa": "/dɪˈzɝːv/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "заслуживать",
+   "collocations": [
+    {
+     "en": "deserve a break",
+     "ru": "заслужить отдых"
+    },
+    {
+     "en": "deserve better",
+     "ru": "заслуживать лучшего"
+    }
+   ],
+   "example": "You deserve a long vacation.",
+   "exampleRu": "Ты заслуживаешь долгого отпуска."
+  },
+  {
+   "id": "en_recognize_v",
+   "rank": 116,
+   "word": "recognize",
+   "ipa": "/ˈrekəɡnaɪz/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "узнавать, признавать",
+   "collocations": [
+    {
+     "en": "recognize a voice",
+     "ru": "узнать голос"
+    },
+    {
+     "en": "be recognized as",
+     "ru": "быть признанным как"
+    }
+   ],
+   "example": "I didn't recognize you with short hair.",
+   "exampleRu": "Я не узнала тебя с короткой стрижкой."
+  },
+  {
+   "id": "en_commit_v",
+   "rank": 117,
+   "word": "commit",
+   "ipa": "/kəˈmɪt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "совершать; брать обязательство",
+   "collocations": [
+    {
+     "en": "commit a crime",
+     "ru": "совершить преступление"
+    },
+    {
+     "en": "commit to",
+     "ru": "посвятить себя, обязаться"
+    }
+   ],
+   "example": "He never committed a crime.",
+   "exampleRu": "Он никогда не совершал преступлений."
+  },
+  {
+   "id": "en_equipment_n",
+   "rank": 118,
+   "word": "equipment",
+   "ipa": "/ɪˈkwɪpmənt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "оборудование, снаряжение",
+   "collocations": [
+    {
+     "en": "office equipment",
+     "ru": "офисное оборудование"
+    },
+    {
+     "en": "piece of equipment",
+     "ru": "единица оборудования"
+    }
+   ],
+   "example": "The studio has excellent equipment.",
+   "exampleRu": "В студии отличное оборудование."
+  },
+  {
+   "id": "en_responsible_adj",
+   "rank": 119,
+   "word": "responsible",
+   "ipa": "/rɪˈspɑːnsəbəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "ответственный",
+   "collocations": [
+    {
+     "en": "responsible for",
+     "ru": "ответственный за"
+    },
+    {
+     "en": "hold responsible",
+     "ru": "возлагать ответственность"
+    }
+   ],
+   "example": "Parents are responsible for their children.",
+   "exampleRu": "Родители отвечают за своих детей."
+  },
+  {
+   "id": "en_otherwise_adv",
+   "rank": 120,
+   "word": "otherwise",
+   "ipa": "/ˈʌðɚˌwaɪz/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "иначе, в противном случае",
+   "collocations": [
+    {
+     "en": "or otherwise",
+     "ru": "или иначе"
+    },
+    {
+     "en": "unless otherwise",
+     "ru": "если иначе не"
+    }
+   ],
+   "example": "Hurry up, otherwise we will miss the train.",
+   "exampleRu": "Поторопись, иначе мы опоздаем на поезд."
+  },
+  {
+   "id": "en_eventually_adv",
+   "rank": 121,
+   "word": "eventually",
+   "ipa": "/ɪˈventʃəwəli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "в конце концов, со временем",
+   "collocations": [
+    {
+     "en": "eventually succeed",
+     "ru": "в конце концов добиться успеха"
+    },
+    {
+     "en": "will eventually",
+     "ru": "со временем"
+    }
+   ],
+   "example": "Eventually, she found the perfect dress.",
+   "exampleRu": "В конце концов она нашла идеальное платье."
+  },
+  {
+   "id": "en_promote_v",
+   "rank": 122,
+   "word": "promote",
+   "ipa": "/prəˈmoʊt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "продвигать, повышать (в должности)",
+   "collocations": [
+    {
+     "en": "get promoted",
+     "ru": "получить повышение"
+    },
+    {
+     "en": "promote a product",
+     "ru": "продвигать товар"
+    }
+   ],
+   "example": "She was promoted to store manager.",
+   "exampleRu": "Её повысили до управляющей магазином."
+  },
+  {
+   "id": "en_enemy_n",
+   "rank": 123,
+   "word": "enemy",
+   "ipa": "/ˈenəmi/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "враг",
+   "collocations": [
+    {
+     "en": "make enemies",
+     "ru": "наживать врагов"
+    },
+    {
+     "en": "worst enemy",
+     "ru": "злейший враг"
+    }
+   ],
+   "example": "Don't be your own worst enemy.",
+   "exampleRu": "Не будь самой себе злейшим врагом."
+  },
+  {
+   "id": "en_remove_v",
+   "rank": 124,
+   "word": "remove",
+   "ipa": "/rɪˈmuːv/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "удалять, снимать",
+   "collocations": [
+    {
+     "en": "remove a stain",
+     "ru": "вывести пятно"
+    },
+    {
+     "en": "remove from",
+     "ru": "убрать из"
+    }
+   ],
+   "example": "How do I remove a wine stain?",
+   "exampleRu": "Как вывести пятно от вина?"
+  },
+  {
+   "id": "en_profit_n",
+   "rank": 125,
+   "word": "profit",
+   "ipa": "/ˈprɑːfət/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "прибыль",
+   "collocations": [
+    {
+     "en": "make a profit",
+     "ru": "получать прибыль"
+    },
+    {
+     "en": "net profit",
+     "ru": "чистая прибыль"
+    }
+   ],
+   "example": "The shop made a profit this year.",
+   "exampleRu": "В этом году магазин получил прибыль."
+  },
+  {
+   "id": "en_flow_n",
+   "rank": 126,
+   "word": "flow",
+   "ipa": "/floʊ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "поток, течение",
+   "collocations": [
+    {
+     "en": "cash flow",
+     "ru": "денежный поток"
+    },
+    {
+     "en": "go with the flow",
+     "ru": "плыть по течению"
+    }
+   ],
+   "example": "Relax and go with the flow.",
+   "exampleRu": "Расслабься и плыви по течению."
+  },
+  {
+   "id": "en_aim_n",
+   "rank": 127,
+   "word": "aim",
+   "ipa": "/eɪm/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "цель",
+   "collocations": [
+    {
+     "en": "aim at",
+     "ru": "целиться в, быть нацеленным на"
+    },
+    {
+     "en": "main aim",
+     "ru": "главная цель"
+    }
+   ],
+   "example": "Our main aim is to help people.",
+   "exampleRu": "Наша главная цель — помогать людям."
+  },
+  {
+   "id": "en_foundation_n",
+   "rank": 128,
+   "word": "foundation",
+   "ipa": "/faʊnˈdeɪʃən/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "основание, фундамент, фонд",
+   "collocations": [
+    {
+     "en": "lay the foundation",
+     "ru": "заложить основу"
+    },
+    {
+     "en": "solid foundation",
+     "ru": "прочный фундамент"
+    }
+   ],
+   "example": "The house stands on a solid foundation.",
+   "exampleRu": "Дом стоит на прочном фундаменте."
+  },
+  {
+   "id": "en_estate_n",
+   "rank": 129,
+   "word": "estate",
+   "ipa": "/ɪˈsteɪt/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "имение, имущество",
+   "collocations": [
+    {
+     "en": "real estate",
+     "ru": "недвижимость"
+    },
+    {
+     "en": "estate agent",
+     "ru": "риелтор"
+    }
+   ],
+   "example": "She works in real estate.",
+   "exampleRu": "Она работает в сфере недвижимости."
+  },
+  {
+   "id": "en_define_v",
+   "rank": 130,
+   "word": "define",
+   "ipa": "/dɪˈfaɪn/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "определять, давать определение",
+   "collocations": [
+    {
+     "en": "clearly defined",
+     "ru": "чётко определённый"
+    },
+    {
+     "en": "define success",
+     "ru": "определить, что такое успех"
+    }
+   ],
+   "example": "How do you define happiness?",
+   "exampleRu": "Как вы определяете счастье?"
+  },
+  {
+   "id": "en_victim_n",
+   "rank": 131,
+   "word": "victim",
+   "ipa": "/ˈvɪktəm/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "жертва, пострадавший",
+   "collocations": [
+    {
+     "en": "fall victim to",
+     "ru": "стать жертвой"
+    },
+    {
+     "en": "victim of crime",
+     "ru": "жертва преступления"
+    }
+   ],
+   "example": "The victims received medical help.",
+   "exampleRu": "Пострадавшие получили медицинскую помощь."
+  },
+  {
+   "id": "en_investigation_n",
+   "rank": 132,
+   "word": "investigation",
+   "ipa": "/ɪnˌvestəˈɡeɪʃən/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "расследование",
+   "collocations": [
+    {
+     "en": "under investigation",
+     "ru": "под следствием"
+    },
+    {
+     "en": "police investigation",
+     "ru": "полицейское расследование"
+    }
+   ],
+   "example": "The investigation lasted two years.",
+   "exampleRu": "Расследование длилось два года."
+  },
+  {
+   "id": "en_ban_v",
+   "rank": 133,
+   "word": "ban",
+   "ipa": "/bæn/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "запрещать",
+   "collocations": [
+    {
+     "en": "ban from",
+     "ru": "запретить, отстранить от"
+    },
+    {
+     "en": "ban smoking",
+     "ru": "запретить курение"
+    }
+   ],
+   "example": "Smoking is banned in all restaurants.",
+   "exampleRu": "Курение запрещено во всех ресторанах."
+  },
+  {
+   "id": "en_edge_n",
+   "rank": 134,
+   "word": "edge",
+   "ipa": "/edʒ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "край",
+   "collocations": [
+    {
+     "en": "on the edge of",
+     "ru": "на краю"
+    },
+    {
+     "en": "on edge",
+     "ru": "на нервах"
+    }
+   ],
+   "example": "Don't stand so close to the edge.",
+   "exampleRu": "Не стой так близко к краю."
+  },
+  {
+   "id": "en_border_n",
+   "rank": 135,
+   "word": "border",
+   "ipa": "/ˈbɔːrdɚ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "граница",
+   "collocations": [
+    {
+     "en": "cross the border",
+     "ru": "пересечь границу"
+    },
+    {
+     "en": "border on",
+     "ru": "граничить с"
+    }
+   ],
+   "example": "We crossed the border at night.",
+   "exampleRu": "Мы пересекли границу ночью."
+  },
+  {
+   "id": "en_duty_n",
+   "rank": 136,
+   "word": "duty",
+   "ipa": "/ˈduːti/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "долг, обязанность; пошлина",
+   "collocations": [
+    {
+     "en": "on duty",
+     "ru": "на дежурстве"
+    },
+    {
+     "en": "duty free",
+     "ru": "беспошлинный"
+    }
+   ],
+   "example": "The nurse is on duty until morning.",
+   "exampleRu": "Медсестра дежурит до утра."
+  },
+  {
+   "id": "en_quote_n",
+   "rank": 137,
+   "word": "quote",
+   "ipa": "/kwoʊt/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "цитата; расчёт стоимости",
+   "collocations": [
+    {
+     "en": "get a quote",
+     "ru": "получить расчёт цены"
+    },
+    {
+     "en": "famous quote",
+     "ru": "известная цитата"
+    }
+   ],
+   "example": "Could you give me a quote for the repair?",
+   "exampleRu": "Можете рассчитать мне стоимость ремонта?"
+  },
+  {
+   "id": "en_decade_n",
+   "rank": 138,
+   "word": "decade",
+   "ipa": "/ˈdekeɪd/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "десятилетие",
+   "collocations": [
+    {
+     "en": "over the past decade",
+     "ru": "за последнее десятилетие"
+    },
+    {
+     "en": "for decades",
+     "ru": "десятилетиями"
+    }
+   ],
+   "example": "They have been friends for decades.",
+   "exampleRu": "Они дружат десятилетиями."
+  },
+  {
+   "id": "en_hire_v",
+   "rank": 139,
+   "word": "hire",
+   "ipa": "/ˈhaɪɚ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "нанимать",
+   "collocations": [
+    {
+     "en": "hire staff",
+     "ru": "нанимать персонал"
+    },
+    {
+     "en": "hire a lawyer",
+     "ru": "нанять юриста"
+    }
+   ],
+   "example": "We need to hire two more people.",
+   "exampleRu": "Нам нужно нанять ещё двух человек."
+  },
+  {
+   "id": "en_intend_v",
+   "rank": 140,
+   "word": "intend",
+   "ipa": "/ɪnˈtend/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "намереваться",
+   "collocations": [
+    {
+     "en": "intend to",
+     "ru": "намереваться"
+    },
+    {
+     "en": "intended for",
+     "ru": "предназначенный для"
+    }
+   ],
+   "example": "I didn't intend to hurt you.",
+   "exampleRu": "Я не хотела тебя обидеть."
+  },
+  {
+   "id": "en_respond_v",
+   "rank": 141,
+   "word": "respond",
+   "ipa": "/rɪˈspɑːnd/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "отвечать, реагировать",
+   "collocations": [
+    {
+     "en": "respond to",
+     "ru": "отвечать на"
+    },
+    {
+     "en": "respond quickly",
+     "ru": "быстро реагировать"
+    }
+   ],
+   "example": "She didn't respond to my message.",
+   "exampleRu": "Она не ответила на моё сообщение."
+  },
+  {
+   "id": "en_suffer_v",
+   "rank": 142,
+   "word": "suffer",
+   "ipa": "/ˈsʌfɚ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "страдать",
+   "collocations": [
+    {
+     "en": "suffer from",
+     "ru": "страдать от"
+    },
+    {
+     "en": "suffer a loss",
+     "ru": "понести потерю"
+    }
+   ],
+   "example": "He suffers from back pain.",
+   "exampleRu": "Он страдает от болей в спине."
+  },
+  {
+   "id": "en_tough_adj",
+   "rank": 143,
+   "word": "tough",
+   "ipa": "/tʌf/",
+   "pos": "adj",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "трудный, жёсткий, стойкий",
+   "collocations": [
+    {
+     "en": "tough decision",
+     "ru": "трудное решение"
+    },
+    {
+     "en": "tough luck",
+     "ru": "не повезло"
+    }
+   ],
+   "example": "It has been a tough week.",
+   "exampleRu": "Это была тяжёлая неделя."
+  },
+  {
+   "id": "en_weird_adj",
+   "rank": 144,
+   "word": "weird",
+   "ipa": "/wɪrd/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "странный",
+   "collocations": [
+    {
+     "en": "weird feeling",
+     "ru": "странное чувство"
+    },
+    {
+     "en": "sound weird",
+     "ru": "звучать странно"
+    }
+   ],
+   "example": "I had a really weird dream.",
+   "exampleRu": "Мне приснился очень странный сон."
+  },
+  {
+   "id": "en_ensure_v",
+   "rank": 145,
+   "word": "ensure",
+   "ipa": "/enˈʃʊr/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "обеспечивать, гарантировать",
+   "collocations": [
+    {
+     "en": "ensure that",
+     "ru": "убедиться, что"
+    },
+    {
+     "en": "ensure safety",
+     "ru": "обеспечить безопасность"
+    }
+   ],
+   "example": "Please ensure that all windows are closed.",
+   "exampleRu": "Пожалуйста, убедитесь, что все окна закрыты."
+  },
+  {
+   "id": "en_witness_n",
+   "rank": 146,
+   "word": "witness",
+   "ipa": "/ˈwɪtnəs/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "свидетель",
+   "collocations": [
+    {
+     "en": "key witness",
+     "ru": "ключевой свидетель"
+    },
+    {
+     "en": "bear witness",
+     "ru": "свидетельствовать"
+    }
+   ],
+   "example": "The police are looking for witnesses.",
+   "exampleRu": "Полиция ищет свидетелей."
+  },
+  {
+   "id": "en_shift_n",
+   "rank": 147,
+   "word": "shift",
+   "ipa": "/ʃɪft/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "смена; сдвиг",
+   "collocations": [
+    {
+     "en": "night shift",
+     "ru": "ночная смена"
+    },
+    {
+     "en": "shift in",
+     "ru": "сдвиг в"
+    }
+   ],
+   "example": "I have the night shift tomorrow.",
+   "exampleRu": "Завтра у меня ночная смена."
+  },
+  {
+   "id": "en_desire_n",
+   "rank": 148,
+   "word": "desire",
+   "ipa": "/dɪˈzaɪɚ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "желание",
+   "collocations": [
+    {
+     "en": "strong desire",
+     "ru": "сильное желание"
+    },
+    {
+     "en": "desire for",
+     "ru": "стремление к"
+    }
+   ],
+   "example": "She has a strong desire to learn.",
+   "exampleRu": "У неё сильное желание учиться."
+  },
+  {
+   "id": "en_obtain_v",
+   "rank": 149,
+   "word": "obtain",
+   "ipa": "/əbˈteɪn/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "получать, добывать",
+   "collocations": [
+    {
+     "en": "obtain permission",
+     "ru": "получить разрешение"
+    },
+    {
+     "en": "obtain information",
+     "ru": "получить информацию"
+    }
+   ],
+   "example": "You must obtain permission first.",
+   "exampleRu": "Сначала нужно получить разрешение."
+  },
+  {
+   "id": "en_variety_n",
+   "rank": 150,
+   "word": "variety",
+   "ipa": "/vəˈraɪəti/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "разнообразие, множество",
+   "collocations": [
+    {
+     "en": "a variety of",
+     "ru": "множество разных"
+    },
+    {
+     "en": "for variety",
+     "ru": "для разнообразия"
+    }
+   ],
+   "example": "The market offers a variety of cheeses.",
+   "exampleRu": "На рынке большой выбор сыров."
+  },
+  {
+   "id": "en_contribute_v",
+   "rank": 151,
+   "word": "contribute",
+   "ipa": "/kənˈtrɪbjuːt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "вносить вклад, способствовать",
+   "collocations": [
+    {
+     "en": "contribute to",
+     "ru": "вносить вклад в"
+    },
+    {
+     "en": "contribute money",
+     "ru": "пожертвовать деньги"
+    }
+   ],
+   "example": "Everyone contributed to the gift.",
+   "exampleRu": "Все скинулись на подарок."
+  },
+  {
+   "id": "en_ignore_v",
+   "rank": 152,
+   "word": "ignore",
+   "ipa": "/ɪɡˈnɔːr/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "игнорировать",
+   "collocations": [
+    {
+     "en": "ignore advice",
+     "ru": "не слушать совета"
+    },
+    {
+     "en": "ignore completely",
+     "ru": "полностью игнорировать"
+    }
+   ],
+   "example": "She ignored all my calls.",
+   "exampleRu": "Она игнорировала все мои звонки."
+  },
+  {
+   "id": "en_obviously_adv",
+   "rank": 153,
+   "word": "obviously",
+   "ipa": "/ˈɑːbviəsli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "очевидно",
+   "collocations": [
+    {
+     "en": "obviously not",
+     "ru": "очевидно, нет"
+    },
+    {
+     "en": "quite obviously",
+     "ru": "совершенно очевидно"
+    }
+   ],
+   "example": "He was obviously very tired.",
+   "exampleRu": "Он явно очень устал."
+  },
+  {
+   "id": "en_deny_v",
+   "rank": 154,
+   "word": "deny",
+   "ipa": "/dɪˈnaɪ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "отрицать; отказывать",
+   "collocations": [
+    {
+     "en": "deny access",
+     "ru": "отказать в доступе"
+    },
+    {
+     "en": "deny the truth",
+     "ru": "отрицать правду"
+    }
+   ],
+   "example": "He denied breaking the window.",
+   "exampleRu": "Он отрицал, что разбил окно."
+  },
+  {
+   "id": "en_lay_v",
+   "rank": 155,
+   "word": "lay",
+   "ipa": "/leɪ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [
+    "laid",
+    "laid"
+   ],
+   "ru": "класть, укладывать",
+   "collocations": [
+    {
+     "en": "lay off",
+     "ru": "увольнять, сокращать"
+    },
+    {
+     "en": "lay the table",
+     "ru": "накрывать на стол"
+    }
+   ],
+   "example": "The company laid off fifty workers.",
+   "exampleRu": "Компания сократила пятьдесят работников."
+  },
+  {
+   "id": "en_failure_n",
+   "rank": 156,
+   "word": "failure",
+   "ipa": "/ˈfeɪljɚ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "неудача, провал",
+   "collocations": [
+    {
+     "en": "heart failure",
+     "ru": "сердечная недостаточность"
+    },
+    {
+     "en": "power failure",
+     "ru": "отключение электричества"
+    }
+   ],
+   "example": "Failure is part of learning.",
+   "exampleRu": "Неудача — это часть обучения."
+  },
+  {
+   "id": "en_requirement_n",
+   "rank": 157,
+   "word": "requirement",
+   "ipa": "/rɪˈkwaɪrmənt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "требование",
+   "collocations": [
+    {
+     "en": "meet the requirements",
+     "ru": "соответствовать требованиям"
+    },
+    {
+     "en": "minimum requirement",
+     "ru": "минимальное требование"
+    }
+   ],
+   "example": "You meet all the requirements.",
+   "exampleRu": "Вы соответствуете всем требованиям."
+  },
+  {
+   "id": "en_rare_adj",
+   "rank": 158,
+   "word": "rare",
+   "ipa": "/rer/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "редкий",
+   "collocations": [
+    {
+     "en": "rare opportunity",
+     "ru": "редкая возможность"
+    },
+    {
+     "en": "extremely rare",
+     "ru": "крайне редкий"
+    }
+   ],
+   "example": "This is a rare silk fabric.",
+   "exampleRu": "Это редкая шёлковая ткань."
+  },
+  {
+   "id": "en_settle_v",
+   "rank": 159,
+   "word": "settle",
+   "ipa": "/ˈsetəl/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "улаживать; поселиться",
+   "collocations": [
+    {
+     "en": "settle down",
+     "ru": "остепениться, обосноваться"
+    },
+    {
+     "en": "settle for",
+     "ru": "довольствоваться"
+    }
+   ],
+   "example": "They settled in a small village.",
+   "exampleRu": "Они поселились в маленькой деревне."
+  },
+  {
+   "id": "en_approve_v",
+   "rank": 160,
+   "word": "approve",
+   "ipa": "/əˈpruːv/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "одобрять",
+   "collocations": [
+    {
+     "en": "approve of",
+     "ru": "одобрять"
+    },
+    {
+     "en": "approve a plan",
+     "ru": "утвердить план"
+    }
+   ],
+   "example": "My parents don't approve of my plan.",
+   "exampleRu": "Мои родители не одобряют мой план."
+  },
+  {
+   "id": "en_aware_adj",
+   "rank": 161,
+   "word": "aware",
+   "ipa": "/əˈwer/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "осведомлённый",
+   "collocations": [
+    {
+     "en": "be aware of",
+     "ru": "знать, осознавать"
+    },
+    {
+     "en": "become aware",
+     "ru": "осознать"
+    }
+   ],
+   "example": "Are you aware of the risks?",
+   "exampleRu": "Вы осознаёте риски?"
+  },
+  {
+   "id": "en_expand_v",
+   "rank": 162,
+   "word": "expand",
+   "ipa": "/ɪkˈspænd/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "расширять",
+   "collocations": [
+    {
+     "en": "expand a business",
+     "ru": "расширять бизнес"
+    },
+    {
+     "en": "expand into",
+     "ru": "выйти на (рынок)"
+    }
+   ],
+   "example": "The company wants to expand abroad.",
+   "exampleRu": "Компания хочет расширяться за границу."
+  },
+  {
+   "id": "en_threat_n",
+   "rank": 163,
+   "word": "threat",
+   "ipa": "/θret/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "угроза",
+   "collocations": [
+    {
+     "en": "pose a threat",
+     "ru": "представлять угрозу"
+    },
+    {
+     "en": "empty threat",
+     "ru": "пустая угроза"
+    }
+   ],
+   "example": "Pollution is a threat to the ocean.",
+   "exampleRu": "Загрязнение — это угроза для океана."
+  },
+  {
+   "id": "en_debt_n",
+   "rank": 164,
+   "word": "debt",
+   "ipa": "/det/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "долг",
+   "collocations": [
+    {
+     "en": "in debt",
+     "ru": "в долгах"
+    },
+    {
+     "en": "pay off a debt",
+     "ru": "выплатить долг"
+    }
+   ],
+   "example": "He finally paid off his debts.",
+   "exampleRu": "Он наконец выплатил свои долги."
+  },
+  {
+   "id": "en_tend_v",
+   "rank": 165,
+   "word": "tend",
+   "ipa": "/tend/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "иметь склонность",
+   "collocations": [
+    {
+     "en": "tend to",
+     "ru": "иметь тенденцию, обычно"
+    },
+    {
+     "en": "tend the garden",
+     "ru": "ухаживать за садом"
+    }
+   ],
+   "example": "I tend to wake up early.",
+   "exampleRu": "Я обычно просыпаюсь рано."
+  },
+  {
+   "id": "en_determine_v",
+   "rank": 166,
+   "word": "determine",
+   "ipa": "/dɪˈtɝːmən/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "определять, устанавливать",
+   "collocations": [
+    {
+     "en": "determine the cause",
+     "ru": "установить причину"
+    },
+    {
+     "en": "determine whether",
+     "ru": "выяснить, ли"
+    }
+   ],
+   "example": "Doctors couldn't determine the cause.",
+   "exampleRu": "Врачи не смогли установить причину."
+  },
+  {
+   "id": "en_slightly_adv",
+   "rank": 167,
+   "word": "slightly",
+   "ipa": "/ˈslaɪtli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "слегка, немного",
+   "collocations": [
+    {
+     "en": "slightly different",
+     "ru": "немного другой"
+    },
+    {
+     "en": "slightly better",
+     "ru": "немного лучше"
+    }
+   ],
+   "example": "This one is slightly cheaper.",
+   "exampleRu": "Этот немного дешевле."
+  },
+  {
+   "id": "en_concerned_adj",
+   "rank": 168,
+   "word": "concerned",
+   "ipa": "/kənˈsɝːnd/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "обеспокоенный",
+   "collocations": [
+    {
+     "en": "concerned about",
+     "ru": "обеспокоенный чем-то"
+    },
+    {
+     "en": "as far as I'm concerned",
+     "ru": "что касается меня"
+    }
+   ],
+   "example": "I am concerned about her health.",
+   "exampleRu": "Меня беспокоит её здоровье."
+  },
+  {
+   "id": "en_grab_v",
+   "rank": 169,
+   "word": "grab",
+   "ipa": "/ɡræb/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "хватать",
+   "collocations": [
+    {
+     "en": "grab a bite",
+     "ru": "перекусить"
+    },
+    {
+     "en": "grab attention",
+     "ru": "привлечь внимание"
+    }
+   ],
+   "example": "Let's grab a bite before the show.",
+   "exampleRu": "Давай перекусим перед спектаклем."
+  },
+  {
+   "id": "en_suspect_v",
+   "rank": 170,
+   "word": "suspect",
+   "ipa": "/səˈspekt/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "подозревать",
+   "collocations": [
+    {
+     "en": "suspect of",
+     "ru": "подозревать в"
+    },
+    {
+     "en": "suspect that",
+     "ru": "подозревать, что"
+    }
+   ],
+   "example": "I suspect that he is lying.",
+   "exampleRu": "Я подозреваю, что он лжёт."
+  },
+  {
+   "id": "en_mess_n",
+   "rank": 171,
+   "word": "mess",
+   "ipa": "/mes/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "беспорядок",
+   "collocations": [
+    {
+     "en": "make a mess",
+     "ru": "устроить беспорядок"
+    },
+    {
+     "en": "in a mess",
+     "ru": "в беспорядке"
+    }
+   ],
+   "example": "The kitchen is a complete mess.",
+   "exampleRu": "На кухне полный беспорядок."
+  },
+  {
+   "id": "en_guarantee_v",
+   "rank": 172,
+   "word": "guarantee",
+   "ipa": "/ˌɡerənˈtiː/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "гарантировать",
+   "collocations": [
+    {
+     "en": "guarantee success",
+     "ru": "гарантировать успех"
+    },
+    {
+     "en": "guarantee that",
+     "ru": "гарантировать, что"
+    }
+   ],
+   "example": "I can't guarantee good weather.",
+   "exampleRu": "Я не могу гарантировать хорошую погоду."
+  },
+  {
+   "id": "en_revenue_n",
+   "rank": 173,
+   "word": "revenue",
+   "ipa": "/ˈrevəˌnuː/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "доход, выручка",
+   "collocations": [
+    {
+     "en": "annual revenue",
+     "ru": "годовая выручка"
+    },
+    {
+     "en": "source of revenue",
+     "ru": "источник дохода"
+    }
+   ],
+   "example": "Online sales doubled our revenue.",
+   "exampleRu": "Интернет-продажи удвоили нашу выручку."
+  },
+  {
+   "id": "en_honest_adj",
+   "rank": 174,
+   "word": "honest",
+   "ipa": "/ˈɑːnəst/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "честный",
+   "collocations": [
+    {
+     "en": "to be honest",
+     "ru": "честно говоря"
+    },
+    {
+     "en": "honest answer",
+     "ru": "честный ответ"
+    }
+   ],
+   "example": "To be honest, I don't like it.",
+   "exampleRu": "Честно говоря, мне это не нравится."
+  },
+  {
+   "id": "en_proof_n",
+   "rank": 175,
+   "word": "proof",
+   "ipa": "/pruːf/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "доказательство",
+   "collocations": [
+    {
+     "en": "proof of",
+     "ru": "доказательство чего-то"
+    },
+    {
+     "en": "living proof",
+     "ru": "живое доказательство"
+    }
+   ],
+   "example": "Do you have any proof?",
+   "exampleRu": "У вас есть какие-нибудь доказательства?"
+  },
+  {
+   "id": "en_willing_adj",
+   "rank": 176,
+   "word": "willing",
+   "ipa": "/ˈwɪlɪŋ/",
+   "pos": "adj",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "готовый, согласный",
+   "collocations": [
+    {
+     "en": "be willing to",
+     "ru": "быть готовым"
+    },
+    {
+     "en": "willing to help",
+     "ru": "готовый помочь"
+    }
+   ],
+   "example": "Are you willing to work weekends?",
+   "exampleRu": "Вы готовы работать по выходным?"
+  },
+  {
+   "id": "en_equal_adj",
+   "rank": 177,
+   "word": "equal",
+   "ipa": "/ˈiːkwəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "равный",
+   "collocations": [
+    {
+     "en": "equal rights",
+     "ru": "равные права"
+    },
+    {
+     "en": "equal to",
+     "ru": "равный чему-то"
+    }
+   ],
+   "example": "They divided the cake into equal parts.",
+   "exampleRu": "Они разделили торт на равные части."
+  },
+  {
+   "id": "en_decline_v",
+   "rank": 178,
+   "word": "decline",
+   "ipa": "/dɪˈklaɪn/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "снижаться; отклонять",
+   "collocations": [
+    {
+     "en": "decline an offer",
+     "ru": "отклонить предложение"
+    },
+    {
+     "en": "politely decline",
+     "ru": "вежливо отказаться"
+    }
+   ],
+   "example": "She politely declined the invitation.",
+   "exampleRu": "Она вежливо отклонила приглашение."
+  },
+  {
+   "id": "en_fake_adj",
+   "rank": 179,
+   "word": "fake",
+   "ipa": "/feɪk/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "поддельный, фальшивый",
+   "collocations": [
+    {
+     "en": "fake news",
+     "ru": "фейковые новости"
+    },
+    {
+     "en": "fake smile",
+     "ru": "фальшивая улыбка"
+    }
+   ],
+   "example": "The painting turned out to be fake.",
+   "exampleRu": "Картина оказалась подделкой."
+  },
+  {
+   "id": "en_enable_v",
+   "rank": 180,
+   "word": "enable",
+   "ipa": "/eˈneɪbəl/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "давать возможность",
+   "collocations": [
+    {
+     "en": "enable to",
+     "ru": "давать возможность"
+    },
+    {
+     "en": "enable a feature",
+     "ru": "включить функцию"
+    }
+   ],
+   "example": "The loan enabled them to start a business.",
+   "exampleRu": "Кредит позволил им начать бизнес."
+  },
+  {
+   "id": "en_improvement_n",
+   "rank": 181,
+   "word": "improvement",
+   "ipa": "/ɪmˈpruːvmənt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "улучшение",
+   "collocations": [
+    {
+     "en": "home improvement",
+     "ru": "ремонт, благоустройство"
+    },
+    {
+     "en": "room for improvement",
+     "ru": "есть что улучшить"
+    }
+   ],
+   "example": "There is always room for improvement.",
+   "exampleRu": "Всегда есть что улучшить."
+  },
+  {
+   "id": "en_originally_adv",
+   "rank": 182,
+   "word": "originally",
+   "ipa": "/əˈrɪdʒənəli/",
+   "pos": "adv",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "первоначально, изначально",
+   "collocations": [
+    {
+     "en": "originally from",
+     "ru": "родом из"
+    },
+    {
+     "en": "originally planned",
+     "ru": "изначально запланированный"
+    }
+   ],
+   "example": "She is originally from Poland.",
+   "exampleRu": "Она родом из Польши."
+  },
+  {
+   "id": "en_hang_v",
+   "rank": 183,
+   "word": "hang",
+   "ipa": "/hæŋ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [
+    "hung",
+    "hung"
+   ],
+   "ru": "висеть, вешать",
+   "collocations": [
+    {
+     "en": "hang out",
+     "ru": "проводить время, тусоваться"
+    },
+    {
+     "en": "hang up",
+     "ru": "положить трубку"
+    }
+   ],
+   "example": "Don't hang up, I'm not finished.",
+   "exampleRu": "Не клади трубку, я не договорила."
+  },
+  {
+   "id": "en_wage_n",
+   "rank": 184,
+   "word": "wage",
+   "ipa": "/weɪdʒ/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "заработная плата",
+   "collocations": [
+    {
+     "en": "minimum wage",
+     "ru": "минимальная зарплата"
+    },
+    {
+     "en": "hourly wage",
+     "ru": "почасовая оплата"
+    }
+   ],
+   "example": "The minimum wage went up in January.",
+   "exampleRu": "Минимальная зарплата выросла в январе."
+  },
+  {
+   "id": "en_stuck_adj",
+   "rank": 185,
+   "word": "stuck",
+   "ipa": "/stʌk/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "застрявший",
+   "collocations": [
+    {
+     "en": "get stuck",
+     "ru": "застрять"
+    },
+    {
+     "en": "stuck in traffic",
+     "ru": "застрявший в пробке"
+    }
+   ],
+   "example": "We got stuck in traffic for an hour.",
+   "exampleRu": "Мы на час застряли в пробке."
+  },
+  {
+   "id": "en_height_n",
+   "rank": 186,
+   "word": "height",
+   "ipa": "/haɪt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "высота, рост",
+   "collocations": [
+    {
+     "en": "average height",
+     "ru": "средний рост"
+    },
+    {
+     "en": "fear of heights",
+     "ru": "боязнь высоты"
+    }
+   ],
+   "example": "He has a fear of heights.",
+   "exampleRu": "У него боязнь высоты."
+  },
+  {
+   "id": "en_appoint_v",
+   "rank": 187,
+   "word": "appoint",
+   "ipa": "/əˈpɔɪnt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "назначать",
+   "collocations": [
+    {
+     "en": "appoint as",
+     "ru": "назначить кем-то"
+    },
+    {
+     "en": "appoint a manager",
+     "ru": "назначить менеджера"
+    }
+   ],
+   "example": "They appointed a new director.",
+   "exampleRu": "Они назначили нового директора."
+  },
+  {
+   "id": "en_acquire_v",
+   "rank": 188,
+   "word": "acquire",
+   "ipa": "/əˈkwaɪɚ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "приобретать",
+   "collocations": [
+    {
+     "en": "acquire a skill",
+     "ru": "приобрести навык"
+    },
+    {
+     "en": "acquire a company",
+     "ru": "купить компанию"
+    }
+   ],
+   "example": "Children acquire languages quickly.",
+   "exampleRu": "Дети быстро осваивают языки."
+  },
+  {
+   "id": "en_minor_adj",
+   "rank": 189,
+   "word": "minor",
+   "ipa": "/ˈmaɪnɚ/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "незначительный",
+   "collocations": [
+    {
+     "en": "minor problem",
+     "ru": "мелкая проблема"
+    },
+    {
+     "en": "minor injury",
+     "ru": "лёгкая травма"
+    }
+   ],
+   "example": "It is only a minor problem.",
+   "exampleRu": "Это всего лишь мелкая проблема."
+  },
+  {
+   "id": "en_belief_n",
+   "rank": 190,
+   "word": "belief",
+   "ipa": "/bɪˈliːf/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "вера, убеждение",
+   "collocations": [
+    {
+     "en": "contrary to popular belief",
+     "ru": "вопреки расхожему мнению"
+    },
+    {
+     "en": "beyond belief",
+     "ru": "невероятно"
+    }
+   ],
+   "example": "Her belief in people never changed.",
+   "exampleRu": "Её вера в людей никогда не менялась."
+  },
+  {
+   "id": "en_recover_v",
+   "rank": 191,
+   "word": "recover",
+   "ipa": "/rɪˈkʌvɚ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "выздоравливать, восстанавливаться",
+   "collocations": [
+    {
+     "en": "recover from",
+     "ru": "оправиться от"
+    },
+    {
+     "en": "recover data",
+     "ru": "восстановить данные"
+    }
+   ],
+   "example": "He is recovering from surgery.",
+   "exampleRu": "Он восстанавливается после операции."
+  },
+  {
+   "id": "en_relative_n",
+   "rank": 192,
+   "word": "relative",
+   "ipa": "/ˈrelətɪv/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "родственник",
+   "collocations": [
+    {
+     "en": "close relative",
+     "ru": "близкий родственник"
+    },
+    {
+     "en": "distant relative",
+     "ru": "дальний родственник"
+    }
+   ],
+   "example": "We invited only close relatives.",
+   "exampleRu": "Мы пригласили только близких родственников."
+  },
+  {
+   "id": "en_compete_v",
+   "rank": 193,
+   "word": "compete",
+   "ipa": "/kəmˈpiːt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "соревноваться, конкурировать",
+   "collocations": [
+    {
+     "en": "compete with",
+     "ru": "конкурировать с"
+    },
+    {
+     "en": "compete for",
+     "ru": "бороться за"
+    }
+   ],
+   "example": "Small shops can't compete with supermarkets.",
+   "exampleRu": "Маленькие магазины не могут конкурировать с супермаркетами."
+  },
+  {
+   "id": "en_reward_n",
+   "rank": 194,
+   "word": "reward",
+   "ipa": "/rɪˈwɔːrd/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "награда, вознаграждение",
+   "collocations": [
+    {
+     "en": "reward for",
+     "ru": "награда за"
+    },
+    {
+     "en": "as a reward",
+     "ru": "в награду"
+    }
+   ],
+   "example": "They offered a reward for the lost dog.",
+   "exampleRu": "За пропавшую собаку предложили вознаграждение."
+  },
+  {
+   "id": "en_surgery_n",
+   "rank": 195,
+   "word": "surgery",
+   "ipa": "/ˈsɝːdʒəri/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "операция, хирургия",
+   "collocations": [
+    {
+     "en": "have surgery",
+     "ru": "перенести операцию"
+    },
+    {
+     "en": "plastic surgery",
+     "ru": "пластическая хирургия"
+    }
+   ],
+   "example": "She had surgery on her knee.",
+   "exampleRu": "Ей сделали операцию на колене."
+  },
+  {
+   "id": "en_broad_adj",
+   "rank": 196,
+   "word": "broad",
+   "ipa": "/brɔːd/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "широкий",
+   "collocations": [
+    {
+     "en": "broad range",
+     "ru": "широкий диапазон"
+    },
+    {
+     "en": "in broad daylight",
+     "ru": "средь бела дня"
+    }
+   ],
+   "example": "The bag was stolen in broad daylight.",
+   "exampleRu": "Сумку украли средь бела дня."
+  },
+  {
+   "id": "en_attract_v",
+   "rank": 197,
+   "word": "attract",
+   "ipa": "/əˈtrækt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "привлекать",
+   "collocations": [
+    {
+     "en": "attract attention",
+     "ru": "привлекать внимание"
+    },
+    {
+     "en": "attract customers",
+     "ru": "привлекать покупателей"
+    }
+   ],
+   "example": "The window display attracts customers.",
+   "exampleRu": "Витрина привлекает покупателей."
+  },
+  {
+   "id": "en_proposal_n",
+   "rank": 198,
+   "word": "proposal",
+   "ipa": "/prəˈpoʊzəl/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "предложение",
+   "collocations": [
+    {
+     "en": "marriage proposal",
+     "ru": "предложение руки и сердца"
+    },
+    {
+     "en": "submit a proposal",
+     "ru": "подать предложение"
+    }
+   ],
+   "example": "They accepted our proposal.",
+   "exampleRu": "Они приняли наше предложение."
+  },
+  {
+   "id": "en_confidence_n",
+   "rank": 199,
+   "word": "confidence",
+   "ipa": "/ˈkɑːnfədəns/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "уверенность; доверие",
+   "collocations": [
+    {
+     "en": "self-confidence",
+     "ru": "уверенность в себе"
+    },
+    {
+     "en": "lose confidence",
+     "ru": "потерять уверенность"
+    }
+   ],
+   "example": "Speaking practice builds confidence.",
+   "exampleRu": "Разговорная практика придаёт уверенности."
+  },
+  {
+   "id": "en_numerous_adj",
+   "rank": 200,
+   "word": "numerous",
+   "ipa": "/ˈnuːmərəs/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "многочисленный",
+   "collocations": [
+    {
+     "en": "numerous times",
+     "ru": "много раз"
+    },
+    {
+     "en": "numerous studies",
+     "ru": "многочисленные исследования"
+    }
+   ],
+   "example": "We have received numerous complaints.",
+   "exampleRu": "Мы получили многочисленные жалобы."
+  },
+  {
+   "id": "en_submit_v",
+   "rank": 201,
+   "word": "submit",
+   "ipa": "/səbˈmɪt/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "подавать, отправлять",
+   "collocations": [
+    {
+     "en": "submit an application",
+     "ru": "подать заявку"
+    },
+    {
+     "en": "submit to",
+     "ru": "подчиниться"
+    }
+   ],
+   "example": "Submit your report by Monday.",
+   "exampleRu": "Сдайте отчёт до понедельника."
+  },
+  {
+   "id": "en_essential_adj",
+   "rank": 202,
+   "word": "essential",
+   "ipa": "/eˈsenʃəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "необходимый, существенный",
+   "collocations": [
+    {
+     "en": "essential oil",
+     "ru": "эфирное масло"
+    },
+    {
+     "en": "absolutely essential",
+     "ru": "абсолютно необходимый"
+    }
+   ],
+   "example": "Water is essential for life.",
+   "exampleRu": "Вода необходима для жизни."
+  },
+  {
+   "id": "en_contribution_n",
+   "rank": 203,
+   "word": "contribution",
+   "ipa": "/ˌkɑːntrəˈbjuːʃən/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "вклад",
+   "collocations": [
+    {
+     "en": "make a contribution",
+     "ru": "внести вклад"
+    },
+    {
+     "en": "valuable contribution",
+     "ru": "ценный вклад"
+    }
+   ],
+   "example": "Thank you for your valuable contribution.",
+   "exampleRu": "Спасибо за ваш ценный вклад."
+  },
+  {
+   "id": "en_observe_v",
+   "rank": 204,
+   "word": "observe",
+   "ipa": "/əbˈzɝːv/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "наблюдать, замечать",
+   "collocations": [
+    {
+     "en": "observe behavior",
+     "ru": "наблюдать за поведением"
+    },
+    {
+     "en": "observe the rules",
+     "ru": "соблюдать правила"
+    }
+   ],
+   "example": "We observed the birds from a distance.",
+   "exampleRu": "Мы наблюдали за птицами издалека."
+  },
+  {
+   "id": "en_layer_n",
+   "rank": 205,
+   "word": "layer",
+   "ipa": "/ˈleɪɚ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "слой",
+   "collocations": [
+    {
+     "en": "outer layer",
+     "ru": "внешний слой"
+    },
+    {
+     "en": "layer of dust",
+     "ru": "слой пыли"
+    }
+   ],
+   "example": "The dress has three layers of lace.",
+   "exampleRu": "На платье три слоя кружева."
+  },
+  {
+   "id": "en_properly_adv",
+   "rank": 206,
+   "word": "properly",
+   "ipa": "/ˈprɑːpɚli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "должным образом, как следует",
+   "collocations": [
+    {
+     "en": "work properly",
+     "ru": "работать как следует"
+    },
+    {
+     "en": "properly dressed",
+     "ru": "подобающе одетый"
+    }
+   ],
+   "example": "The microphone doesn't work properly.",
+   "exampleRu": "Микрофон не работает как следует."
+  },
+  {
+   "id": "en_approximately_adv",
+   "rank": 207,
+   "word": "approximately",
+   "ipa": "/əˈprɑːksəmətli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "приблизительно",
+   "collocations": [
+    {
+     "en": "approximately half",
+     "ru": "примерно половина"
+    },
+    {
+     "en": "approximately equal",
+     "ru": "примерно равный"
+    }
+   ],
+   "example": "The trip takes approximately two hours.",
+   "exampleRu": "Поездка занимает примерно два часа."
+  },
+  {
+   "id": "en_delivery_n",
+   "rank": 208,
+   "word": "delivery",
+   "ipa": "/dɪˈlɪvəri/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "доставка",
+   "collocations": [
+    {
+     "en": "free delivery",
+     "ru": "бесплатная доставка"
+    },
+    {
+     "en": "delivery date",
+     "ru": "дата доставки"
+    }
+   ],
+   "example": "Delivery takes three working days.",
+   "exampleRu": "Доставка занимает три рабочих дня."
+  },
+  {
+   "id": "en_circumstance_n",
+   "rank": 209,
+   "word": "circumstance",
+   "ipa": "/ˈsɝːkəmstæns/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "обстоятельство",
+   "collocations": [
+    {
+     "en": "under the circumstances",
+     "ru": "при данных обстоятельствах"
+    },
+    {
+     "en": "under no circumstances",
+     "ru": "ни при каких обстоятельствах"
+    }
+   ],
+   "example": "Under no circumstances open this door.",
+   "exampleRu": "Ни при каких обстоятельствах не открывай эту дверь."
+  },
+  {
+   "id": "en_household_n",
+   "rank": 210,
+   "word": "household",
+   "ipa": "/ˈhaʊsˌhoʊld/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "домохозяйство, семья",
+   "collocations": [
+    {
+     "en": "household chores",
+     "ru": "домашние обязанности"
+    },
+    {
+     "en": "household name",
+     "ru": "всем известное имя"
+    }
+   ],
+   "example": "We share the household chores.",
+   "exampleRu": "Мы делим домашние обязанности."
+  },
+  {
+   "id": "en_tiny_adj",
+   "rank": 211,
+   "word": "tiny",
+   "ipa": "/ˈtaɪni/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "крошечный",
+   "collocations": [
+    {
+     "en": "tiny bit",
+     "ru": "чуточка"
+    },
+    {
+     "en": "tiny apartment",
+     "ru": "крошечная квартира"
+    }
+   ],
+   "example": "They live in a tiny apartment.",
+   "exampleRu": "Они живут в крошечной квартире."
+  },
+  {
+   "id": "en_rescue_v",
+   "rank": 212,
+   "word": "rescue",
+   "ipa": "/ˈreskjuː/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "спасать",
+   "collocations": [
+    {
+     "en": "rescue from",
+     "ru": "спасти из"
+    },
+    {
+     "en": "come to the rescue",
+     "ru": "прийти на помощь"
+    }
+   ],
+   "example": "Firefighters rescued the cat from a tree.",
+   "exampleRu": "Пожарные сняли кота с дерева."
+  },
+  {
+   "id": "en_dedicate_v",
+   "rank": 213,
+   "word": "dedicate",
+   "ipa": "/ˈdedəˌkeɪt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "посвящать",
+   "collocations": [
+    {
+     "en": "dedicate to",
+     "ru": "посвятить чему-то"
+    },
+    {
+     "en": "dedicate time",
+     "ru": "посвятить время"
+    }
+   ],
+   "example": "She dedicated her life to teaching.",
+   "exampleRu": "Она посвятила жизнь преподаванию."
+  },
+  {
+   "id": "en_reject_v",
+   "rank": 214,
+   "word": "reject",
+   "ipa": "/rɪˈdʒekt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "отвергать, отклонять",
+   "collocations": [
+    {
+     "en": "reject an idea",
+     "ru": "отвергнуть идею"
+    },
+    {
+     "en": "feel rejected",
+     "ru": "чувствовать себя отвергнутым"
+    }
+   ],
+   "example": "The bank rejected our application.",
+   "exampleRu": "Банк отклонил нашу заявку."
+  },
+  {
+   "id": "en_occasion_n",
+   "rank": 215,
+   "word": "occasion",
+   "ipa": "/əˈkeɪʒən/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "случай, событие",
+   "collocations": [
+    {
+     "en": "on occasion",
+     "ru": "иногда"
+    },
+    {
+     "en": "special occasion",
+     "ru": "особый случай"
+    }
+   ],
+   "example": "I save this dress for special occasions.",
+   "exampleRu": "Я берегу это платье для особых случаев."
+  },
+  {
+   "id": "en_whenever_conj",
+   "rank": 216,
+   "word": "whenever",
+   "ipa": "/weˈnevɚ/",
+   "pos": "conj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "когда бы ни, всякий раз когда",
+   "collocations": [
+    {
+     "en": "whenever possible",
+     "ru": "по возможности"
+    },
+    {
+     "en": "whenever you want",
+     "ru": "когда захочешь"
+    }
+   ],
+   "example": "Call me whenever you need help.",
+   "exampleRu": "Звони мне, когда понадобится помощь."
+  },
+  {
+   "id": "en_brief_adj",
+   "rank": 217,
+   "word": "brief",
+   "ipa": "/briːf/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "краткий",
+   "collocations": [
+    {
+     "en": "in brief",
+     "ru": "вкратце"
+    },
+    {
+     "en": "brief visit",
+     "ru": "короткий визит"
+    }
+   ],
+   "example": "He gave a brief answer.",
+   "exampleRu": "Он дал краткий ответ."
+  },
+  {
+   "id": "en_accuse_v",
+   "rank": 218,
+   "word": "accuse",
+   "ipa": "/əˈkjuːz/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "обвинять",
+   "collocations": [
+    {
+     "en": "accuse of",
+     "ru": "обвинять в"
+    },
+    {
+     "en": "falsely accused",
+     "ru": "ложно обвинённый"
+    }
+   ],
+   "example": "They accused him of lying.",
+   "exampleRu": "Его обвинили во лжи."
+  },
+  {
+   "id": "en_emerge_v",
+   "rank": 219,
+   "word": "emerge",
+   "ipa": "/ɪˈmɝːdʒ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "появляться, возникать",
+   "collocations": [
+    {
+     "en": "emerge from",
+     "ru": "появиться из"
+    },
+    {
+     "en": "emerging market",
+     "ru": "развивающийся рынок"
+    }
+   ],
+   "example": "The sun emerged from behind the clouds.",
+   "exampleRu": "Солнце появилось из-за туч."
+  },
+  {
+   "id": "en_afford_v",
+   "rank": 220,
+   "word": "afford",
+   "ipa": "/əˈfɔːrd/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "позволить себе",
+   "collocations": [
+    {
+     "en": "can't afford",
+     "ru": "не могу себе позволить"
+    },
+    {
+     "en": "afford to",
+     "ru": "позволить себе"
+    }
+   ],
+   "example": "I can't afford a new car.",
+   "exampleRu": "Я не могу позволить себе новую машину."
+  },
+  {
+   "id": "en_permit_v",
+   "rank": 221,
+   "word": "permit",
+   "ipa": "/pɚˈmɪt/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "разрешать",
+   "collocations": [
+    {
+     "en": "permit smoking",
+     "ru": "разрешать курение"
+    },
+    {
+     "en": "weather permitting",
+     "ru": "если позволит погода"
+    }
+   ],
+   "example": "Parking is not permitted here.",
+   "exampleRu": "Парковка здесь не разрешена."
+  },
+  {
+   "id": "en_depth_n",
+   "rank": 222,
+   "word": "depth",
+   "ipa": "/depθ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "глубина",
+   "collocations": [
+    {
+     "en": "in depth",
+     "ru": "подробно, глубоко"
+    },
+    {
+     "en": "out of my depth",
+     "ru": "не по силам мне"
+    }
+   ],
+   "example": "We discussed the problem in depth.",
+   "exampleRu": "Мы подробно обсудили проблему."
+  },
+  {
+   "id": "en_calm_adj",
+   "rank": 223,
+   "word": "calm",
+   "ipa": "/kɑːm/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "спокойный",
+   "collocations": [
+    {
+     "en": "stay calm",
+     "ru": "сохранять спокойствие"
+    },
+    {
+     "en": "calm down",
+     "ru": "успокоиться"
+    }
+   ],
+   "example": "Stay calm and breathe slowly.",
+   "exampleRu": "Сохраняй спокойствие и дыши медленно."
+  },
+  {
+   "id": "en_guilty_adj",
+   "rank": 224,
+   "word": "guilty",
+   "ipa": "/ˈɡɪlti/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "виноватый, виновный",
+   "collocations": [
+    {
+     "en": "feel guilty",
+     "ru": "чувствовать вину"
+    },
+    {
+     "en": "plead guilty",
+     "ru": "признать вину"
+    }
+   ],
+   "example": "I feel guilty about leaving early.",
+   "exampleRu": "Мне неловко, что я ушла рано."
+  },
+  {
+   "id": "en_unable_adj",
+   "rank": 225,
+   "word": "unable",
+   "ipa": "/əˈneɪbəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "неспособный, не в состоянии",
+   "collocations": [
+    {
+     "en": "unable to",
+     "ru": "не в состоянии"
+    },
+    {
+     "en": "seem unable",
+     "ru": "казаться неспособным"
+    }
+   ],
+   "example": "I was unable to open the file.",
+   "exampleRu": "Мне не удалось открыть файл."
+  },
+  {
+   "id": "en_relevant_adj",
+   "rank": 226,
+   "word": "relevant",
+   "ipa": "/ˈreləvənt/",
+   "pos": "adj",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "уместный, относящийся к делу",
+   "collocations": [
+    {
+     "en": "relevant to",
+     "ru": "относящийся к"
+    },
+    {
+     "en": "relevant experience",
+     "ru": "подходящий опыт"
+    }
+   ],
+   "example": "Do you have any relevant experience?",
+   "exampleRu": "У вас есть подходящий опыт?"
+  },
+  {
+   "id": "en_capable_adj",
+   "rank": 227,
+   "word": "capable",
+   "ipa": "/ˈkeɪpəbəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "способный",
+   "collocations": [
+    {
+     "en": "capable of",
+     "ru": "способный на"
+    },
+    {
+     "en": "highly capable",
+     "ru": "очень способный"
+    }
+   ],
+   "example": "She is capable of anything.",
+   "exampleRu": "Она способна на всё."
+  },
+  {
+   "id": "en_neighborhood_n",
+   "rank": 228,
+   "word": "neighborhood",
+   "ipa": "/ˈneɪbɚˌhʊd/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "район, округа",
+   "collocations": [
+    {
+     "en": "quiet neighborhood",
+     "ru": "тихий район"
+    },
+    {
+     "en": "in the neighborhood",
+     "ru": "поблизости"
+    }
+   ],
+   "example": "We live in a quiet neighborhood.",
+   "exampleRu": "Мы живём в тихом районе."
+  },
+  {
+   "id": "en_goods_n",
+   "rank": 229,
+   "word": "goods",
+   "ipa": "/ɡʊdz/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "товары",
+   "collocations": [
+    {
+     "en": "household goods",
+     "ru": "хозтовары"
+    },
+    {
+     "en": "second-hand goods",
+     "ru": "подержанные товары"
+    }
+   ],
+   "example": "The store sells second-hand goods.",
+   "exampleRu": "Магазин продаёт подержанные вещи."
+  },
+  {
+   "id": "en_shame_n",
+   "rank": 230,
+   "word": "shame",
+   "ipa": "/ʃeɪm/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "стыд, позор",
+   "collocations": [
+    {
+     "en": "what a shame",
+     "ru": "как жаль"
+    },
+    {
+     "en": "shame on you",
+     "ru": "как тебе не стыдно"
+    }
+   ],
+   "example": "What a shame you can't come.",
+   "exampleRu": "Как жаль, что ты не можешь прийти."
+  },
+  {
+   "id": "en_conclude_v",
+   "rank": 231,
+   "word": "conclude",
+   "ipa": "/kənˈkluːd/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "заключать, завершать",
+   "collocations": [
+    {
+     "en": "conclude that",
+     "ru": "прийти к выводу, что"
+    },
+    {
+     "en": "conclude a deal",
+     "ru": "заключить сделку"
+    }
+   ],
+   "example": "We concluded that the plan was too risky.",
+   "exampleRu": "Мы пришли к выводу, что план слишком рискованный."
+  },
+  {
+   "id": "en_examine_v",
+   "rank": 232,
+   "word": "examine",
+   "ipa": "/ɪɡˈzæmɪn/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "осматривать, изучать",
+   "collocations": [
+    {
+     "en": "examine closely",
+     "ru": "внимательно осмотреть"
+    },
+    {
+     "en": "examine a patient",
+     "ru": "осмотреть пациента"
+    }
+   ],
+   "example": "The doctor examined my shoulder.",
+   "exampleRu": "Врач осмотрел моё плечо."
+  },
+  {
+   "id": "en_rely_v",
+   "rank": 233,
+   "word": "rely",
+   "ipa": "/rɪˈlaɪ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "полагаться",
+   "collocations": [
+    {
+     "en": "rely on",
+     "ru": "полагаться на"
+    },
+    {
+     "en": "rely heavily on",
+     "ru": "сильно зависеть от"
+    }
+   ],
+   "example": "You can always rely on me.",
+   "exampleRu": "Ты всегда можешь на меня положиться."
+  },
+  {
+   "id": "en_rural_adj",
+   "rank": 234,
+   "word": "rural",
+   "ipa": "/ˈrʊrəl/",
+   "pos": "adj",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "сельский",
+   "collocations": [
+    {
+     "en": "rural area",
+     "ru": "сельская местность"
+    },
+    {
+     "en": "rural life",
+     "ru": "сельская жизнь"
+    }
+   ],
+   "example": "He grew up in a rural area.",
+   "exampleRu": "Он вырос в сельской местности."
+  },
+  {
+   "id": "en_reasonable_adj",
+   "rank": 235,
+   "word": "reasonable",
+   "ipa": "/ˈriːzənəbəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "разумный, приемлемый",
+   "collocations": [
+    {
+     "en": "reasonable price",
+     "ru": "приемлемая цена"
+    },
+    {
+     "en": "be reasonable",
+     "ru": "быть благоразумным"
+    }
+   ],
+   "example": "They sell good shoes at reasonable prices.",
+   "exampleRu": "Они продают хорошую обувь по разумным ценам."
+  },
+  {
+   "id": "en_engage_v",
+   "rank": 236,
+   "word": "engage",
+   "ipa": "/enˈɡeɪdʒ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "вовлекать, заниматься",
+   "collocations": [
+    {
+     "en": "engage in",
+     "ru": "заниматься, участвовать в"
+    },
+    {
+     "en": "engage with",
+     "ru": "взаимодействовать с"
+    }
+   ],
+   "example": "He rarely engages in small talk.",
+   "exampleRu": "Он редко участвует в светских беседах."
+  },
+  {
+   "id": "en_bunch_n",
+   "rank": 237,
+   "word": "bunch",
+   "ipa": "/bʌntʃ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "куча, связка, букет",
+   "collocations": [
+    {
+     "en": "a bunch of",
+     "ru": "куча, много"
+    },
+    {
+     "en": "bunch of flowers",
+     "ru": "букет цветов"
+    }
+   ],
+   "example": "He bought me a bunch of tulips.",
+   "exampleRu": "Он купил мне букет тюльпанов."
+  },
+  {
+   "id": "en_comparison_n",
+   "rank": 238,
+   "word": "comparison",
+   "ipa": "/kəmˈperəsən/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "сравнение",
+   "collocations": [
+    {
+     "en": "in comparison with",
+     "ru": "по сравнению с"
+    },
+    {
+     "en": "make a comparison",
+     "ru": "провести сравнение"
+    }
+   ],
+   "example": "In comparison with Paris, it is cheap.",
+   "exampleRu": "По сравнению с Парижем здесь дёшево."
+  },
+  {
+   "id": "en_expense_n",
+   "rank": 239,
+   "word": "expense",
+   "ipa": "/ɪkˈspens/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "расход, трата",
+   "collocations": [
+    {
+     "en": "at the expense of",
+     "ru": "за счёт"
+    },
+    {
+     "en": "travel expenses",
+     "ru": "командировочные расходы"
+    }
+   ],
+   "example": "The company pays my travel expenses.",
+   "exampleRu": "Компания оплачивает мои дорожные расходы."
+  },
+  {
+   "id": "en_convert_v",
+   "rank": 240,
+   "word": "convert",
+   "ipa": "/kənˈvɝːt/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "преобразовывать, превращать",
+   "collocations": [
+    {
+     "en": "convert into",
+     "ru": "превратить в"
+    },
+    {
+     "en": "convert currency",
+     "ru": "обменять валюту"
+    }
+   ],
+   "example": "They converted the church into a hotel.",
+   "exampleRu": "Они превратили церковь в отель."
+  },
+  {
+   "id": "en_praise_v",
+   "rank": 241,
+   "word": "praise",
+   "ipa": "/preɪz/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "хвалить",
+   "collocations": [
+    {
+     "en": "praise for",
+     "ru": "хвалить за"
+    },
+    {
+     "en": "highly praised",
+     "ru": "высоко оценённый"
+    }
+   ],
+   "example": "The teacher praised her for her work.",
+   "exampleRu": "Учитель похвалил её за работу."
+  },
+  {
+   "id": "en_cheat_v",
+   "rank": 242,
+   "word": "cheat",
+   "ipa": "/tʃiːt/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "обманывать, жульничать",
+   "collocations": [
+    {
+     "en": "cheat on",
+     "ru": "изменять кому-то"
+    },
+    {
+     "en": "cheat at cards",
+     "ru": "жульничать в картах"
+    }
+   ],
+   "example": "He was caught cheating on the test.",
+   "exampleRu": "Его поймали на списывании во время теста."
+  },
+  {
+   "id": "en_drag_v",
+   "rank": 243,
+   "word": "drag",
+   "ipa": "/dræɡ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "тащить, тянуть",
+   "collocations": [
+    {
+     "en": "drag on",
+     "ru": "затягиваться"
+    },
+    {
+     "en": "drag out",
+     "ru": "растягивать"
+    }
+   ],
+   "example": "The meeting dragged on for hours.",
+   "exampleRu": "Собрание тянулось часами."
+  },
+  {
+   "id": "en_slip_v",
+   "rank": 244,
+   "word": "slip",
+   "ipa": "/slɪp/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "поскользнуться, ускользнуть",
+   "collocations": [
+    {
+     "en": "slip away",
+     "ru": "ускользнуть"
+    },
+    {
+     "en": "slip of the tongue",
+     "ru": "оговорка"
+    }
+   ],
+   "example": "I slipped on the wet floor.",
+   "exampleRu": "Я поскользнулась на мокром полу."
+  },
+  {
+   "id": "en_storage_n",
+   "rank": 245,
+   "word": "storage",
+   "ipa": "/ˈstɔːrədʒ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "хранение",
+   "collocations": [
+    {
+     "en": "storage room",
+     "ru": "кладовая"
+    },
+    {
+     "en": "storage space",
+     "ru": "место для хранения"
+    }
+   ],
+   "example": "We need more storage space.",
+   "exampleRu": "Нам нужно больше места для хранения."
+  },
+  {
+   "id": "en_expectation_n",
+   "rank": 246,
+   "word": "expectation",
+   "ipa": "/ˌekspekˈteɪʃən/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "ожидание",
+   "collocations": [
+    {
+     "en": "meet expectations",
+     "ru": "оправдать ожидания"
+    },
+    {
+     "en": "high expectations",
+     "ru": "высокие ожидания"
+    }
+   ],
+   "example": "The film didn't meet my expectations.",
+   "exampleRu": "Фильм не оправдал моих ожиданий."
+  },
+  {
+   "id": "en_swear_v",
+   "rank": 247,
+   "word": "swear",
+   "ipa": "/swer/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [
+    "swore",
+    "sworn"
+   ],
+   "ru": "клясться; ругаться",
+   "collocations": [
+    {
+     "en": "swear at",
+     "ru": "ругаться на"
+    },
+    {
+     "en": "swear by",
+     "ru": "свято верить в"
+    }
+   ],
+   "example": "I swear I didn't touch it.",
+   "exampleRu": "Клянусь, я этого не трогала."
+  },
+  {
+   "id": "en_threaten_v",
+   "rank": 248,
+   "word": "threaten",
+   "ipa": "/ˈθretən/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "угрожать",
+   "collocations": [
+    {
+     "en": "threaten to",
+     "ru": "угрожать"
+    },
+    {
+     "en": "threaten with",
+     "ru": "угрожать чем-то"
+    }
+   ],
+   "example": "He threatened to call the police.",
+   "exampleRu": "Он пригрозил вызвать полицию."
+  },
+  {
+   "id": "en_permanent_adj",
+   "rank": 249,
+   "word": "permanent",
+   "ipa": "/ˈpɝːmənənt/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "постоянный",
+   "collocations": [
+    {
+     "en": "permanent job",
+     "ru": "постоянная работа"
+    },
+    {
+     "en": "permanent residence",
+     "ru": "постоянное место жительства"
+    }
+   ],
+   "example": "She found a permanent job.",
+   "exampleRu": "Она нашла постоянную работу."
+  },
+  {
+   "id": "en_accurate_adj",
+   "rank": 250,
+   "word": "accurate",
+   "ipa": "/ˈækjərət/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "точный",
+   "collocations": [
+    {
+     "en": "accurate information",
+     "ru": "точная информация"
+    },
+    {
+     "en": "highly accurate",
+     "ru": "очень точный"
+    }
+   ],
+   "example": "The weather forecast was accurate.",
+   "exampleRu": "Прогноз погоды оказался точным."
+  },
+  {
+   "id": "en_thread_n",
+   "rank": 251,
+   "word": "thread",
+   "ipa": "/θred/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "нить",
+   "collocations": [
+    {
+     "en": "thread and needle",
+     "ru": "нитка с иголкой"
+    },
+    {
+     "en": "lose the thread",
+     "ru": "потерять нить"
+    }
+   ],
+   "example": "I need a needle and white thread.",
+   "exampleRu": "Мне нужны иголка и белая нитка."
+  },
+  {
+   "id": "en_gap_n",
+   "rank": 252,
+   "word": "gap",
+   "ipa": "/ɡæp/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "промежуток, разрыв",
+   "collocations": [
+    {
+     "en": "mind the gap",
+     "ru": "осторожно, зазор"
+    },
+    {
+     "en": "generation gap",
+     "ru": "конфликт поколений"
+    }
+   ],
+   "example": "There is a gap between the two walls.",
+   "exampleRu": "Между двумя стенами есть зазор."
+  },
+  {
+   "id": "en_severe_adj",
+   "rank": 253,
+   "word": "severe",
+   "ipa": "/səˈvɪr/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "суровый, серьёзный",
+   "collocations": [
+    {
+     "en": "severe pain",
+     "ru": "сильная боль"
+    },
+    {
+     "en": "severe weather",
+     "ru": "суровая погода"
+    }
+   ],
+   "example": "She had a severe headache.",
+   "exampleRu": "У неё была сильная головная боль."
+  },
+  {
+   "id": "en_pregnant_adj",
+   "rank": 254,
+   "word": "pregnant",
+   "ipa": "/ˈpreɡnənt/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "беременная",
+   "collocations": [
+    {
+     "en": "get pregnant",
+     "ru": "забеременеть"
+    },
+    {
+     "en": "pregnant with",
+     "ru": "беременная кем-то"
+    }
+   ],
+   "example": "My sister is five months pregnant.",
+   "exampleRu": "Моя сестра на пятом месяце беременности."
+  },
+  {
+   "id": "en_hopefully_adv",
+   "rank": 255,
+   "word": "hopefully",
+   "ipa": "/ˈhoʊpfəli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "надеюсь, с надеждой",
+   "collocations": [
+    {
+     "en": "hopefully soon",
+     "ru": "надеюсь, скоро"
+    },
+    {
+     "en": "hopefully not",
+     "ru": "надеюсь, нет"
+    }
+   ],
+   "example": "Hopefully, the rain will stop soon.",
+   "exampleRu": "Надеюсь, дождь скоро закончится."
+  },
+  {
+   "id": "en_frequently_adv",
+   "rank": 256,
+   "word": "frequently",
+   "ipa": "/ˈfriːkwəntli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "часто",
+   "collocations": [
+    {
+     "en": "frequently asked questions",
+     "ru": "часто задаваемые вопросы"
+    },
+    {
+     "en": "frequently used",
+     "ru": "часто используемый"
+    }
+   ],
+   "example": "He frequently travels to Germany.",
+   "exampleRu": "Он часто ездит в Германию."
+  },
+  {
+   "id": "en_relief_n",
+   "rank": 257,
+   "word": "relief",
+   "ipa": "/rɪˈliːf/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "облегчение",
+   "collocations": [
+    {
+     "en": "what a relief",
+     "ru": "какое облегчение"
+    },
+    {
+     "en": "pain relief",
+     "ru": "обезболивание"
+    }
+   ],
+   "example": "It was a relief to hear your voice.",
+   "exampleRu": "Услышать твой голос было облегчением."
+  },
+  {
+   "id": "en_constant_adj",
+   "rank": 258,
+   "word": "constant",
+   "ipa": "/ˈkɑːnstənt/",
+   "pos": "adj",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "постоянный, непрерывный",
+   "collocations": [
+    {
+     "en": "constant noise",
+     "ru": "постоянный шум"
+    },
+    {
+     "en": "constant pressure",
+     "ru": "постоянное давление"
+    }
+   ],
+   "example": "The constant noise drives me crazy.",
+   "exampleRu": "Этот постоянный шум сводит меня с ума."
+  },
+  {
+   "id": "en_vary_v",
+   "rank": 259,
+   "word": "vary",
+   "ipa": "/ˈveri/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "варьироваться, различаться",
+   "collocations": [
+    {
+     "en": "vary from",
+     "ru": "варьироваться от"
+    },
+    {
+     "en": "vary widely",
+     "ru": "сильно различаться"
+    }
+   ],
+   "example": "Prices vary from shop to shop.",
+   "exampleRu": "Цены различаются от магазина к магазину."
+  },
+  {
+   "id": "en_surely_adv",
+   "rank": 260,
+   "word": "surely",
+   "ipa": "/ˈʃʊrli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "наверняка, несомненно",
+   "collocations": [
+    {
+     "en": "slowly but surely",
+     "ru": "медленно, но верно"
+    },
+    {
+     "en": "surely not",
+     "ru": "неужели"
+    }
+   ],
+   "example": "Slowly but surely, she is improving.",
+   "exampleRu": "Медленно, но верно у неё получается лучше."
+  },
+  {
+   "id": "en_nearby_adv",
+   "rank": 261,
+   "word": "nearby",
+   "ipa": "/ˌnɪrˈbaɪ/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "поблизости",
+   "collocations": [
+    {
+     "en": "live nearby",
+     "ru": "жить поблизости"
+    },
+    {
+     "en": "nearby town",
+     "ru": "соседний город"
+    }
+   ],
+   "example": "Is there a pharmacy nearby?",
+   "exampleRu": "Поблизости есть аптека?"
+  },
+  {
+   "id": "en_maintenance_n",
+   "rank": 262,
+   "word": "maintenance",
+   "ipa": "/ˈmeɪntənəns/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "техническое обслуживание",
+   "collocations": [
+    {
+     "en": "maintenance costs",
+     "ru": "расходы на обслуживание"
+    },
+    {
+     "en": "regular maintenance",
+     "ru": "регулярное обслуживание"
+    }
+   ],
+   "example": "The elevator is closed for maintenance.",
+   "exampleRu": "Лифт закрыт на техобслуживание."
+  },
+  {
+   "id": "en_breath_n",
+   "rank": 263,
+   "word": "breath",
+   "ipa": "/breθ/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "дыхание, вдох",
+   "collocations": [
+    {
+     "en": "take a deep breath",
+     "ru": "глубоко вдохнуть"
+    },
+    {
+     "en": "out of breath",
+     "ru": "запыхавшийся"
+    }
+   ],
+   "example": "Take a deep breath and relax.",
+   "exampleRu": "Сделай глубокий вдох и расслабься."
+  },
+  {
+   "id": "en_acknowledge_v",
+   "rank": 264,
+   "word": "acknowledge",
+   "ipa": "/ækˈnɑːlɪdʒ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "признавать",
+   "collocations": [
+    {
+     "en": "acknowledge a mistake",
+     "ru": "признать ошибку"
+    },
+    {
+     "en": "acknowledge receipt",
+     "ru": "подтвердить получение"
+    }
+   ],
+   "example": "He refused to acknowledge his mistake.",
+   "exampleRu": "Он отказался признать свою ошибку."
+  },
+  {
+   "id": "en_stretch_v",
+   "rank": 265,
+   "word": "stretch",
+   "ipa": "/stretʃ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "растягивать, тянуться",
+   "collocations": [
+    {
+     "en": "stretch out",
+     "ru": "вытянуться"
+    },
+    {
+     "en": "stretch your legs",
+     "ru": "размять ноги"
+    }
+   ],
+   "example": "Let's stop and stretch our legs.",
+   "exampleRu": "Давай остановимся и разомнём ноги."
+  },
+  {
+   "id": "en_outcome_n",
+   "rank": 266,
+   "word": "outcome",
+   "ipa": "/ˈaʊtkʌm/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "исход, результат",
+   "collocations": [
+    {
+     "en": "final outcome",
+     "ru": "окончательный исход"
+    },
+    {
+     "en": "possible outcome",
+     "ru": "возможный исход"
+    }
+   ],
+   "example": "Nobody could predict the outcome.",
+   "exampleRu": "Никто не мог предсказать исход."
+  },
+  {
+   "id": "en_charity_n",
+   "rank": 267,
+   "word": "charity",
+   "ipa": "/ˈtʃerɪti/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "благотворительность",
+   "collocations": [
+    {
+     "en": "give to charity",
+     "ru": "жертвовать на благотворительность"
+    },
+    {
+     "en": "charity shop",
+     "ru": "благотворительный магазин"
+    }
+   ],
+   "example": "She gives her old clothes to charity.",
+   "exampleRu": "Она отдаёт старую одежду на благотворительность."
+  },
+  {
+   "id": "en_leak_v",
+   "rank": 268,
+   "word": "leak",
+   "ipa": "/liːk/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "протекать, просачиваться",
+   "collocations": [
+    {
+     "en": "leak out",
+     "ru": "просочиться наружу"
+    },
+    {
+     "en": "leaking roof",
+     "ru": "протекающая крыша"
+    }
+   ],
+   "example": "The roof leaks when it rains.",
+   "exampleRu": "Крыша протекает, когда идёт дождь."
+  },
+  {
+   "id": "en_preserve_v",
+   "rank": 269,
+   "word": "preserve",
+   "ipa": "/prəˈzɝːv/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "сохранять, оберегать",
+   "collocations": [
+    {
+     "en": "preserve traditions",
+     "ru": "сохранять традиции"
+    },
+    {
+     "en": "well preserved",
+     "ru": "хорошо сохранившийся"
+    }
+   ],
+   "example": "This museum preserves antique dresses.",
+   "exampleRu": "Этот музей хранит старинные платья."
+  },
+  {
+   "id": "en_plain_adj",
+   "rank": 270,
+   "word": "plain",
+   "ipa": "/pleɪn/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "простой, однотонный; ясный",
+   "collocations": [
+    {
+     "en": "in plain sight",
+     "ru": "на виду"
+    },
+    {
+     "en": "plain fabric",
+     "ru": "однотонная ткань"
+    }
+   ],
+   "example": "She wore a plain black dress.",
+   "exampleRu": "На ней было простое чёрное платье."
+  },
+  {
+   "id": "en_arrange_v",
+   "rank": 271,
+   "word": "arrange",
+   "ipa": "/əˈreɪndʒ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "устраивать, договариваться",
+   "collocations": [
+    {
+     "en": "arrange a meeting",
+     "ru": "назначить встречу"
+    },
+    {
+     "en": "arrange flowers",
+     "ru": "составлять букет"
+    }
+   ],
+   "example": "I arranged a meeting for Tuesday.",
+   "exampleRu": "Я назначила встречу на вторник."
+  },
+  {
+   "id": "en_restore_v",
+   "rank": 272,
+   "word": "restore",
+   "ipa": "/rɪˈstɔːr/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "восстанавливать, реставрировать",
+   "collocations": [
+    {
+     "en": "restore order",
+     "ru": "восстановить порядок"
+    },
+    {
+     "en": "restore furniture",
+     "ru": "реставрировать мебель"
+    }
+   ],
+   "example": "He restores antique furniture.",
+   "exampleRu": "Он реставрирует старинную мебель."
+  },
+  {
+   "id": "en_significantly_adv",
+   "rank": 273,
+   "word": "significantly",
+   "ipa": "/sɪɡˈnɪfɪkəntli/",
+   "pos": "adv",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "значительно",
+   "collocations": [
+    {
+     "en": "significantly higher",
+     "ru": "значительно выше"
+    },
+    {
+     "en": "improve significantly",
+     "ru": "значительно улучшить"
+    }
+   ],
+   "example": "Her English has improved significantly.",
+   "exampleRu": "Её английский значительно улучшился."
+  },
+  {
+   "id": "en_retirement_n",
+   "rank": 274,
+   "word": "retirement",
+   "ipa": "/rɪˈtaɪɚmənt/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "выход на пенсию, пенсия",
+   "collocations": [
+    {
+     "en": "early retirement",
+     "ru": "досрочный выход на пенсию"
+    },
+    {
+     "en": "retirement age",
+     "ru": "пенсионный возраст"
+    }
+   ],
+   "example": "He started painting after retirement.",
+   "exampleRu": "Он начал рисовать после выхода на пенсию."
+  },
+  {
+   "id": "en_achievement_n",
+   "rank": 275,
+   "word": "achievement",
+   "ipa": "/əˈtʃiːvmənt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "достижение",
+   "collocations": [
+    {
+     "en": "great achievement",
+     "ru": "большое достижение"
+    },
+    {
+     "en": "sense of achievement",
+     "ru": "чувство удовлетворения"
+    }
+   ],
+   "example": "Finishing the book was a great achievement.",
+   "exampleRu": "Закончить книгу было большим достижением."
+  },
+  {
+   "id": "en_employer_n",
+   "rank": 276,
+   "word": "employer",
+   "ipa": "/emˈplɔɪɚ/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "работодатель",
+   "collocations": [
+    {
+     "en": "former employer",
+     "ru": "бывший работодатель"
+    },
+    {
+     "en": "potential employer",
+     "ru": "потенциальный работодатель"
+    }
+   ],
+   "example": "My employer pays for the course.",
+   "exampleRu": "Мой работодатель оплачивает курс."
+  },
+  {
+   "id": "en_intention_n",
+   "rank": 277,
+   "word": "intention",
+   "ipa": "/ɪnˈtentʃən/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "намерение",
+   "collocations": [
+    {
+     "en": "good intentions",
+     "ru": "благие намерения"
+    },
+    {
+     "en": "have no intention of",
+     "ru": "не собираться"
+    }
+   ],
+   "example": "I have no intention of leaving.",
+   "exampleRu": "Я не собираюсь уходить."
+  },
+  {
+   "id": "en_somehow_adv",
+   "rank": 278,
+   "word": "somehow",
+   "ipa": "/ˈsʌmˌhaʊ/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "каким-то образом, как-нибудь",
+   "collocations": [
+    {
+     "en": "somehow or other",
+     "ru": "так или иначе"
+    },
+    {
+     "en": "somehow manage",
+     "ru": "как-то справиться"
+    }
+   ],
+   "example": "Somehow we managed to arrive on time.",
+   "exampleRu": "Каким-то образом мы успели вовремя."
+  },
+  {
+   "id": "en_wrap_v",
+   "rank": 279,
+   "word": "wrap",
+   "ipa": "/ræp/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "заворачивать",
+   "collocations": [
+    {
+     "en": "wrap up",
+     "ru": "завершить, закруглиться"
+    },
+    {
+     "en": "wrap a gift",
+     "ru": "завернуть подарок"
+    }
+   ],
+   "example": "Could you wrap it as a gift?",
+   "exampleRu": "Не могли бы вы завернуть это в подарочную упаковку?"
+  },
+  {
+   "id": "en_valuable_adj",
+   "rank": 280,
+   "word": "valuable",
+   "ipa": "/ˈvæljəbəl/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "ценный",
+   "collocations": [
+    {
+     "en": "valuable advice",
+     "ru": "ценный совет"
+    },
+    {
+     "en": "valuable experience",
+     "ru": "ценный опыт"
+    }
+   ],
+   "example": "Her advice was extremely valuable.",
+   "exampleRu": "Её совет оказался чрезвычайно ценным."
+  },
+  {
+   "id": "en_approval_n",
+   "rank": 281,
+   "word": "approval",
+   "ipa": "/əˈpruːvəl/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "одобрение",
+   "collocations": [
+    {
+     "en": "seek approval",
+     "ru": "искать одобрения"
+    },
+    {
+     "en": "on approval",
+     "ru": "с правом возврата"
+    }
+   ],
+   "example": "We need the manager's approval.",
+   "exampleRu": "Нам нужно одобрение менеджера."
+  },
+  {
+   "id": "en_rough_adj",
+   "rank": 282,
+   "word": "rough",
+   "ipa": "/rʌf/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "грубый, шероховатый; приблизительный",
+   "collocations": [
+    {
+     "en": "rough idea",
+     "ru": "приблизительное представление"
+    },
+    {
+     "en": "rough day",
+     "ru": "тяжёлый день"
+    }
+   ],
+   "example": "I only have a rough idea.",
+   "exampleRu": "У меня есть только приблизительное представление."
+  },
+  {
+   "id": "en_narrow_adj",
+   "rank": 283,
+   "word": "narrow",
+   "ipa": "/ˈneroʊ/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "узкий",
+   "collocations": [
+    {
+     "en": "narrow street",
+     "ru": "узкая улица"
+    },
+    {
+     "en": "narrow down",
+     "ru": "сузить (выбор)"
+    }
+   ],
+   "example": "The streets here are very narrow.",
+   "exampleRu": "Улицы здесь очень узкие."
+  },
+  {
+   "id": "en_deposit_n",
+   "rank": 284,
+   "word": "deposit",
+   "ipa": "/dɪˈpɑːzɪt/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "залог, депозит",
+   "collocations": [
+    {
+     "en": "pay a deposit",
+     "ru": "внести залог"
+    },
+    {
+     "en": "security deposit",
+     "ru": "страховой депозит"
+    }
+   ],
+   "example": "You have to pay a deposit in advance.",
+   "exampleRu": "Нужно заранее внести залог."
+  },
+  {
+   "id": "en_exception_n",
+   "rank": 285,
+   "word": "exception",
+   "ipa": "/ɪkˈsepʃən/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "исключение",
+   "collocations": [
+    {
+     "en": "make an exception",
+     "ru": "сделать исключение"
+    },
+    {
+     "en": "without exception",
+     "ru": "без исключения"
+    }
+   ],
+   "example": "We can make an exception for you.",
+   "exampleRu": "Для вас мы можем сделать исключение."
+  },
+  {
+   "id": "en_outstanding_adj",
+   "rank": 286,
+   "word": "outstanding",
+   "ipa": "/ˌaʊtˈstændɪŋ/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "выдающийся; неоплаченный",
+   "collocations": [
+    {
+     "en": "outstanding work",
+     "ru": "выдающаяся работа"
+    },
+    {
+     "en": "outstanding debt",
+     "ru": "непогашенный долг"
+    }
+   ],
+   "example": "The actors were outstanding.",
+   "exampleRu": "Актёры были великолепны."
+  },
+  {
+   "id": "en_warn_v",
+   "rank": 287,
+   "word": "warn",
+   "ipa": "/wɔːrn/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "предупреждать",
+   "collocations": [
+    {
+     "en": "warn about",
+     "ru": "предупредить о"
+    },
+    {
+     "en": "warn against",
+     "ru": "предостерегать от"
+    }
+   ],
+   "example": "I warned you about the dog.",
+   "exampleRu": "Я предупреждала тебя о собаке."
+  },
+  {
+   "id": "en_barely_adv",
+   "rank": 288,
+   "word": "barely",
+   "ipa": "/ˈberli/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "едва, еле-еле",
+   "collocations": [
+    {
+     "en": "barely enough",
+     "ru": "едва хватает"
+    },
+    {
+     "en": "barely visible",
+     "ru": "едва заметный"
+    }
+   ],
+   "example": "I could barely hear him.",
+   "exampleRu": "Я едва его слышала."
+  },
+  {
+   "id": "en_insist_v",
+   "rank": 289,
+   "word": "insist",
+   "ipa": "/ɪnˈsɪst/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "настаивать",
+   "collocations": [
+    {
+     "en": "insist on",
+     "ru": "настаивать на"
+    },
+    {
+     "en": "if you insist",
+     "ru": "если ты настаиваешь"
+    }
+   ],
+   "example": "She insisted on paying for dinner.",
+   "exampleRu": "Она настояла на том, чтобы заплатить за ужин."
+  },
+  {
+   "id": "en_reputation_n",
+   "rank": 290,
+   "word": "reputation",
+   "ipa": "/ˌrepjəˈteɪʃən/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "репутация",
+   "collocations": [
+    {
+     "en": "good reputation",
+     "ru": "хорошая репутация"
+    },
+    {
+     "en": "damage a reputation",
+     "ru": "испортить репутацию"
+    }
+   ],
+   "example": "The shop has an excellent reputation.",
+   "exampleRu": "У магазина отличная репутация."
+  },
+  {
+   "id": "en_temporary_adj",
+   "rank": 291,
+   "word": "temporary",
+   "ipa": "/ˈtempəreri/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "временный",
+   "collocations": [
+    {
+     "en": "temporary job",
+     "ru": "временная работа"
+    },
+    {
+     "en": "temporary solution",
+     "ru": "временное решение"
+    }
+   ],
+   "example": "This is only a temporary solution.",
+   "exampleRu": "Это лишь временное решение."
+  },
+  {
+   "id": "en_meanwhile_adv",
+   "rank": 292,
+   "word": "meanwhile",
+   "ipa": "/ˈmiːnˌwaɪl/",
+   "pos": "adv",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "тем временем",
+   "collocations": [
+    {
+     "en": "meanwhile back home",
+     "ru": "а тем временем дома"
+    },
+    {
+     "en": "in the meantime",
+     "ru": "тем временем"
+    }
+   ],
+   "example": "Meanwhile, the soup was getting cold.",
+   "exampleRu": "А суп тем временем остывал."
+  },
+  {
+   "id": "en_anxiety_n",
+   "rank": 293,
+   "word": "anxiety",
+   "ipa": "/æŋˈzaɪəti/",
+   "pos": "noun",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "тревога, беспокойство",
+   "collocations": [
+    {
+     "en": "anxiety attack",
+     "ru": "приступ тревоги"
+    },
+    {
+     "en": "reduce anxiety",
+     "ru": "снизить тревогу"
+    }
+   ],
+   "example": "Yoga helps reduce anxiety.",
+   "exampleRu": "Йога помогает снизить тревогу."
+  },
+  {
+   "id": "en_impressive_adj",
+   "rank": 294,
+   "word": "impressive",
+   "ipa": "/ɪmˈpresɪv/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "впечатляющий",
+   "collocations": [
+    {
+     "en": "impressive result",
+     "ru": "впечатляющий результат"
+    },
+    {
+     "en": "truly impressive",
+     "ru": "по-настоящему впечатляющий"
+    }
+   ],
+   "example": "Your progress is really impressive.",
+   "exampleRu": "Твой прогресс действительно впечатляет."
+  },
+  {
+   "id": "en_complicated_adj",
+   "rank": 295,
+   "word": "complicated",
+   "ipa": "/ˈkɑːmpləˌkeɪtəd/",
+   "pos": "adj",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "сложный, запутанный",
+   "collocations": [
+    {
+     "en": "complicated situation",
+     "ru": "сложная ситуация"
+    },
+    {
+     "en": "it's complicated",
+     "ru": "всё сложно"
+    }
+   ],
+   "example": "The instructions are too complicated.",
+   "exampleRu": "Инструкция слишком запутанная."
+  },
+  {
+   "id": "en_colleague_n",
+   "rank": 296,
+   "word": "colleague",
+   "ipa": "/ˈkɑːliɡ/",
+   "pos": "noun",
+   "cefr": "B2",
+   "forms": [],
+   "ru": "коллега",
+   "collocations": [
+    {
+     "en": "former colleague",
+     "ru": "бывший коллега"
+    },
+    {
+     "en": "close colleague",
+     "ru": "близкий коллега"
+    }
+   ],
+   "example": "My colleagues gave me a surprise party.",
+   "exampleRu": "Коллеги устроили мне праздник-сюрприз."
+  },
+  {
+   "id": "en_convince_v",
+   "rank": 297,
+   "word": "convince",
+   "ipa": "/kənˈvɪns/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [],
+   "ru": "убеждать",
+   "collocations": [
+    {
+     "en": "convince to",
+     "ru": "убедить сделать"
+    },
+    {
+     "en": "be convinced",
+     "ru": "быть убеждённым"
+    }
+   ],
+   "example": "He convinced me to try again.",
+   "exampleRu": "Он убедил меня попробовать снова."
+  },
+  {
+   "id": "en_overcome_v",
+   "rank": 298,
+   "word": "overcome",
+   "ipa": "/ˌoʊvɚˈkʌm/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [
+    "overcame",
+    "overcome"
+   ],
+   "ru": "преодолеть, справиться",
+   "collocations": [
+    {
+     "en": "overcome fear",
+     "ru": "преодолеть страх"
+    },
+    {
+     "en": "overcome difficulties",
+     "ru": "преодолеть трудности"
+    }
+   ],
+   "example": "She overcame her fear of flying.",
+   "exampleRu": "Она преодолела страх перед полётами."
+  },
+  {
+   "id": "en_undergo_v",
+   "rank": 299,
+   "word": "undergo",
+   "ipa": "/ˌʌndɚˈɡoʊ/",
+   "pos": "verb",
+   "cefr": "B1",
+   "forms": [
+    "underwent",
+    "undergone"
+   ],
+   "ru": "подвергаться, проходить (через что-то)",
+   "collocations": [
+    {
+     "en": "undergo surgery",
+     "ru": "перенести операцию"
+    },
+    {
+     "en": "undergo changes",
+     "ru": "претерпевать изменения"
+    }
+   ],
+   "example": "The old theater will undergo major repairs.",
+   "exampleRu": "Старый театр ждёт серьёзный ремонт."
+  },
+  {
+   "id": "en_undertake_v",
+   "rank": 300,
+   "word": "undertake",
+   "ipa": "/ˌʌndɚˈteɪk/",
+   "pos": "verb",
+   "cefr": "B2",
+   "forms": [
+    "undertook",
+    "undertaken"
+   ],
+   "ru": "предпринимать, браться за",
+   "collocations": [
+    {
+     "en": "undertake a task",
+     "ru": "взяться за задачу"
+    },
+    {
+     "en": "undertake research",
+     "ru": "проводить исследование"
+    }
+   ],
+   "example": "They undertook a long and risky journey.",
+   "exampleRu": "Они предприняли долгое и рискованное путешествие."
+  }
+ ]
+}

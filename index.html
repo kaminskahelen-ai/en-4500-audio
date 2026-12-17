@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>English 4500 · Hands-Free v4.4</title>
+  <title>English 4500 · Hands-Free v4.6</title>
 
   <!-- Настройки PWA и полноэкранного режима для iPhone (iOS Home Screen) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -980,7 +980,7 @@
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
       <div class="lock-logo">EN</div>
-      <div class="lock-title">English 4500 <span class="ver-badge">v4.4</span></div>
+      <div class="lock-title">English 4500 <span class="ver-badge">v4.6</span></div>
       <div class="lock-sub">Аудио-тренажёр Hands-Free · введите пароль</div>
       <input id="lockInput" class="lock-input" type="password" placeholder="Пароль" autocomplete="current-password" />
       <div id="lockError" class="lock-error"></div>
@@ -997,7 +997,7 @@
         <div class="brand-info">
           <div class="brand-title-row">
             <span class="brand-name">English 4500</span>
-            <span id="appVersionBadge" class="ver-badge">v4.4</span>
+            <span id="appVersionBadge" class="ver-badge">v4.6</span>
           </div>
           <div id="deckSubtitle" class="brand-sub">Демо v1 · 30 слов</div>
         </div>
@@ -1160,7 +1160,7 @@
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">Настройки · v4.4</div>
+        <div class="modal-title">Настройки · v4.6</div>
         <button id="btnCloseSettings" type="button" class="close-btn">✕</button>
       </div>
 
@@ -1169,7 +1169,7 @@
           <div class="btn-force-title">Принудительно обновить программу</div>
           <div class="btn-force-sub">Очистит кэш · Прогресс и пароль сохранятся</div>
         </div>
-        <span class="ver-badge">v4.4</span>
+        <span class="ver-badge">v4.6</span>
       </button>
 
       <!-- ИЗОЛИРОВАННЫЙ ТЕСТ МИКРОФОНА -->
@@ -1230,7 +1230,7 @@
     (function () {
       'use strict';
 
-      const APP_VERSION = '4.4';
+      const APP_VERSION = '4.6';
       const ACCESS_PASSWORD = 'english2026';
 
       const LS = {
@@ -1680,17 +1680,21 @@
           return false;
         };
 
+        // Обычные слова («знаю», «хорошо», «дальше», числа) — команда, только если
+        // сказаны отдельно. Иначе перевод вслух засчитался бы как оценка.
+        const short = tokens.length <= 2;
+
         // Числа — только отдельным словом, иначе «смотри» превращается в «три»
         // 1. again (Забыл) — строго перед easy и good!
-        if (hasSub(['не помню', 'непомню', 'не знаю', 'незнаю', 'не легко', 'нелегко', 'забыл', 'снова', 'again', 'forgot']) || hasToken(['1', 'один'])) {
+        if (hasSub(['не помню', 'непомню', 'не знаю', 'незнаю', 'не легко', 'нелегко', 'забыл', 'forgot']) || (short && hasToken(['снова', 'again', '1', 'один']))) {
           return 'again';
         }
         // 2. easy (Легко)
-        if (hasSub(['легк', 'лехк', 'лигк', 'лего', 'лихо', 'изи', 'дальше', 'следующ', 'easy', 'next']) || hasToken(['3', 'три'])) {
+        if (hasSub(['легк', 'лехк', 'лигк', 'easy']) || (short && (hasSub(['лего', 'лихо', 'дальше', 'следующ', 'next']) || hasToken(['изи', '3', 'три'])))) {
           return 'easy';
         }
         // 3. good (Помню)
-        if (hasSub(['помню', 'вспомнил', 'знаю', 'хорошо', 'норм', 'good']) || hasToken(['да', 'ок', '2', 'два'])) {
+        if (hasSub(['помню', 'вспомнил']) || (short && (hasSub(['знаю', 'хорошо', 'норм', 'good']) || hasToken(['да', 'ок', '2', 'два'])))) {
           return 'good';
         }
         // 4. repeat (Повтор)
@@ -1805,6 +1809,7 @@
                   }, CMD_GRACE_MS);
                 }
               } else if (!cmd) {
+                raw = best;
                 setMicUI('listening', '🎤 Слышу: «' + best + '»');
               }
             };
@@ -1846,7 +1851,8 @@
       }
 
       async function awaitVoiceCommand(card, token) {
-        let misses = 0;
+        let misses = 0;   // микрофон молчит
+        let chatter = 0;  // вы говорите, но это не команда (повторяете слово или перевод)
         while (token === flowToken && isRunning) {
           phase = 'waiting_command';
           setStatus('listening', 'Жду команду');
@@ -1876,7 +1882,19 @@
             return;
           }
 
-          misses++;
+          if (r.reason === 'heard') {
+            // Микрофон жив: это повтор слова вслух, а не сбой. Спокойно ждём оценку.
+            misses = 0;
+            chatter++;
+            if (chatter < 6) {
+              setMicUI('speaking', 'Услышала: «' + r.raw + '». Жду оценку');
+              if (!(await speakOnce('Жду оценку.', 'ru-RU', 1, token))) return;
+              continue;
+            }
+            misses = 2;
+          } else {
+            misses++;
+          }
           if (misses >= 2) {
             micCooldownUntil = Date.now() + MIC_COOLDOWN_MS;
             if (!(await speakOnce('Не слышу вас. Полторы минуты продолжаю сама.', 'ru-RU', 1, token))) return;
@@ -2437,6 +2455,14 @@
           lsSet(LS.DECK, JSON.stringify(deck));
           lsSet(LS.DECK_META, JSON.stringify(deckMeta));
           updateStatsUI();
+          // Новая колода видна сразу: карточка из старой не остаётся на экране
+          const same = currentCard && deck.find(function (c) { return c.id === currentCard.id; });
+          if (same) {
+            currentCard = same;
+          } else if (!isRunning) {
+            currentCard = pickNextCard();
+            renderCard(currentCard, false);
+          }
 
           logEvent('Sync: loaded deck.json (' + deck.length + ' words)');
           if (manual) {
